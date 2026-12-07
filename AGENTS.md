@@ -1,0 +1,56 @@
+# AGENTS.md · nine-square
+
+Canonical notes for any coding agent. Claude Code reads them through CLAUDE.md. Keep this file short; `/end-session` updates it only when something durable changes. The day-to-day state lives in `docs/HANDOFF.md`.
+
+## Project
+
+**Nine Square**: The Golden Ruler: one circle x² + y² = 10 over a 3×3 grid of squares, where every cut is golden.
+Live: https://sacred-geometry.github.io/nine-square/ (GitHub Pages, `main`, root).
+
+Part of the Sacred Geometry pages with [Golden Angle](https://github.com/Sacred-Geometry/golden-angle). The pages share one page shell, figure engine and step player: a shared feature is built once in the lead page, then ported with the same element ids, CSS classes and function names.
+
+The session that builds the page adds its own notes below: files, the data format, the main function names.
+
+### Page notes (S3)
+
+- **Files.** `index.html` (header, `#explorer` figure section, footer) · `css/style.css` (copied from golden-angle, unchanged) · `css/palette.css` (this page's palette only: navy, teal, gold, blue; light and dark) · `js/geometry.js`, `js/figure.js` (copied from golden-angle, unchanged: `buildConstruction`, `class Figure`) · `js/app.js` (loads the data, draws, zoom buttons) · `data/figure.json`.
+- **Data.** `data/figure.json`: `{version, unit, status, construction, points, pieces, cuts}`. `construction` is one entry in golden-angle's draw-item format (`docs/adding-a-construction.md` there), run through `buildConstruction`. `points` lists each point with `exact` (strings) and `at` (decimals). `pieces` and `cuts` are still empty: sheet 1's letters A to L, i, i′, the pieces and the golden cuts are to be added from Golden Ruler Sheets.pdf.
+- **Units (I2).** Coordinates use grid side 2 (the grid spans −3 to 3). Sheet lengths are in grid squares = coordinate length ÷ 2 (AF = √2 Φ² squares = 7.405 coordinate units). Say the unit next to every number.
+- **Palette (D4).** Navy, teal, gold and blue as on the PDF; only variables in `css/palette.css` differ from golden-angle.
+- **Local preview** needs a server (`python3 -m http.server`); the page fetches JSON and uses ES modules.
+
+## House style (owner's conventions)
+
+- Author: **Giacomo Aureo**. Use this name in credits, READMEs and page text.
+- Capital **Φ = 1.618…** (golden ratio), small **φ = 0.618…** (= 1/Φ). In code, `PHI` is Φ.
+- Links that leave the page open in a new tab (`target="_blank" rel="noopener"`); in-page anchors don't.
+- No absolute claims ("no gaps", "never"). Outside sources are reported as the source's claim, not settled fact.
+
+## Ground rules
+
+- No build step. Static HTML, CSS and JavaScript that GitHub Pages serves from the root of `main`. A library only from a CDN, pinned to an exact version.
+- Content lives in data files, not in page code, so adding an item never needs a code change. Document every data format in `CONTRIBUTING.md`.
+- Keep exact values (surds, fractions) in the data and compute decimals from them. Say which unit every number uses.
+- Fast and readable on a 375 px phone and in dark mode; every control works from the keyboard.
+- Search large files and read only the ranges you need. Never read a large file whole.
+
+## Session loop
+
+The owner plans work in a private ledger. Its link is at the top of every brief. One step is one session and one pull request.
+
+- **Start:** the owner pastes `Ledger: <link>`, `/start-session S<n>` and a brief (`.claude/commands/start-session.md`).
+- **End:** `/end-session` rewrites `docs/HANDOFF.md` and prints a `ledger-sync` JSON block. The owner pastes it into the ledger (`.claude/commands/end-session.md`).
+- **Private steps:** the brief only points to the ledger. Read the item there with the claude-artifacts tools: `read_artifact` for the page, then `db_get` on `ns-items/S<n>`. If you can't reach it, stop and ask. Nothing from a private step goes into this repo, a commit message, a branch name or a PR.
+- Step list: `docs/BUILD-PLAN.md` (public steps only). Current state: `docs/HANDOFF.md`.
+
+## Outside audits
+
+Outside audits and readings from NVIDIA and the OpenRouter free tier are set up for this environment. Run them at milestones (the brief says so on the last step of a phase) and before a Pages release, not every session. Use discretion: not every note is correct or relevant. Check each note against the code, fix what holds up, report real problems as new issues in `ledger-sync`, and list dismissed notes with a one-line reason. Send no private ledger content to them.
+
+## Model and effort
+
+The owner sets these before pasting the brief. Opus 5.5 · high: a figure engine or geometry built for the first time, page architecture. Sonnet 5.5 · high: validators, many items at once. Sonnet 5.5 · medium: most features and ports. Haiku 5.5 · low: docs and small text changes.
+
+## Uploads
+
+Changes to two or more files from chat arrive as a zip. `.github/workflows/unpack-zip.yml` unpacks any `*.zip` pushed to the root of `main` into the repo, then deletes it.

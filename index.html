@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Golden Ruler: nine squares, one circle</title>
+  <meta name="description" content="One circle, x² + y² = 10, over a 3×3 grid of squares, where every cut is golden.">
+  <link rel="canonical" href="https://sacred-geometry.github.io/nine-square/">
+  <meta name="author" content="Giacomo Aureo">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Ccircle r='8' fill='none' stroke='%23a8741a' stroke-width='1.6'/%3E%3Cpath d='M-3 -9V9M3 -9V9M-9 -3H9M-9 3H9' stroke='%231f2f4d' stroke-width='1' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/palette.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#explorer">Skip to the figure</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top">Sacred Geometry <span>· Nine Square</span></a>
+    <nav aria-label="Sections">
+      <a href="#explorer">Figure</a>
+      <a href="https://sacred-geometry.github.io/golden-angle/" target="_blank" rel="noopener">Golden Angle ↗</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1>A Golden Ruler: nine squares, one circle</h1>
+      <p>One circle, x² + y² = 10, over a 3×3 grid of squares, where every cut is golden. Capital Φ = 1.618… is the golden ratio and small φ = 0.618… is 1/Φ.</p>
+    </section>
+
+    <section id="explorer" class="explorer" aria-labelledby="explorer-title">
+      <div class="section-head">
+        <h2 id="explorer-title">Sheet 1: the figure</h2>
+        <p><strong>Units.</strong> Coordinates use grid side 2, so the grid spans −3 to 3. Lengths on the sheets are in grid squares (coordinate length ÷ 2). Every number on this page says which it uses.</p>
+      </div>
+      <div id="data-errors" class="error" hidden></div>
+      <div class="stage">
+        <p class="stage-hint muted small">Drag to pan. Pinch or Ctrl + scroll to zoom.</p>
+        <div class="figure-wrap">
+          <svg id="figure" class="figure" role="img" aria-label="The circle x² + y² = 10 over a 3×3 grid"></svg>
+          <div class="figure-tools">
+            <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+            <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+            <button type="button" id="zoom-fit" aria-label="Fit to view">Fit</button>
+          </div>
+          <output id="readout" class="readout num" aria-hidden="true"></output>
+        </div>
+        <p id="caption" class="small muted" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>By Giacomo Aureo. Part of <a href="https://github.com/Sacred-Geometry" target="_blank" rel="noopener">Sacred Geometry</a>. Sister page: <a href="https://sacred-geometry.github.io/golden-angle/" target="_blank" rel="noopener">Golden Angle</a>. Source on <a href="https://github.com/Sacred-Geometry/nine-square" target="_blank" rel="noopener">GitHub</a>.</p>
+    <p class="muted small">Notation: Φ = 1.618…, φ = 0.618…. Decimals are computed from the exact values in the data.</p>
+  </footer>
+</body>
+</html>

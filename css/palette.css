@@ -1,0 +1,17 @@
+/* Nine Square palette (D4): navy, teal, gold, blue. Loaded after style.css; only variables change. */
+:root {
+  --ink: #1f2f4d;
+  --ink-soft: #2b3d5e;
+  --accent: #1b7a7a;
+  --gold: #a8741a;
+  --part-a: #2f6db3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e4ebf7;
+    --ink-soft: #cdd8ea;
+    --accent: #4fc1bd;
+    --gold: #e0b35a;
+    --part-a: #86b6ec;
+  }
+}
