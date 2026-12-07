@@ -17,6 +17,13 @@ function el(name, attrs = {}, parent) {
 }
 
 /** 1, 2, 5, 10, 20, 50, … — the first one at least `min`. */
+/** n·√3 ÷ 2 as text: √3/2, √3, 3√3/2, −2√3; a decimal when n is not a whole number. */
+function rowLabel(n) {
+  if (!Number.isInteger(n)) return fmtNum((n * Math.sqrt(3)) / 2, 2);
+  const c = (m) => (m === 1 ? '' : m === -1 ? '−' : minus(String(m)));
+  return n % 2 === 0 ? `${c(n / 2)}√3` : `${c(n)}√3/2`;
+}
+
 function niceStep(min) {
   const p = 10 ** Math.floor(Math.log10(min));
   for (const m of [1, 2, 5, 10]) if (m * p >= min) return m * p;
@@ -231,7 +238,7 @@ export class Figure {
           d += `M${x0.toFixed(1)} ${y0.toFixed(1)}L${x1.toFixed(1)} ${y1.toFixed(1)}`;
         }
       }
-      el('path', { d, class: cls }, g);
+      el('path', { d, class: `${cls} tri` }, g);
     };
     const lines = (step, cls) => {
       if (this.tri) return tri(step, cls);
@@ -254,13 +261,19 @@ export class Figure {
     el('text', { x: yEnd[0], y: yEnd[1], class: 'axis-name' }, ax).textContent = 'y';
     const ly = Math.min(Math.max(oy + 14, 14), h - 6);
     const lx = Math.min(Math.max(ox - 6, 30), w - 4);
-    for (let x = Math.ceil(tl.x / major) * major; x <= br.x; x += major) {
-      if (Math.abs(x) < major / 2) continue;
-      el('text', { x: this.toX(x), y: ly, class: 'tick', 'text-anchor': 'middle' }, ax).textContent = fmtNum(x, 2);
+    // On the triangular grid the rows run along x, √3 ÷ 2 of a step apart in y (I8): the y ticks sit on the
+    // rows and read as multiples of √3 ÷ 2. In the math view y is the horizontal axis, so it takes the rows.
+    const ticks = (lo, hi, rows) => {
+      const step = rows ? (major * Math.sqrt(3)) / 2 : major;
+      const out = [];
+      for (let k = Math.ceil(lo / step); k * step <= hi; k++) if (k !== 0) out.push([k * step, rows ? rowLabel(k * major) : fmtNum(k * major, 2)]);
+      return out;
+    };
+    for (const [x, t] of ticks(tl.x, br.x, this.tri && this.math)) {
+      el('text', { x: this.toX(x), y: ly, class: 'tick', 'text-anchor': 'middle' }, ax).textContent = t;
     }
-    for (let y = Math.ceil(br.y / major) * major; y <= tl.y; y += major) {
-      if (Math.abs(y) < major / 2) continue;
-      el('text', { x: lx, y: this.toY(y) + 4, class: 'tick', 'text-anchor': 'end' }, ax).textContent = fmtNum(y, 2);
+    for (const [y, t] of ticks(br.y, tl.y, this.tri && !this.math)) {
+      el('text', { x: lx, y: this.toY(y) + 4, class: 'tick', 'text-anchor': 'end' }, ax).textContent = t;
     }
   }
 
