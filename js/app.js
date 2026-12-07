@@ -4,6 +4,7 @@
 import { buildConstruction, minus } from './geometry.js';
 import { Figure } from './figure.js';
 import { initCalipers } from './calipers.js';
+import { printSheetHtml, printableSvg, standaloneSvg, copyText } from './print.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const errorBox = document.getElementById('data-errors');
@@ -160,7 +161,7 @@ async function main() {
       el('rect', { x: Math.min(x0, x1), y: Math.min(y0, y1), width: w, height: h }, g);
       const cx = (x0 + x1) / 2; const cy = (y0 + y1) / 2;
       const t = el('text', { class: 'rect-label', x: cx, 'text-anchor': 'middle', 'data-rect': q.id, tabindex: 0, role: 'img', 'aria-label': rectInfo(q).speak }, g);
-      const lines = [q.label, q.sub].filter(Boolean);
+      const lines = (fig.size.w < 560 ? [q.sub] : [q.label, q.sub]).filter(Boolean); // I17: a narrow figure keeps the short line
       lines.forEach((ln, k) => { el('tspan', { x: cx, y: cy + 4 + (k - (lines.length - 1) / 2) * 15 }, t).textContent = ln; });
       t.addEventListener('focus', () => { selected = { kind: 'rect', id: q.id }; hover = null; drawMarks(); refreshInfo(); });
     }
@@ -413,7 +414,43 @@ async function main() {
     drawMarks();
     tagPoints();
     svg.classList.toggle('hide-labels', !show.labels);
+    svg.classList.toggle('narrow', fig.size.w < 560);
   };
+  // ----- export (S11): print sheets and Copy SVG -----
+  // The figure is redrawn at a fixed size as the finished sheet (every recipe step, nothing selected), copied, then put back.
+  function asFinishedSheet(w, h, fn) {
+    const keep = { step, selected, hover, cutNow, segNow, shapeNow, shown: fig.shown, completed: fig.completed, size: fig.size, view: fig.view, moved: fig.userMoved, vb: svg.getAttribute('viewBox') };
+    step = null; selected = null; hover = null; cutNow = null; segNow = null; shapeNow = null;
+    fig.size = { w, h };
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    fig.show(N, false, false);
+    fig.fit(false);
+    try { return fn(); } finally {
+      ({ step, selected, hover, cutNow, segNow, shapeNow } = keep);
+      fig.size = keep.size; fig.view = keep.view; fig.userMoved = keep.moved;
+      svg.setAttribute('viewBox', keep.vb);
+      fig.show(keep.shown, keep.completed, false);
+    }
+  }
+  const exportStatus = document.getElementById('export-status');
+  let statusTimer;
+  const say = (text) => { exportStatus.textContent = text; clearTimeout(statusTimer); statusTimer = setTimeout(() => { exportStatus.textContent = ''; }, 4000); };
+  function buildPrintSheet() {
+    const figureSvg = asFinishedSheet(1000, 640, () => printableSvg(svg));
+    document.getElementById('print-sheet').innerHTML = printSheetHtml(data, {
+      figureSvg, steps: c.steps.map((q) => q.caption), url: location.origin + location.pathname,
+    });
+  }
+  window.addEventListener('beforeprint', buildPrintSheet); // Ctrl+P and the browser's menu use the same sheets
+  document.getElementById('export-print').addEventListener('click', () => { buildPrintSheet(); window.print(); });
+  document.getElementById('export-svg').addEventListener('click', async () => {
+    const markup = asFinishedSheet(1000, 640, () => standaloneSvg(svg, {
+      background: getComputedStyle(document.body).backgroundColor,
+      title: 'The circle x² + y² = 10 over a 3×3 grid, with the golden ruler (Nine Square, Giacomo Aureo)',
+    }));
+    say(await copyText(markup) ? 'SVG copied.' : 'Could not copy. Your browser blocked the clipboard.');
+  });
+
   fig.drawAngle = () => {}; // this sheet measures lengths, not an angle: Completed shows no wedge
   fig.set(c);
 

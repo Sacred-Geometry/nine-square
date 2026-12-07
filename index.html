@@ -113,6 +113,13 @@
             <output id="readout" class="readout num" aria-hidden="true"></output>
           </div>
           <p id="info" class="info muted" aria-live="polite"></p>
+          <div class="export" role="group" aria-label="Export the sheets">
+            <span class="export-label">Export</span>
+            <button type="button" class="secondary" id="export-print">Print sheets</button>
+            <button type="button" class="secondary" id="export-svg">Copy SVG</button>
+            <a class="secondary" href="docs/Golden-Ruler-Sheets.pdf" target="_blank" rel="noopener">Original PDF ↗</a>
+            <span id="export-status" class="export-status small muted" role="status"></span>
+          </div>
         </div>
         <aside class="side" aria-label="Figure options, recipe, golden cuts, formulas and shapes">
           <div class="layers" role="group" aria-label="Show on the figure">
@@ -144,5 +151,7 @@
     <p>By Giacomo Aureo. Part of <a href="https://github.com/Sacred-Geometry" target="_blank" rel="noopener">Sacred Geometry</a>. Sister page: <a href="https://sacred-geometry.github.io/golden-angle/" target="_blank" rel="noopener">Golden Angle</a>. Source on <a href="https://github.com/Sacred-Geometry/nine-square" target="_blank" rel="noopener">GitHub</a>.</p>
     <p class="muted small">Notation: Φ = 1.618…, φ = 0.618…. Decimals are computed from the exact values in the data.</p>
   </footer>
+
+  <section id="print-sheet" class="print-sheet" aria-hidden="true"></section>
 </body>
 </html>

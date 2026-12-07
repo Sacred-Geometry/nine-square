@@ -86,7 +86,7 @@ The two shaded areas of sheet 1, drawn under the pieces and switched with "Golde
 | `id` | `golden` or `sliver`. |
 | `from`, `to` | Opposite corners as `[x, y]` decimals, in coordinates (side 2). |
 | `tone` | `gold` or `teal` (the fill). |
-| `label`, `sub` | The two label lines in the rectangle, e.g. `golden rectangle` and `1 × φ`. The labels hide under 560 px; the fill stays. |
+| `label`, `sub` | The two label lines in the rectangle, e.g. `golden rectangle` and `1 × φ`. Under 560 px the label shows only the `sub` line, smaller (I17). |
 | `info` | The sentence shown in the info bar. |
 
 ## `sheet3` (the Shapes tab)
@@ -110,4 +110,4 @@ Each entry of `shapes`:
 | `ratios` | `{label, num, den, equals?, times?, angle?}`. `num` and `den` are lists of measure names that are added; the page computes (sum ÷ sum) × `times` from the decimals and checks it against `equals`, one of `Φ φ φ² φ³ φ⁴ Φ² Φ³ Φ⁴` (computed from Φ). `angle: true` shows arctan of the ratio in degrees. |
 | `draw` | Draw items, in coordinates (side 2). A point is `[x, y]` decimals or a point id from `points`. |
 
-Draw items (`kind`): `rect` `{role, from, to}`; `poly` `{role, points}`; `line` `{role, from, to}`; `arc` `{role, center, r, a0, a1}` (degrees, counter-clockwise); `right` `{at, a, b}` (right-angle mark, `a` and `b` are directions along the two legs); `dot` `{at, big?}`; `label` `{text, at, side, cls?}` (`side` is `n`…`nw` or `c`; `cls` `big`, `v`, `h` or `opt`, and `opt` labels hide under 520 px). Roles: `v`, `h`, `ov`, `sq`, `gold`, `tri`, `copy`, `twin` for areas; `cut`, `hyp`, `arc`, `off`, `whole`, `long`, `short` for lines. Add `"faint": true` to an area to draw it dashed and dim.
+Draw items (`kind`): `rect` `{role, from, to}`; `poly` `{role, points}`; `line` `{role, from, to}`; `arc` `{role, center, r, a0, a1}` (degrees, counter-clockwise); `right` `{at, a, b}` (right-angle mark, `a` and `b` are directions along the two legs); `dot` `{at, big?}`; `label` `{text, at, side, cls?}` (`side` is `n`…`nw` or `c`; `cls` `big`, `v`, `h` or `opt`, and `opt` labels shrink under 520 px). Roles: `v`, `h`, `ov`, `sq`, `gold`, `tri`, `copy`, `twin` for areas; `cut`, `hyp`, `arc`, `off`, `whole`, `long`, `short` for lines. Add `"faint": true` to an area to draw it dashed and dim.

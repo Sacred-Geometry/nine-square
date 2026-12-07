@@ -1,20 +1,21 @@
 # Handoff · nine-square
 
-Updated 7 Dec 2026, after S10 (end of phase 3). Live: https://sacred-geometry.github.io/nine-square/ (Pages, `main`, root).
+Updated 7 Dec 2026, after S11. Live: https://sacred-geometry.github.io/nine-square/ (Pages, `main`, root).
 
 ## State
 Sheet 1 is a live SVG on golden-angle's unchanged `js/figure.js` and `js/geometry.js`. Under the hero sits a collapsed "Φ and φ" box with the calipers. Below it the figure is on the left and a side panel on the right: four layer switches (point labels, lengths, golden ruler, golden rectangles), then four tabs: Recipe (7-step player), Golden cuts (11 cuts), Formulas (sheet 2) and Shapes (sheet 3). The figure stays in view while the panel scrolls (sticky under 820 px).
 
-## This session (S10)
-- Shapes tab (`#shapes`, `data/figure.json` `sheet3`, `renderShapes` in `js/app.js`): V, H, their overlap, the right triangle B, (1, −1), i′, the self-similar copy D, i′, P, the mirror twin J, P, B, the spiral seed's first two steps and AF = Φ⁴ × EF. A shape is laid over the finished sheet; its card computes every ratio and angle from the decimals. "Also true" and "Checked, not golden" sit under the list.
-- I6: sheet 1's 1 × φ golden rectangle and 1 × φ² sliver are drawn (`rects`, recipe step 6 turns them on). I14: the iH label sits left of its piece.
-- Owner note on AF: AF ÷ EF = Φ⁴; with EF = φ, AF = Φ³ = 2 + √5, not Φ⁴. The card shows both.
-- Headless Chromium at 1280, 700, 375 and 320 px, light and dark: no console errors, no horizontal overflow. Outside audits: the models returned only truncated reasoning; nothing actionable.
+## This session (S11)
+- Print sheets: **Print sheets** (and Ctrl+P) lays the page out as three A4 landscape sheets: the figure, formulas with the rebuild recipe and segment table, and the shapes. The light palette is forced, so a dark screen still prints dark ink on white. Built from the data in `js/print.js`; the figure is redrawn at a fixed size as the finished sheet, then the view is restored.
+- **Copy SVG** copies the finished figure as a standalone SVG (styles inlined, page background). **Original PDF ↗** links `docs/Golden-Ruler-Sheets.pdf`.
+- I15: the printed sheet 2 shows AD = 4.576 (computed from 2√2 Φ). I17: rectangle labels (short line only) and optional shape labels now stay on narrow screens, smaller.
+- The PDF in `docs/` still has the earlier letters and AD = 4.577, so it no longer matches the page; the page's own printed sheets carry the new ones. Regenerating the PDF is left to the owner (new issue in ledger-sync).
+- Headless Chromium at 1280, 375 (light, dark) and 320 px: no console errors, no horizontal overflow; the print PDF is 3 pages in dark mode.
 
 ## Known problems
-- Under 560 px the rectangle labels are hidden, and under 520 px the optional shape labels are, so the small figure stays readable.
-- The sheet prints AD as 4.577; the exact value 2√2 Φ gives 4.576 (the page shows the computed value).
+- The original PDF has the earlier letters and prints AD as 4.577.
+- Narrow screens: the label "1 × φ²" sits close to i and i′.
 - Golden-angle's header has no link back to this page.
 
 ## Next
-S11 Print sheets and SVG copy (Sonnet · medium).
+S12 (see the ledger).
