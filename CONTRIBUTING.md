@@ -16,6 +16,5 @@ Each entry is one row of "Where the golden ratio cuts" on sheet 1. Adding a row 
 | `unit` | `grid squares` or `grid squares²`. |
 | `longValue`, `shortValue` | Optional `{exact, decimal}`; use when the parts are not in `pieces`/`lengths` (the axis and area rows). |
 | `shapes`, `whole`, `at`, `atLabel` | Optional drawing for rows that are not point cuts: `shapes` are `{role: long\|short, kind: segment\|rect, from, to}` in coordinates (grid side 2), `whole` the full segment, `at` the cut point. |
-| `mirrored` | Kept from the sheet data; the page does not use it yet. |
 
 The page computes long ÷ short from the decimals and Φ from `(1 + √5) ÷ 2`. Lengths are in grid squares (coordinate length ÷ 2).

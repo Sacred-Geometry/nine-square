@@ -671,6 +671,7 @@
    "to": "E",
    "label": "√2 φ",
    "labelAt": "se",
+   "labelDx": -8,
    "step": "phi",
    "lengthSquares": {
     "exact": "√2 φ",
@@ -906,7 +907,6 @@
    "short": "AB",
    "ratio": "long ÷ short = Φ",
    "statement": "BD ÷ AB = Φ",
-   "mirrored": true,
    "work": "BD ÷ AB = √2 ÷ √2 φ = 1 ÷ φ = Φ",
    "unit": "grid squares"
   },
@@ -918,7 +918,6 @@
    "short": "DE",
    "ratio": "long ÷ short = Φ",
    "statement": "BD ÷ DE = Φ",
-   "mirrored": true,
    "work": "BD ÷ DE = √2 ÷ √2 φ = 1 ÷ φ = Φ",
    "unit": "grid squares"
   },
@@ -930,7 +929,6 @@
    "short": "EF",
    "ratio": "long ÷ short = Φ",
    "statement": "DE ÷ EF = Φ",
-   "mirrored": true,
    "work": "DE ÷ EF = √2 φ ÷ √2 φ² = 1 ÷ φ = Φ",
    "unit": "grid squares"
   },
@@ -942,7 +940,6 @@
    "short": "DF",
    "ratio": "long ÷ short = Φ",
    "statement": "AD ÷ DF = Φ",
-   "mirrored": true,
    "work": "AD ÷ DF = √2 Φ ÷ √2 = Φ",
    "unit": "grid squares"
   },
@@ -954,7 +951,6 @@
    "short": "iH",
    "ratio": "long ÷ short = Φ",
    "statement": "Ji ÷ iH = Φ",
-   "mirrored": true,
    "work": "Ji ÷ iH = φ ÷ φ² = 1 ÷ φ = Φ",
    "unit": "grid squares"
   },
@@ -966,7 +962,6 @@
    "short": "Ji",
    "ratio": "long ÷ short = Φ",
    "statement": "BJ ÷ Ji = Φ",
-   "mirrored": true,
    "work": "BJ ÷ Ji = 1 ÷ φ = Φ",
    "unit": "grid squares"
   },
@@ -978,7 +973,6 @@
    "short": "LB",
    "ratio": "long ÷ short = Φ",
    "statement": "Bi ÷ LB = Φ",
-   "mirrored": true,
    "work": "Bi ÷ LB = Φ ÷ 1 = Φ",
    "unit": "grid squares"
   },
@@ -990,7 +984,6 @@
    "short": "Gi",
    "ratio": "long ÷ short = Φ",
    "statement": "ii′ ÷ Gi = Φ",
-   "mirrored": true,
    "work": "ii′ ÷ Gi = 1 ÷ φ = Φ",
    "unit": "grid squares"
   },
@@ -1002,7 +995,6 @@
    "short": "i′E",
    "ratio": "long ÷ short = Φ",
    "statement": "ii′ ÷ i′E = Φ",
-   "mirrored": true,
    "work": "ii′ ÷ i′E = 1 ÷ φ = Φ",
    "unit": "grid squares"
   },
@@ -1014,7 +1006,6 @@
    "short": "−3 … −√5 (φ² step)",
    "ratio": "long ÷ short = Φ",
    "statement": "φ ÷ φ² = Φ",
-   "mirrored": true,
    "work": "(√5 − 1) ÷ (3 − √5) = (√5 − 1)(3 + √5) ÷ 4 = (1 + √5) ÷ 2 = Φ; in grid squares φ ÷ φ² = Φ",
    "unit": "grid squares",
    "at": [
@@ -1075,7 +1066,6 @@
    "short": "sliver (1 × φ²)",
    "ratio": "area ÷ area = Φ",
    "statement": "φ ÷ φ² = Φ",
-   "mirrored": false,
    "work": "φ ÷ φ² = 1 ÷ φ = Φ",
    "unit": "grid squares²",
    "longValue": {
