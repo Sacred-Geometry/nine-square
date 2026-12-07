@@ -12,6 +12,19 @@ function fail(msg) { errorBox.hidden = false; errorBox.textContent = msg; }
 // Links that leave the page open in a new tab.
 for (const a of document.querySelectorAll('a[href^="http"]')) { a.target = '_blank'; a.rel = 'noopener'; }
 
+// Φ and φ box above the figure (D6): collapsed until opened; a link to #phi opens it.
+const phiBody = document.getElementById('phi-body');
+const phiBtn = document.getElementById('phi-toggle');
+function setPhi(open) {
+  phiBody.hidden = !open;
+  phiBtn.setAttribute('aria-expanded', String(open));
+  phiBtn.textContent = open ? 'Click to hide' : 'Click to expand';
+}
+phiBtn.addEventListener('click', () => setPhi(phiBody.hidden));
+for (const a of document.querySelectorAll('a[href="#phi"]')) a.addEventListener('click', () => setPhi(true));
+window.addEventListener('hashchange', () => { if (location.hash === '#phi') setPhi(true); });
+if (location.hash === '#phi') setPhi(true);
+
 function el(name, attrs, parent) {
   const node = document.createElementNS(NS, name);
   for (const [k, v] of Object.entries(attrs || {})) if (v !== undefined && v !== null) node.setAttribute(k, v);
@@ -47,6 +60,8 @@ async function main() {
   let selected = null; // { kind: 'point' | 'piece', id }
   let hover = null;
   let cutNow = null; // index into data.cuts while a golden cut is lit on the figure
+  let segNow = null; // id of a segment lit from the formulas table (one of data.pieces or data.lengths)
+  const segData = new Map([...data.pieces, ...data.lengths].map((q) => [q.id, q]));
 
   // Layers: ruler under the shapes, lengths and marks above them.
   const layer = (name) => el('g', { class: `layer-${name}` });
@@ -144,8 +159,12 @@ async function main() {
         y: (y0 + y1) / 2 + oy * 12 + 5 + (p.labelDy || 0), // labelDx, labelDy: optional nudges in px (EF sits outside the grid edge, I5)
         'text-anchor': ox > 0 ? 'start' : ox < 0 ? 'end' : 'middle',
         'data-piece': p.id,
+        tabindex: 0,
+        role: 'img',
+        'aria-label': infoText({ kind: 'piece', id: p.id }).speak,
       }, gLengths);
       t.textContent = p.label;
+      t.addEventListener('focus', () => { selected = { kind: 'piece', id: p.id }; hover = null; drawMarks(); refreshInfo(); });
     }
   }
 
@@ -178,9 +197,20 @@ async function main() {
     }
   }
 
+  // A segment picked in the formulas table: gold halo with the segment itself on top.
+  function drawSeg() {
+    if (segNow === null) return;
+    const [a, b] = segNow.match(TOK);
+    const [x0, y0] = fig.px(...P(a)); const [x1, y1] = fig.px(...P(b));
+    const g = el('g', { class: 'cut-layer' }, gMarks);
+    el('path', { d: `M${x0} ${y0}L${x1} ${y1}`, class: 'cut-whole' }, g);
+    el('path', { d: `M${x0} ${y0}L${x1} ${y1}`, class: 'cut-part cut-long' }, g);
+  }
+
   function drawMarks() {
     gMarks.replaceChildren();
     drawCut();
+    drawSeg();
     const mark = (m, cls) => {
       if (!m) return;
       if (m.kind === 'point') {
@@ -208,17 +238,18 @@ async function main() {
         speak: `${p.id}: (${p.exact.join(', ')}), about (${p.at.map(dec).join(', ')}) in coordinates.`,
       };
     }
-    const q = data.pieces.find((x) => x.id === m.id);
-    const stepName = data.ruler.steps.find((s) => s.step === q.step).label;
-    return {
-      title: q.id,
-      html: `${q.label} = ${dec(q.lengthSquares.decimal)} grid squares (ruler step ${stepName}); ${q.lengthCoordinates.exact} = ${dec(q.lengthCoordinates.decimal)} in coordinates (side 2).`,
-    };
+    return segInfo(segData.get(m.id));
+  }
+  // A piece or a sheet-2 segment: the sheet label in grid squares, the exact length in coordinates.
+  function segInfo(q) {
+    const step = q.step ? ` (ruler step ${data.ruler.steps.find((s) => s.step === q.step).label})` : '';
+    const html = `${q.label} = ${dec(q.lengthSquares.decimal)} grid squares${step}; ${q.lengthCoordinates.exact} = ${dec(q.lengthCoordinates.decimal)} in coordinates (side 2).`;
+    return { title: q.id, html, speak: `${q.id}: ${html}` };
   }
 
   function refreshInfo() {
     const m = hover || selected;
-    const t = infoText(m) || (cutNow !== null ? cutInfo(data.cuts[cutNow]) : null);
+    const t = infoText(m) || (segNow !== null ? segInfo(segData.get(segNow)) : null) || (cutNow !== null ? cutInfo(data.cuts[cutNow]) : null);
     info.replaceChildren();
     if (!t) { info.textContent = 'Hover, tap or Tab to a point; hover or tap a piece or its length.'; info.classList.add('muted'); return; }
     info.classList.remove('muted');
@@ -307,7 +338,7 @@ async function main() {
   fig.set(c);
 
   // ----- tabs: the recipe and the golden cuts share the panel beside the figure -----
-  const TABS = ['recipe', 'cuts'];
+  const TABS = ['recipe', 'cuts', 'formulas'];
   const tabEls = Object.fromEntries(TABS.map((n) => [n, document.getElementById(`tab-${n}`)]));
   let tab = 'recipe';
   function showTab(name, { focus = false } = {}) {
@@ -381,7 +412,7 @@ async function main() {
     const forward = step === null || i > step;
     step = i;
     selected = null; hover = null;
-    if (cutNow !== null) { cutNow = null; renderCuts(); }
+    if (cutNow !== null || segNow !== null) { cutNow = null; segNow = null; renderCuts(); syncFormulas(); }
     const done = i === N;
     fig.show(done ? N : i + 1, done, forward);
     if (hash) history.replaceState(null, '', location.pathname + location.search + hashFor(i));
@@ -445,6 +476,7 @@ async function main() {
 
   // #recipe-4 is step 4; #recipe-done is Completed; #recipe is the finished sheet.
   function fromHash(initial) {
+    if (location.hash === '#formulas') { showTab('formulas'); if (!initial) document.querySelector('.explorer-layout').scrollIntoView({ block: 'start' }); return; }
     if (location.hash === '#cuts') { showTab('cuts'); if (!initial) document.querySelector('.explorer-layout').scrollIntoView({ block: 'start' }); return; }
     const m = /^#recipe-(\d+|done)$/.exec(location.hash);
     if (m) {
@@ -495,23 +527,92 @@ async function main() {
     cutsBox.querySelectorAll('.cut-row').forEach((b) => b.addEventListener('click', () => selectCut(Number(b.dataset.cut))));
     document.getElementById('cut-clear')?.addEventListener('click', () => selectCut(null));
   }
-  function selectCut(k) {
+  function showLit() { // keep the figure in view after a row is picked
+    const r = svg.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > innerHeight) svg.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  // stay: true lights the cut but keeps the current tab (the formulas list links here).
+  function selectCut(k, { stay = false } = {}) {
     k = k === cutNow ? null : k;
     if (k !== null && step !== null) showOverview(false); // cuts are shown on the finished sheet
-    cutNow = k;
-    showTab('cuts');
+    cutNow = k; segNow = null;
+    if (!stay) showTab('cuts');
     selected = null; hover = null;
-    drawMarks(); refreshInfo(); renderCuts();
+    drawMarks(); refreshInfo(); renderCuts(); syncFormulas();
     if (k !== null) {
-      const r = svg.getBoundingClientRect();
-      if (r.top < 0 || r.bottom > innerHeight) svg.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-      cutsBox.querySelector(`.cut-row[data-cut="${k}"]`)?.focus({ preventScroll: true });
+      showLit();
+      if (!stay) cutsBox.querySelector(`.cut-row[data-cut="${k}"]`)?.focus({ preventScroll: true });
     }
   }
+  function selectSeg(id) {
+    id = id === segNow ? null : id;
+    if (id !== null && step !== null) showOverview(false);
+    segNow = id; cutNow = null;
+    selected = null; hover = null;
+    drawMarks(); refreshInfo(); renderCuts(); syncFormulas();
+    if (id !== null) showLit();
+  }
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && cutNow !== null && step === null) selectCut(null);
+    if (e.key !== 'Escape' || step !== null) return;
+    if (cutNow !== null) selectCut(null, { stay: tab !== 'cuts' });
+    else if (segNow !== null) selectSeg(segNow);
   });
   renderCuts();
+
+  // ----- formulas: sheet 2 as readable sections beside the figure -----
+  const fBox = document.getElementById('formulas');
+  const cutIndex = new Map(data.cuts.map((ct, k) => [ct.id, k]));
+  const f6 = (v) => minus(v.toFixed(6));
+  function renderFormulas() {
+    const s2 = data.sheet2;
+    const consts = s2.constants.rows.map((r) => `<li><span class="num">${esc(r.lhs)} = ${esc(r.rhs)} ≈ ${f6(r.decimal)}</span></li>`).join('')
+      + `<li><span class="num">${s2.constants.identities.map(esc).join('<span class="gap"></span>')}</span></li>`;
+    const why = s2.why5.steps.map((t) => `<li class="num">${esc(t.text)}${t.note ? ` <span class="muted">(${esc(t.note)})</span>` : ''}</li>`).join('');
+    const total = data.ruler.steps.reduce((a, t) => a + t.squares, 0);
+    const bar = data.ruler.steps.map((t) => `<span class="f-step ${STEP_CLASS[t.step]}" style="flex:${t.squares}">${esc(t.label)}</span>`).join('');
+    const ticks = data.ruler.levels.map((v, i) => `<span style="left:${((v + 3) / 6 * 100).toFixed(2)}%">${esc(data.ruler.exact[i])}</span>`).join('');
+    const rows = s2.table.map((id) => {
+      const q = segData.get(id);
+      return `<tr data-seg="${esc(id)}"><th scope="row"><button type="button" class="seg-row" data-seg="${esc(id)}" aria-pressed="false">${esc(id)}</button></th>`
+        + `<td class="f-label ${q.step ? STEP_CLASS[q.step] : ''}">${esc(q.label)}</td><td class="num">${esc(q.lengthCoordinates.exact)}</td><td class="num r">${minus(q.lengthCoordinates.decimal.toFixed(3))}</td></tr>`;
+    }).join('');
+    const groups = s2.whyGolden.groups.map((g) => `
+      <div class="f-group"><p class="num f-work">${esc(g.work)}</p>${g.note ? `<p class="muted small">${esc(g.note)}</p>` : ''}
+      <p class="chips">${g.cuts.map((id) => `<button type="button" class="chip" data-cutid="${esc(id)}" aria-pressed="false">${esc(id)}</button>`).join('')}</p></div>`).join('');
+    fBox.innerHTML = `
+      <p class="formulas-intro muted small">${esc(s2.intro)} Capital Φ = 1.618…, small φ = 0.618…. Ratios have no unit; lengths say whether they are in grid squares or in coordinates (grid side 2).</p>
+      <section class="f-sec" aria-labelledby="f-constants"><h3 id="f-constants">Constants</h3><ul class="f-lines">${consts}</ul></section>
+      <section class="f-sec" aria-labelledby="f-why5"><h3 id="f-why5">Why √5 starts it</h3><p>${esc(s2.why5.intro)}</p><ul class="f-lines">${why}</ul><p>${esc(s2.why5.outro)}</p></section>
+      <section class="f-sec" aria-labelledby="f-ruler"><h3 id="f-ruler">The golden ruler</h3>
+        <div class="f-ruler" role="img" aria-label="The ruler from −3 to 3 in five steps: φ², φ, 1, φ, φ²"><div class="f-bar">${bar}</div><div class="f-ticks">${ticks}</div></div>
+        <p class="num">steps (grid squares): ${esc(s2.ruler.stepsLine)} <span class="gap"></span>${esc(s2.ruler.sum)} (computed: ${dec(total)})</p>
+        <p class="num">lengths (coordinates, side 2): ${s2.ruler.lengths.map(esc).join(', ')}</p>
+        <p class="muted small">${esc(s2.ruler.note)}</p></section>
+      <section class="f-sec" aria-labelledby="f-table"><h3 id="f-table">Segment lengths</h3>
+        <p class="muted small">Pick a segment to light it on the figure.</p>
+        <table class="f-table"><thead><tr><th scope="col">segment</th><th scope="col">sheet label (squares)</th><th scope="col">length (coordinates)</th><th scope="col" class="r">decimal (coord.)</th></tr></thead><tbody>${rows}</tbody></table>
+        <p class="muted small">${esc(s2.tableNote)}</p></section>
+      <section class="f-sec" aria-labelledby="f-golden"><h3 id="f-golden">Why each cut is golden</h3><p>${esc(s2.whyGolden.intro)}</p>${groups}</section>
+      <section class="f-sec" aria-labelledby="f-not"><h3 id="f-not">Not golden</h3>${s2.notGolden.map((t) => `<p>${esc(t)}</p>`).join('')}</section>`;
+    syncFormulas();
+  }
+  function syncFormulas() {
+    for (const b of fBox.querySelectorAll('.seg-row')) {
+      const on = b.dataset.seg === segNow;
+      b.setAttribute('aria-pressed', String(on));
+      b.closest('tr').classList.toggle('lit', on);
+    }
+    for (const b of fBox.querySelectorAll('.chip')) b.setAttribute('aria-pressed', String(cutIndex.get(b.dataset.cutid) === cutNow));
+  }
+  fBox.addEventListener('click', (e) => {
+    const row = e.target.closest('tr[data-seg]');
+    if (row && !e.target.closest('button')) { selectSeg(row.dataset.seg); return; }
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.seg) selectSeg(b.dataset.seg);
+    else if (b.dataset.cutid) selectCut(cutIndex.get(b.dataset.cutid), { stay: true });
+  });
+  renderFormulas();
   initCalipers(document.getElementById('calipers'), document.getElementById('calipers-open'), document.getElementById('calipers-readout'));
 
   document.getElementById('zoom-in').onclick = () => fig.zoom(1.25);
