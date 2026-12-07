@@ -5,6 +5,9 @@
   --accent: #1b7a7a;
   --gold: #a8741a;
   --part-a: #2f6db3;
+  --coral: #c0475a; /* sheet 3: V */
+  --violet: #6f55c4; /* sheet 3: H */
+  --green: #2f8a5a; /* sheet 3: the mirror twin */
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -13,6 +16,9 @@
     --accent: #4fc1bd;
     --gold: #e0b35a;
     --part-a: #86b6ec;
+    --coral: #f09aa7;
+    --violet: #b6a3f2;
+    --green: #7dd3a0;
   }
 }
 
