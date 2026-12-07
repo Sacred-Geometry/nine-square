@@ -45,6 +45,7 @@ async function main() {
   const pointShown = (id) => { const o = fig.c.objects.get(id); return !o || o.step < fig.shown; };
   let selected = null; // { kind: 'point' | 'piece', id }
   let hover = null;
+  let cutNow = null; // index into data.cuts while a golden cut is lit on the figure
 
   // Layers: ruler under the shapes, lengths and marks above them.
   const layer = (name) => el('g', { class: `layer-${name}` });
@@ -134,8 +135,37 @@ async function main() {
   }
 
   // ----- selection marks and the info card -----
+  // A lit golden cut: the whole segment faint, the long part gold, the short part teal, a ring on the cut point.
+  const TOK = /i′|i|[A-Z]/g;
+  function cutShapes(ct) {
+    if (ct.shapes) return { shapes: ct.shapes, whole: ct.whole, at: ct.at };
+    const seg = (name, role) => { const [a, b] = name.match(TOK); return { role, kind: 'segment', from: P(a), to: P(b) }; };
+    const [a, b] = ct.segment.match(TOK);
+    return { shapes: [seg(ct.long, 'long'), seg(ct.short, 'short')], whole: { from: P(a), to: P(b) }, at: P(ct.point) };
+  }
+  function drawCut() {
+    if (cutNow === null) return;
+    const ct = data.cuts[cutNow];
+    const { shapes, whole, at } = cutShapes(ct);
+    const g = el('g', { class: 'cut-layer' }, gMarks);
+    const line = (f, t, cls) => { const [x0, y0] = fig.px(...f); const [x1, y1] = fig.px(...t); el('path', { d: `M${x0} ${y0}L${x1} ${y1}`, class: cls }, g); };
+    if (whole) line(whole.from, whole.to, 'cut-whole');
+    for (const sh of shapes) {
+      if (sh.kind === 'rect') {
+        const [x0, y0] = fig.px(...sh.from); const [x1, y1] = fig.px(...sh.to);
+        el('rect', { x: Math.min(x0, x1), y: Math.min(y0, y1), width: Math.abs(x1 - x0), height: Math.abs(y1 - y0), class: `cut-rect cut-${sh.role}` }, g);
+      } else line(sh.from, sh.to, `cut-part cut-${sh.role}`);
+    }
+    if (at) {
+      const [x, y] = fig.px(...at);
+      el('circle', { cx: x, cy: y, r: 9, class: 'cut-ring' }, g);
+      if (ct.atLabel) el('text', { x, y: y - 16, class: 'cut-at', 'text-anchor': 'middle' }, g).textContent = ct.atLabel;
+    }
+  }
+
   function drawMarks() {
     gMarks.replaceChildren();
+    drawCut();
     const mark = (m, cls) => {
       if (!m) return;
       if (m.kind === 'point') {
@@ -311,6 +341,7 @@ async function main() {
     const forward = step === null || i > step;
     step = i;
     selected = null; hover = null;
+    if (cutNow !== null) { cutNow = null; renderCuts(); }
     const done = i === N;
     fig.show(done ? N : i + 1, done, forward);
     if (hash) history.replaceState(null, '', location.pathname + location.search + hashFor(i));
@@ -384,6 +415,56 @@ async function main() {
   window.addEventListener('hashchange', () => fromHash(false));
   showOverview(false, { hash: false });
   fromHash(true);
+
+  // ----- golden cuts explorer: pick a row, see its cut on the figure and the ratio worked out -----
+  const cutsBox = document.getElementById('cuts-body');
+  const PHI = (1 + Math.sqrt(5)) / 2; // Φ, computed
+  const lenOf = new Map([...data.pieces, ...data.lengths].map((q) => [q.id, q.lengthSquares]));
+  const cutLen = (ct, which) => ct[`${which}Value`] || lenOf.get(ct[which]);
+  function cutDetail(ct) {
+    const L = cutLen(ct, 'long'); const S = cutLen(ct, 'short');
+    const ratio = L.decimal / S.decimal;
+    const isArea = ct.unit !== 'grid squares';
+    const part = (name, v) => `${esc(name)} = ${esc(v.exact)} ≈ ${dec(v.decimal)}`;
+    return `
+      <h3 id="cut-title">${esc(ct.id)}</h3>
+      <p class="cut-statement num">${esc(ct.statement)} <span class="muted">(${esc(ct.ratio)})</span></p>
+      <dl class="cut-facts">
+        <dt>Where</dt><dd>${esc(ct.point)} cuts ${esc(ct.segment)}.</dd>
+        <dt>Long</dt><dd class="num">${part(ct.long, L)} ${esc(ct.unit)}</dd>
+        <dt>Short</dt><dd class="num">${part(ct.short, S)} ${esc(ct.unit)}</dd>
+        <dt>Exactly</dt><dd class="num">${esc(ct.work)}</dd>
+        <dt>Decimals</dt><dd class="num">${dec(L.decimal)} ÷ ${dec(S.decimal)} = ${dec(ratio)}, and Φ = (1 + √5) ÷ 2 = ${dec(PHI)}.</dd>
+      </dl>
+      ${isArea ? '<p class="muted small">Areas: the rectangle above the chord y = √5 is 1 × φ grid squares, the sliver from the chord up to y = 3 is 1 × φ².</p>' : ''}`;
+  }
+  function renderCuts() {
+    const list = data.cuts.map((ct, k) => `<li><button type="button" class="cut-row" data-cut="${k}" aria-pressed="${k === cutNow}"><span class="cut-name">${esc(ct.id)}</span><span class="cut-eq num">${esc(ct.statement)}</span></button></li>`).join('');
+    cutsBox.innerHTML = `
+      <div id="cut-detail" class="cut-detail" aria-live="polite">${cutNow === null
+        ? '<p class="muted">Pick a row. Its segment and cut point light up on the figure above, with long ÷ short worked out here.</p>'
+        : cutDetail(data.cuts[cutNow])}</div>
+      <ul class="cut-list">${list}</ul>
+      ${cutNow === null ? '' : '<button type="button" class="link" id="cut-clear">Clear the highlight</button>'}`;
+    cutsBox.querySelectorAll('.cut-row').forEach((b) => b.addEventListener('click', () => selectCut(Number(b.dataset.cut))));
+    document.getElementById('cut-clear')?.addEventListener('click', () => selectCut(null));
+  }
+  function selectCut(k) {
+    k = k === cutNow ? null : k;
+    if (k !== null && step !== null) showOverview(false); // cuts are shown on the finished sheet
+    cutNow = k;
+    selected = null; hover = null;
+    drawMarks(); refreshInfo(); renderCuts();
+    if (k !== null) {
+      const r = svg.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > innerHeight) svg.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      cutsBox.querySelector(`.cut-row[data-cut="${k}"]`)?.focus({ preventScroll: true });
+    }
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && cutNow !== null && step === null) selectCut(null);
+  });
+  renderCuts();
 
   document.getElementById('zoom-in').onclick = () => fig.zoom(1.25);
   document.getElementById('zoom-out').onclick = () => fig.zoom(1 / 1.25);

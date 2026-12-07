@@ -883,6 +883,18 @@
     "exact": "√5 + 3",
     "decimal": 5.236068
    }
+  },
+  {
+   "id": "DF",
+   "label": "√2",
+   "lengthSquares": {
+    "exact": "√2",
+    "decimal": 1.414214
+   },
+   "lengthCoordinates": {
+    "exact": "2√2",
+    "decimal": 2.828427
+   }
   }
  ],
  "cuts": [
@@ -894,7 +906,9 @@
    "short": "AB",
    "ratio": "long ÷ short = Φ",
    "statement": "BD ÷ AB = Φ",
-   "mirrored": true
+   "mirrored": true,
+   "work": "BD ÷ AB = √2 ÷ √2 φ = 1 ÷ φ = Φ",
+   "unit": "grid squares"
   },
   {
    "id": "D on BE",
@@ -904,7 +918,9 @@
    "short": "DE",
    "ratio": "long ÷ short = Φ",
    "statement": "BD ÷ DE = Φ",
-   "mirrored": true
+   "mirrored": true,
+   "work": "BD ÷ DE = √2 ÷ √2 φ = 1 ÷ φ = Φ",
+   "unit": "grid squares"
   },
   {
    "id": "E on DF",
@@ -914,7 +930,9 @@
    "short": "EF",
    "ratio": "long ÷ short = Φ",
    "statement": "DE ÷ EF = Φ",
-   "mirrored": true
+   "mirrored": true,
+   "work": "DE ÷ EF = √2 φ ÷ √2 φ² = 1 ÷ φ = Φ",
+   "unit": "grid squares"
   },
   {
    "id": "D on AF",
@@ -924,7 +942,9 @@
    "short": "DF",
    "ratio": "long ÷ short = Φ",
    "statement": "AD ÷ DF = Φ",
-   "mirrored": true
+   "mirrored": true,
+   "work": "AD ÷ DF = √2 Φ ÷ √2 = Φ",
+   "unit": "grid squares"
   },
   {
    "id": "i on JH",
@@ -934,7 +954,9 @@
    "short": "iH",
    "ratio": "long ÷ short = Φ",
    "statement": "Ji ÷ iH = Φ",
-   "mirrored": true
+   "mirrored": true,
+   "work": "Ji ÷ iH = φ ÷ φ² = 1 ÷ φ = Φ",
+   "unit": "grid squares"
   },
   {
    "id": "J on Bi",
@@ -944,7 +966,9 @@
    "short": "Ji",
    "ratio": "long ÷ short = Φ",
    "statement": "BJ ÷ Ji = Φ",
-   "mirrored": true
+   "mirrored": true,
+   "work": "BJ ÷ Ji = 1 ÷ φ = Φ",
+   "unit": "grid squares"
   },
   {
    "id": "B on Li",
@@ -954,7 +978,9 @@
    "short": "LB",
    "ratio": "long ÷ short = Φ",
    "statement": "Bi ÷ LB = Φ",
-   "mirrored": true
+   "mirrored": true,
+   "work": "Bi ÷ LB = Φ ÷ 1 = Φ",
+   "unit": "grid squares"
   },
   {
    "id": "i on Gi′",
@@ -964,7 +990,9 @@
    "short": "Gi",
    "ratio": "long ÷ short = Φ",
    "statement": "ii′ ÷ Gi = Φ",
-   "mirrored": true
+   "mirrored": true,
+   "work": "ii′ ÷ Gi = 1 ÷ φ = Φ",
+   "unit": "grid squares"
   },
   {
    "id": "i′ on iE",
@@ -974,17 +1002,70 @@
    "short": "i′E",
    "ratio": "long ÷ short = Φ",
    "statement": "ii′ ÷ i′E = Φ",
-   "mirrored": true
+   "mirrored": true,
+   "work": "ii′ ÷ i′E = 1 ÷ φ = Φ",
+   "unit": "grid squares"
   },
   {
    "id": "−√5 on the axis",
    "point": "−√5 on the ruler",
    "segment": "−3 … −1",
-   "long": "φ step",
-   "short": "φ² step",
+   "long": "−√5 … −1 (φ step)",
+   "short": "−3 … −√5 (φ² step)",
    "ratio": "long ÷ short = Φ",
    "statement": "φ ÷ φ² = Φ",
-   "mirrored": true
+   "mirrored": true,
+   "work": "(√5 − 1) ÷ (3 − √5) = (√5 − 1)(3 + √5) ÷ 4 = (1 + √5) ÷ 2 = Φ; in grid squares φ ÷ φ² = Φ",
+   "unit": "grid squares",
+   "at": [
+    -2.2360679775,
+    0
+   ],
+   "atLabel": "−√5",
+   "longValue": {
+    "exact": "φ",
+    "decimal": 0.618034
+   },
+   "shortValue": {
+    "exact": "φ²",
+    "decimal": 0.381966
+   },
+   "shapes": [
+    {
+     "role": "short",
+     "kind": "segment",
+     "from": [
+      -3,
+      0
+     ],
+     "to": [
+      -2.2360679775,
+      0
+     ]
+    },
+    {
+     "role": "long",
+     "kind": "segment",
+     "from": [
+      -2.2360679775,
+      0
+     ],
+     "to": [
+      -1,
+      0
+     ]
+    }
+   ],
+   "whole": {
+    "from": [
+     -3,
+     0
+    ],
+    "to": [
+     -1,
+     0
+    ]
+   }
   },
   {
    "id": "Upper-square area",
@@ -994,7 +1075,43 @@
    "short": "sliver (1 × φ²)",
    "ratio": "area ÷ area = Φ",
    "statement": "φ ÷ φ² = Φ",
-   "mirrored": false
+   "mirrored": false,
+   "work": "φ ÷ φ² = 1 ÷ φ = Φ",
+   "unit": "grid squares²",
+   "longValue": {
+    "exact": "φ",
+    "decimal": 0.618034
+   },
+   "shortValue": {
+    "exact": "φ²",
+    "decimal": 0.381966
+   },
+   "shapes": [
+    {
+     "role": "long",
+     "kind": "rect",
+     "from": [
+      -1,
+      1
+     ],
+     "to": [
+      1,
+      2.2360679775
+     ]
+    },
+    {
+     "role": "short",
+     "kind": "rect",
+     "from": [
+      -1,
+      2.2360679775
+     ],
+     "to": [
+      1,
+      3
+     ]
+    }
+   ]
   }
  ]
 }
