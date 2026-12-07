@@ -90,43 +90,99 @@
     "text": "Draw a 3×3 grid of squares of side 2 centred at C = (0, 0): lines x and y = ±1, ±3 (coordinate units).",
     "draw": [
      {
-      "line": "x=-3",
-      "x": -3,
+      "segment": "x=-3",
+      "from": [
+       -3,
+       -3
+      ],
+      "to": [
+       -3,
+       3
+      ],
       "style": "grid"
      },
      {
-      "line": "x=-1",
-      "x": -1,
+      "segment": "x=-1",
+      "from": [
+       -1,
+       -3
+      ],
+      "to": [
+       -1,
+       3
+      ],
       "style": "grid"
      },
      {
-      "line": "x=1",
-      "x": 1,
+      "segment": "x=1",
+      "from": [
+       1,
+       -3
+      ],
+      "to": [
+       1,
+       3
+      ],
       "style": "grid"
      },
      {
-      "line": "x=3",
-      "x": 3,
+      "segment": "x=3",
+      "from": [
+       3,
+       -3
+      ],
+      "to": [
+       3,
+       3
+      ],
       "style": "grid"
      },
      {
-      "line": "y=-3",
-      "y": -3,
+      "segment": "y=-3",
+      "from": [
+       -3,
+       -3
+      ],
+      "to": [
+       3,
+       -3
+      ],
       "style": "grid"
      },
      {
-      "line": "y=-1",
-      "y": -1,
+      "segment": "y=-1",
+      "from": [
+       -3,
+       -1
+      ],
+      "to": [
+       3,
+       -1
+      ],
       "style": "grid"
      },
      {
-      "line": "y=1",
-      "y": 1,
+      "segment": "y=1",
+      "from": [
+       -3,
+       1
+      ],
+      "to": [
+       3,
+       1
+      ],
       "style": "grid"
      },
      {
-      "line": "y=3",
-      "y": 3,
+      "segment": "y=3",
+      "from": [
+       -3,
+       3
+      ],
+      "to": [
+       3,
+       3
+      ],
       "style": "grid"
      }
     ]
@@ -148,16 +204,14 @@
     "text": "Draw the diagonal y = x. It meets the circle at A = (−√5, −√5) and E = (√5, √5). B = (−1, −1) and D = (1, 1) are corners of the centre square; F = (3, 3) is the grid corner.",
     "draw": [
      {
-      "line": "y=x",
-      "through": [
-       [
-        0,
-        0
-       ],
-       [
-        1,
-        1
-       ]
+      "segment": "y=x",
+      "from": [
+       -3,
+       -3
+      ],
+      "to": [
+       3,
+       3
       ],
       "style": "light"
      },
@@ -577,6 +631,7 @@
    "from": "A",
    "to": "B",
    "label": "√2 φ",
+   "labelAt": "nw",
    "step": "phi",
    "lengthSquares": {
     "exact": "√2 φ",
@@ -592,6 +647,7 @@
    "from": "B",
    "to": "D",
    "label": "√2",
+   "labelAt": "se",
    "step": "one",
    "lengthSquares": {
     "exact": "√2",
@@ -607,6 +663,7 @@
    "from": "D",
    "to": "E",
    "label": "√2 φ",
+   "labelAt": "se",
    "step": "phi",
    "lengthSquares": {
     "exact": "√2 φ",
@@ -622,6 +679,7 @@
    "from": "E",
    "to": "F",
    "label": "√2 φ²",
+   "labelAt": "nw",
    "step": "phi2",
    "lengthSquares": {
     "exact": "√2 φ²",
@@ -637,6 +695,7 @@
    "from": "L",
    "to": "B",
    "label": "1",
+   "labelAt": "e",
    "step": "one",
    "lengthSquares": {
     "exact": "1",
@@ -652,6 +711,7 @@
    "from": "B",
    "to": "J",
    "label": "1",
+   "labelAt": "w",
    "step": "one",
    "lengthSquares": {
     "exact": "1",
@@ -667,6 +727,7 @@
    "from": "J",
    "to": "i",
    "label": "φ",
+   "labelAt": "w",
    "step": "phi",
    "lengthSquares": {
     "exact": "φ",
@@ -682,6 +743,7 @@
    "from": "i",
    "to": "H",
    "label": "φ²",
+   "labelAt": "w",
    "step": "phi2",
    "lengthSquares": {
     "exact": "φ²",
@@ -697,6 +759,7 @@
    "from": "G",
    "to": "i",
    "label": "φ",
+   "labelAt": "sw",
    "step": "phi",
    "lengthSquares": {
     "exact": "φ",
@@ -712,6 +775,7 @@
    "from": "i",
    "to": "i′",
    "label": "1",
+   "labelAt": "s",
    "step": "one",
    "lengthSquares": {
     "exact": "1",
@@ -727,6 +791,7 @@
    "from": "i′",
    "to": "E",
    "label": "φ",
+   "labelAt": "s",
    "step": "phi",
    "lengthSquares": {
     "exact": "φ",

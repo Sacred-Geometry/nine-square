@@ -11,7 +11,7 @@ Mirrors the public steps in the owner's ledger. One step is one session and one 
 - [x] S4 Upload the sheets PDF and turn on Pages (owner)
 
 ## Phase 2 · Interactive figure
-- [ ] S5 Interactive figure: grid, circle, points and the golden ruler (Sonnet · high)
+- [x] S5 Interactive figure: grid, circle, points and the golden ruler (Sonnet · high)
 - [ ] S6 Rebuild recipe as a step player (Sonnet · medium)
 - [ ] S7 Golden cuts explorer (Sonnet · medium)
 - [ ] S8 Review the figure, recipe and cuts, and send notes (owner)
