@@ -161,7 +161,8 @@ async function main() {
       el('rect', { x: Math.min(x0, x1), y: Math.min(y0, y1), width: w, height: h }, g);
       const cx = (x0 + x1) / 2; const cy = (y0 + y1) / 2;
       const t = el('text', { class: 'rect-label', x: cx, 'text-anchor': 'middle', 'data-rect': q.id, tabindex: 0, role: 'img', 'aria-label': rectInfo(q).speak }, g);
-      const lines = (fig.size.w < 560 ? [q.sub] : [q.label, q.sub]).filter(Boolean); // I17: a narrow figure keeps the short line
+      let lines = (fig.size.w < 560 ? [q.sub] : [q.label, q.sub]).filter(Boolean); // I17: a narrow figure keeps the short line
+      if (q.tone === 'teal' && fig.size.w < 340) lines = []; // I19: the sliver is too short for text at 320 px; φ² beside it says the same
       lines.forEach((ln, k) => { el('tspan', { x: cx, y: cy + 4 + (k - (lines.length - 1) / 2) * 15 }, t).textContent = ln; });
       t.addEventListener('focus', () => { selected = { kind: 'rect', id: q.id }; hover = null; drawMarks(); refreshInfo(); });
     }
