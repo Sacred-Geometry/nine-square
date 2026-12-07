@@ -34,7 +34,7 @@ The rule: `O` is the origin (the centre of the circle and the grid, as on every 
 | `Q` | (√5 − 2, 1) | the self-similar copy's cut | `P` |
 | `R`, `S` | (√5, 1), (√5, 3) | corners of the wide rectangle | none |
 
-`docs/Golden-Ruler-Sheets.pdf` still uses the sheet 1 letters in the last column.
+`docs/Golden-Ruler-Sheets.pdf` (the owner's original sheets, no longer linked from the page) still uses the sheet 1 letters in the last column.
 
 | key | meaning |
 | --- | --- |
