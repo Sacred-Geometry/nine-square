@@ -752,7 +752,8 @@
    "from": "i",
    "to": "H",
    "label": "φ²",
-   "labelAt": "w",
+   "labelAt": "e",
+   "labelDy": -4,
    "step": "phi2",
    "lengthSquares": {
     "exact": "φ²",
@@ -1103,5 +1104,137 @@
     }
    ]
   }
- ]
+ ],
+ "sheet2": {
+  "title": "Sheet 2: formulas and segment lengths",
+  "intro": "Everything on sheet 1 follows from one circle, one grid, and three numbers: 1, √5 and 3.",
+  "constants": {
+   "rows": [
+    {
+     "lhs": "Φ",
+     "rhs": "(1 + √5) ÷ 2",
+     "decimal": 1.618034
+    },
+    {
+     "lhs": "φ",
+     "rhs": "1 ÷ Φ = Φ − 1",
+     "decimal": 0.618034
+    },
+    {
+     "lhs": "φ²",
+     "rhs": "1 − φ",
+     "decimal": 0.381966
+    },
+    {
+     "lhs": "Φ²",
+     "rhs": "Φ + 1",
+     "decimal": 2.618034
+    },
+    {
+     "lhs": "√5",
+     "rhs": "Φ + φ = 2Φ − 1",
+     "decimal": 2.236068
+    }
+   ],
+   "identities": [
+    "φ + φ² = 1",
+    "1 + φ = Φ"
+   ]
+  },
+  "why5": {
+   "intro": "The circle meets the diagonal y = x where 2x² = 10:",
+   "steps": [
+    {
+     "text": "x² + x² = 10 ⇒ x = √5",
+     "note": "point E"
+    },
+    {
+     "text": "√5 − 1 = 2φ",
+     "note": "and"
+    },
+    {
+     "text": "3 − √5 = 2φ²",
+     "note": ""
+    },
+    {
+     "text": "(√5 − 1) ÷ (3 − √5) = 2φ ÷ 2φ² = 1 ÷ φ = Φ",
+     "note": ""
+    }
+   ],
+   "outro": "So √5 cuts the interval [1, 3] in the golden ratio, and every coordinate in the figure is one of 0, ±1, ±√5, ±3."
+  },
+  "ruler": {
+   "stepsLine": "φ², φ, 1, φ, φ²",
+   "sum": "Σ = 3",
+   "lengths": [
+    "3 − √5",
+    "√5 − 1",
+    "2",
+    "√5 − 1",
+    "3 − √5"
+   ],
+   "note": "The same levels run along both axes, so every point sits on the ruler."
+  },
+  "table": [
+   "AB",
+   "BD",
+   "DE",
+   "EF",
+   "AD",
+   "AF",
+   "EA",
+   "GE",
+   "Bi",
+   "Li"
+  ],
+  "tableNote": "Sheet 1 labels are lengths in grid squares = the coordinate length ÷ 2 (for example AF = 7.405 ÷ 2 = 3.702 squares = √2 Φ²). A 45° piece is √2 × the ruler step it is coloured by. EA is the circle's diameter.",
+  "whyGolden": {
+   "intro": "Every golden cut on sheet 1 reduces to one of five short sums. Pick a cut to light it on the figure.",
+   "groups": [
+    {
+     "work": "φ ÷ φ² = 1 ÷ φ = Φ",
+     "cuts": [
+      "E on DF",
+      "i on JH",
+      "−√5 on the axis"
+     ]
+    },
+    {
+     "work": "1 ÷ φ = Φ",
+     "cuts": [
+      "B on AD",
+      "D on BE",
+      "J on Bi",
+      "i on Gi′",
+      "i′ on iE"
+     ]
+    },
+    {
+     "work": "(1 + φ) ÷ 1 = Φ ÷ 1 = Φ",
+     "cuts": [
+      "B on Li"
+     ]
+    },
+    {
+     "work": "(φ + 1) ÷ (φ + φ²) = Φ ÷ 1 = Φ",
+     "cuts": [
+      "D on AF"
+     ]
+    },
+    {
+     "work": "area: φ ÷ φ² = Φ, and φ + φ² = 1",
+     "cuts": [
+      "Upper-square area"
+     ],
+     "note": "the upper-middle square split by the chord"
+    }
+   ]
+  },
+  "notGolden": [
+   "Perimeter ÷ circumference = 24 ÷ 2π√10 ≈ 1.208. Circle area ÷ grid area = 10π ÷ 36 ≈ 0.873. Ki ÷ iH = √5 ÷ (3 − √5) = (√5 ÷ 2) Φ² ≈ 2.927.",
+   "Axis points (±√10, 0) and (0, ±√10): √10 = √2 · √5 adds a factor √2, which gives a regular octagon with the silver ratio 1 + √2, not Φ.",
+   "Sheet 2 reports that no 36°–72°–72° or 36°–36°–108° triangle appears among the labelled points; the triangles present are right triangles with legs in the ratio Φ.",
+   "The circle overshoots the grid edge by √10 − 3 = 1 ÷ (3 + √10), where 3 + √10 ≈ 6.162 is the sixth metallic mean (Φ is the first)."
+  ]
+ }
 }

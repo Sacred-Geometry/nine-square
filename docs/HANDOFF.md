@@ -1,23 +1,20 @@
 # Handoff · nine-square
 
-Updated 7 Dec 2026, after S8. Live: https://sacred-geometry.github.io/nine-square/ (Pages, `main`, root).
+Updated 7 Dec 2026, after S9. Live: https://sacred-geometry.github.io/nine-square/ (Pages, `main`, root).
 
 ## State
-Sheet 1 is a live SVG on golden-angle's unchanged `js/figure.js` and `js/geometry.js`. The hero has a title, the lede and a drawn logo (circle, grid, chord, diagonal, golden ruler). Below it the figure sits on the left and a side panel on the right: layer switches, then two tabs, Recipe (7-step player) and Golden cuts (11 cuts, long ÷ short = Φ). The figure stays in view while the panel scrolls (sticky). After it, `#phi` shows Φ, φ and φ² with the calipers ported from golden-angle (`js/calipers.js`, unchanged).
+Sheet 1 is a live SVG on golden-angle's unchanged `js/figure.js` and `js/geometry.js`. Under the hero sits a collapsed "Φ and φ" box (button "Click to expand" / "Click to hide") with the calipers. Below it the figure is on the left and a side panel on the right: layer switches, then three tabs: Recipe (7-step player), Golden cuts (11 cuts, long ÷ short = Φ) and Formulas (sheet 2: constants, why √5, the golden ruler, the segment-length table, why each cut is golden, Not golden). The figure stays in view while the panel scrolls (sticky under 820 px).
 
-## This session (S8)
-- Owner notes done: hero logo (static inline SVG, `.logo-*`), side-by-side layout, calipers port. The Φ and φ section sits after the figure to keep the figure high on the page.
-- I7: `DE` label nudged (`labelDx`). I8: `fig.fit` overridden in `app.js` with smaller padding; switches and info moved into the side panel and under the figure. I9: `mirrored` removed from the data and `CONTRIBUTING.md`. I11: the figure is sticky under 820 px, and a lit cut prints one line in `#info`.
-- D2: plain HTML and Unicode (no maths library). D5: solid and dashed kept.
-- Audits (milestone): NVIDIA `nemotron-3.5-lightning-30b-a3b` and OpenRouter free `nemotron-3.5-lightning`; 20 notes, none held up (list in the ledger-sync summary). Headless Chromium at 1280, 768, 375 and 320 px, light and dark: no console errors, no horizontal overflow.
+## This session (S9)
+- `data/figure.json` `sheet2` holds the sheet-2 text (format in `CONTRIBUTING.md`); `renderFormulas` in `js/app.js` draws it. A table row lights its segment on the figure; a "why golden" chip lights its cut without leaving the tab. D2: plain Unicode, no library. D6: the Φ and φ box is above the figure, collapsed; `#phi` opens it.
+- I3: piece labels take focus (Tab) and fill the info bar. I10: `CONTRIBUTING.md` now documents every data format. I12: the iH label moved to the right of the piece. I13: figure height between 561 and 820 px is `min(78vw, max(340px, 52vh))`.
+- Headless Chromium at 1280, 700, 375 and 320 px, light and dark: no console errors, no horizontal overflow.
 
 ## Known problems
-- Only points take keyboard focus; pieces are hover or tap only.
-- `CONTRIBUTING.md` covers only `cuts`; the other formats are still in `AGENTS.md`.
+- At 320 px the `φ²` label on iH sits close to the `i` label.
+- The sheet prints AD as 4.577; the exact value 2√2 Φ gives 4.576 (the page shows the computed value).
 - Golden-angle's header has no link back to this page.
 - Sheet 1 shades the 1 × φ and 1 × φ² rectangles; the page draws them only for the area cut.
-- The `φ²` label on iH touches the circle near H at 320 px and on desktop.
-- Between 561 and 820 px the figure is small next to its panel (height from `42vh`).
 
 ## Next
-S9 Formulas, segment lengths and why √5 (Sonnet · medium).
+S10 Golden rectangles, triangles and the spiral seed (Sonnet · high).

@@ -52,6 +52,7 @@
   .stage .figure { height: min(92vw, max(250px, 42vh)); }
   .info { min-height: 2.9em; padding: 0.45rem 0.8rem; font-size: 0.85rem; }
 }
+@media (min-width: 561px) and (max-width: 820px) { .stage .figure { height: min(78vw, max(340px, 52vh)); } } /* I13: a tablet has room for a larger figure */
 @media (max-width: 820px) and (max-height: 520px) { .stage { position: static; } .stage .figure { height: 80vh; } }
 
 .ruler-step.step-phi2 { fill: var(--accent); }
@@ -122,3 +123,58 @@
 .phi-defs { grid-column: auto; grid-row: auto; grid-template-columns: 1fr; }
 .calipers-card { max-width: 560px; }
 @media (max-width: 820px) { .phi-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Φ and φ: a collapsible box above the figure (D6) ---------- */
+.phi { padding-block: clamp(1rem, 2.4vw, 1.6rem) 0; }
+.phi-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding: 0.7rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.phi-bar h2 { margin: 0; font-size: clamp(1.15rem, 2.2vw, 1.4rem); }
+.phi-toggle { font: 600 0.9rem var(--sans); color: var(--ink); background: none; border: 1px solid var(--gold); border-radius: 999px; padding: 0.4rem 1rem; min-height: 40px; cursor: pointer; }
+.phi-toggle:hover { background: color-mix(in srgb, var(--gold) 14%, var(--surface)); }
+.phi-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.phi-body { padding-top: 1.2rem; }
+.phi-body .section-head { max-width: 62rem; margin-bottom: 1.2rem; }
+
+/* ---------- keyboard focus on a piece label (I3) ---------- */
+.piece-label:focus { outline: none; }
+.piece-label:focus-visible { stroke: var(--gold); stroke-width: 6px; }
+
+/* ---------- Formulas tab: sheet 2 beside the figure ---------- */
+.formulas { padding: 0.8rem 0.9rem 1rem; }
+.formulas-intro { margin: 0 0 0.4rem; }
+.formulas p { margin: 0.35rem 0; font-size: 0.93rem; line-height: 1.5; }
+.f-sec { border-top: 1px solid var(--line); padding-top: 0.5rem; margin-top: 0.8rem; }
+.f-sec:first-of-type { border-top: 0; margin-top: 0.2rem; }
+.f-sec h3 { margin: 0 0 0.3rem; font-size: 1.05rem; }
+.f-lines { list-style: none; margin: 0.3rem 0; padding: 0; display: grid; gap: 0.3rem; font-size: 0.95rem; }
+.formulas .gap { display: inline-block; width: 1.4rem; }
+.f-ruler { position: relative; margin: 0.5rem 0 1.8rem; }
+.f-bar { display: flex; height: 26px; border-radius: 4px; overflow: hidden; }
+.f-step { display: flex; align-items: center; justify-content: center; font: 700 0.85rem var(--serif); color: var(--surface); min-width: 0; }
+.f-step.step-phi2 { background: var(--accent); }
+.f-step.step-phi { background: var(--gold); }
+.f-step.step-one { background: var(--part-a); }
+.f-ticks span { position: absolute; top: 30px; transform: translateX(-50%); font: 0.78rem var(--sans); color: var(--ink-soft); }
+.f-ticks span:first-child { transform: none; }
+.f-ticks span:last-child { transform: translateX(-100%); }
+.f-table { width: 100%; table-layout: auto; border-collapse: collapse; font-size: 0.86rem; margin: 0.4rem 0; }
+.f-table th, .f-table td { padding: 0.25rem 0.3rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.f-table thead th { font: 600 0.72rem/1.25 var(--sans); color: var(--muted); vertical-align: bottom; text-transform: none; letter-spacing: 0; white-space: normal; }
+.f-table td { overflow-wrap: anywhere; }
+.formulas { min-width: 0; }
+.f-table .r { text-align: right; }
+.f-label { font-family: var(--serif); font-weight: 700; }
+.f-label.step-phi2 { color: var(--accent); }
+.f-label.step-phi { color: var(--gold-strong); }
+.f-label.step-one { color: var(--part-a); }
+.f-table tr.lit { background: color-mix(in srgb, var(--gold) 14%, var(--surface)); }
+.seg-row { font: 700 0.9rem var(--sans); color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 0.2rem 0.5rem; min-height: 34px; min-width: 40px; cursor: pointer; }
+.seg-row:hover, .seg-row[aria-pressed="true"] { border-color: var(--gold); }
+.seg-row[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--gold); }
+.f-table tbody tr { cursor: pointer; }
+.seg-row:focus-visible, .chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.f-group { margin: 0.5rem 0; padding: 0.1rem 0 0.1rem 0.7rem; border-left: 2px solid var(--gold); }
+.f-work { font-weight: 700; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.chip { font: 0.85rem var(--sans); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 0.25rem 0.7rem; min-height: 34px; cursor: pointer; }
+.chip:hover, .chip[aria-pressed="true"] { border-color: var(--gold); }
+.chip[aria-pressed="true"] { background: color-mix(in srgb, var(--gold) 14%, var(--surface)); box-shadow: inset 0 0 0 1px var(--gold); }
