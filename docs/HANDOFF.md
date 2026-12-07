@@ -7,7 +7,7 @@ Sheet 1 is a live SVG on golden-angle's unchanged `js/figure.js` and `js/geometr
 
 ## Clean-up session (I18, I19, I20)
 - I18: `docs/Golden-Ruler-Sheets-current.pdf` is the page's own print sheets (3 A4 landscape pages, current letters, AD = 4.576), made with headless Chromium from the live page. The footer URL was set to the Pages address. The link row now has **Sheets PDF ↗** (new) and **Original PDF ↗** (the owner's source sheets, unchanged, earlier letters and AD 4.577). To rebuild: serve the repo, open the page, fire `beforeprint`, `page.pdf({preferCSSPageSize: true, printBackground: true})`.
-- I19: the sliver label is 9 px under 560 px and hidden under 340 px (φ² on the piece beside it says the same). The 1 × φ label still touches J at 320 px.
+- I19: the sliver label is 9 px under 560 px and hidden under 340 px (φ² on the piece beside it says the same). The 1 × φ label still touches L (old J) at 320 px.
 - I20: Copy SVG writes only styles that differ from the parent (75 KB to 25 KB, pixel-identical in light and dark).
 - I4 was stale: `CONTRIBUTING.md` exists and covers `labelAt`. I16 left open on purpose (re-run the outside audit before the Pages release).
 
@@ -19,6 +19,7 @@ Sheet 1 is a live SVG on golden-angle's unchanged `js/figure.js` and `js/geometr
 - Headless Chromium at 1280, 375 (light, dark) and 320 px: no console errors, no horizontal overflow; the print PDF is 3 pages in dark mode.
 
 ## Known problems
+- Point letters were redrawn before S11 (`CONTRIBUTING.md` has the old and new letters). The original `docs/Golden-Ruler-Sheets.pdf` still uses the old ones; `docs/Golden-Ruler-Sheets-current.pdf` and the page's printed sheets use the new ones.
 - Golden-angle's header has no link back to this page.
 
 ## Next

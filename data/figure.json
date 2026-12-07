@@ -2,7 +2,7 @@
  "version": 1,
  "unit": {
   "coordinates": "Coordinates use grid side 2: the 3×3 grid spans −3 to 3, so one grid square is 2 coordinate units.",
-  "lengths": "Sheet 1 labels are lengths in grid squares = coordinate length ÷ 2 (AF = √2 Φ² squares = 7.405 coordinate units = 3.702 squares). A 45° piece is √2 × the ruler step it is coloured by."
+  "lengths": "Sheet 1 labels are lengths in grid squares = coordinate length ÷ 2 (AE = √2 Φ² squares = 7.405 coordinate units = 3.702 squares). A 45° piece is √2 × the ruler step it is coloured by."
  },
  "source": "Golden Ruler Sheets.pdf, sheet 1 (points, where the golden ratio cuts) and sheet 2 (recipe, segment lengths).",
  "constants": {
@@ -83,12 +83,12 @@
   "tools": "1 circle, 8 grid lines",
   "result": {
    "vertex": "O",
-   "from": "H",
-   "to": "F"
+   "from": "M",
+   "to": "E"
   },
   "steps": [
    {
-    "text": "Draw a 3×3 grid of squares of side 2 centred at C = (0, 0): lines x and y = ±1, ±3 (coordinate units).",
+    "text": "Draw a 3×3 grid of squares of side 2 centred at O = (0, 0): lines x and y = ±1, ±3 (coordinate units).",
     "draw": [
      {
       "segment": "x=-3",
@@ -202,7 +202,7 @@
     ]
    },
    {
-    "text": "Draw the diagonal y = x. It meets the circle at A = (−√5, −√5) and E = (√5, √5). B = (−1, −1) and D = (1, 1) are corners of the centre square; F = (3, 3) is the grid corner.",
+    "text": "Draw the diagonal y = x. It meets the circle at A = (−√5, −√5) and D = (√5, √5). B = (−1, −1) and C = (1, 1) are corners of the centre square; E = (3, 3) is the grid corner.",
     "draw": [
      {
       "segment": "y=x",
@@ -243,18 +243,6 @@
      {
       "point": "C",
       "at": [
-       0,
-       0
-      ],
-      "exact": [
-       "0",
-       "0"
-      ],
-      "labelAt": "ne"
-     },
-     {
-      "point": "D",
-      "at": [
        1,
        1
       ],
@@ -265,7 +253,7 @@
       "labelAt": "se"
      },
      {
-      "point": "E",
+      "point": "D",
       "at": [
        2.23606797749979,
        2.23606797749979
@@ -277,7 +265,7 @@
       "labelAt": "se"
      },
      {
-      "point": "F",
+      "point": "E",
       "at": [
        3,
        3
@@ -291,10 +279,10 @@
     ]
    },
    {
-    "text": "Draw the chord y = √5 from G = (−√5, √5) to E. It crosses x = −1 at i and x = +1 at i′.",
+    "text": "Draw the chord y = √5 from F = (−√5, √5) to D. It crosses x = −1 at G and x = +1 at H.",
     "draw": [
      {
-      "point": "G",
+      "point": "F",
       "at": [
        -2.23606797749979,
        2.23606797749979
@@ -306,7 +294,7 @@
       "labelAt": "nw"
      },
      {
-      "point": "i",
+      "point": "G",
       "at": [
        -1,
        2.23606797749979
@@ -318,7 +306,7 @@
       "labelAt": "ne"
      },
      {
-      "point": "i′",
+      "point": "H",
       "at": [
        1,
        2.23606797749979
@@ -330,18 +318,18 @@
       "labelAt": "nw"
      },
      {
-      "segment": "GE",
-      "from": "G",
-      "to": "E",
+      "segment": "DF",
+      "from": "F",
+      "to": "D",
       "style": "light"
      }
     ]
    },
    {
-    "text": "On x = −1 mark L = (−1, −3), B, K = (−1, 0), J = (−1, 1), i = (−1, √5) and H = (−1, 3).",
+    "text": "On x = −1 mark J = (−1, −3), B, K = (−1, 0), L = (−1, 1), G = (−1, √5) and M = (−1, 3).",
     "draw": [
      {
-      "point": "L",
+      "point": "J",
       "at": [
        -1,
        -3
@@ -365,7 +353,7 @@
       "labelAt": "ne"
      },
      {
-      "point": "J",
+      "point": "L",
       "at": [
        -1,
        1
@@ -377,7 +365,7 @@
       "labelAt": "ne"
      },
      {
-      "point": "H",
+      "point": "M",
       "at": [
        -1,
        3
@@ -389,15 +377,15 @@
       "labelAt": "nw"
      },
      {
-      "segment": "LH",
-      "from": "L",
-      "to": "H",
+      "segment": "JM",
+      "from": "J",
+      "to": "M",
       "style": "light"
      }
     ]
    },
    {
-    "text": "Colour each piece by its ruler step (φ² teal, φ gold, 1 blue) and label it with its length. Lengths on the sheet are in grid squares; coordinate length = 2 × that. Shade the 1 × φ golden rectangle J, D, i′, i and the 1 × φ² sliver above the chord.",
+    "text": "Colour each piece by its ruler step (φ² teal, φ gold, 1 blue) and label it with its length. Lengths on the sheet are in grid squares; coordinate length = 2 × that. Shade the 1 × φ golden rectangle L, C, H, G and the 1 × φ² sliver above the chord.",
     "layers": ["lengths", "rects"],
     "draw": [
      {
@@ -407,63 +395,63 @@
       "style": "part-b"
      },
      {
-      "segment": "BD",
+      "segment": "BC",
       "from": "B",
-      "to": "D",
+      "to": "C",
       "style": "part-a"
+     },
+     {
+      "segment": "CD",
+      "from": "C",
+      "to": "D",
+      "style": "part-b"
      },
      {
       "segment": "DE",
       "from": "D",
       "to": "E",
-      "style": "part-b"
-     },
-     {
-      "segment": "EF",
-      "from": "E",
-      "to": "F",
       "style": "part-c"
      },
      {
-      "segment": "LB",
-      "from": "L",
+      "segment": "BJ",
+      "from": "J",
       "to": "B",
       "style": "part-a"
      },
      {
-      "segment": "BJ",
+      "segment": "BL",
       "from": "B",
-      "to": "J",
+      "to": "L",
       "style": "part-a"
      },
      {
-      "segment": "Ji",
-      "from": "J",
-      "to": "i",
+      "segment": "GL",
+      "from": "L",
+      "to": "G",
       "style": "part-b"
      },
      {
-      "segment": "iH",
-      "from": "i",
-      "to": "H",
+      "segment": "GM",
+      "from": "G",
+      "to": "M",
       "style": "part-c"
      },
      {
-      "segment": "Gi",
-      "from": "G",
-      "to": "i",
+      "segment": "FG",
+      "from": "F",
+      "to": "G",
       "style": "part-b"
      },
      {
-      "segment": "ii′",
-      "from": "i",
-      "to": "i′",
+      "segment": "GH",
+      "from": "G",
+      "to": "H",
       "style": "part-a"
      },
      {
-      "segment": "i′E",
-      "from": "i′",
-      "to": "E",
+      "segment": "DH",
+      "from": "H",
+      "to": "D",
       "style": "part-b"
      }
     ]
@@ -486,7 +474,7 @@
     0,
     0
    ],
-   "note": "Same point as C, the centre of the circle."
+   "note": "The origin: the centre of the circle and of the grid."
   },
   {
    "id": "A",
@@ -513,17 +501,6 @@
   {
    "id": "C",
    "exact": [
-    "0",
-    "0"
-   ],
-   "at": [
-    0,
-    0
-   ]
-  },
-  {
-   "id": "D",
-   "exact": [
     "1",
     "1"
    ],
@@ -533,7 +510,7 @@
    ]
   },
   {
-   "id": "E",
+   "id": "D",
    "exact": [
     "√5",
     "√5"
@@ -544,7 +521,7 @@
    ]
   },
   {
-   "id": "F",
+   "id": "E",
    "exact": [
     "3",
     "3"
@@ -555,7 +532,7 @@
    ]
   },
   {
-   "id": "G",
+   "id": "F",
    "exact": [
     "−√5",
     "√5"
@@ -566,18 +543,7 @@
    ]
   },
   {
-   "id": "H",
-   "exact": [
-    "−1",
-    "3"
-   ],
-   "at": [
-    -1,
-    3
-   ]
-  },
-  {
-   "id": "i",
+   "id": "G",
    "exact": [
     "−1",
     "√5"
@@ -588,7 +554,7 @@
    ]
   },
   {
-   "id": "i′",
+   "id": "H",
    "exact": [
     "1",
     "√5"
@@ -602,11 +568,11 @@
    "id": "J",
    "exact": [
     "−1",
-    "1"
+    "−3"
    ],
    "at": [
     -1,
-    1
+    -3
    ]
   },
   {
@@ -624,12 +590,88 @@
    "id": "L",
    "exact": [
     "−1",
-    "−3"
+    "1"
    ],
    "at": [
     -1,
-    -3
+    1
    ]
+  },
+  {
+   "id": "M",
+   "exact": [
+    "−1",
+    "3"
+   ],
+   "at": [
+    -1,
+    3
+   ]
+  },
+  {
+   "id": "N",
+   "exact": [
+    "−√5",
+    "0"
+   ],
+   "at": [
+    -2.2360679775,
+    0
+   ],
+   "shapeOnly": true,
+   "note": "Where the golden ruler cuts the x-axis; shown when its cut is lit."
+  },
+  {
+   "id": "P",
+   "exact": [
+    "1",
+    "−1"
+   ],
+   "at": [
+    1,
+    -1
+   ],
+   "shapeOnly": true,
+   "note": "Corner of the right triangle B, P, H; shown with that shape."
+  },
+  {
+   "id": "Q",
+   "exact": [
+    "√5 − 2",
+    "1"
+   ],
+   "at": [
+    0.2360679775,
+    1
+   ],
+   "shapeOnly": true,
+   "note": "On y = 1 and on the hypotenuse BH; shown with the shapes that use it."
+  },
+  {
+   "id": "R",
+   "exact": [
+    "√5",
+    "1"
+   ],
+   "at": [
+    2.2360679775,
+    1
+   ],
+   "shapeOnly": true,
+   "note": "Corner of the wide rectangle; shown with that shape."
+  },
+  {
+   "id": "S",
+   "exact": [
+    "√5",
+    "3"
+   ],
+   "at": [
+    2.2360679775,
+    3
+   ],
+   "shapeOnly": true,
+   "note": "Corner of the wide rectangle; shown with that shape."
   }
  ],
  "pieces": [
@@ -650,9 +692,9 @@
    }
   },
   {
-   "id": "BD",
+   "id": "BC",
    "from": "B",
-   "to": "D",
+   "to": "C",
    "label": "√2",
    "labelAt": "se",
    "step": "one",
@@ -666,9 +708,9 @@
    }
   },
   {
-   "id": "DE",
-   "from": "D",
-   "to": "E",
+   "id": "CD",
+   "from": "C",
+   "to": "D",
    "label": "√2 φ",
    "labelAt": "se",
    "labelDx": -8,
@@ -683,9 +725,9 @@
    }
   },
   {
-   "id": "EF",
-   "from": "E",
-   "to": "F",
+   "id": "DE",
+   "from": "D",
+   "to": "E",
    "label": "√2 φ²",
    "labelAt": "e",
    "labelDx": 8,
@@ -700,8 +742,8 @@
    }
   },
   {
-   "id": "LB",
-   "from": "L",
+   "id": "BJ",
+   "from": "J",
    "to": "B",
    "label": "1",
    "labelAt": "e",
@@ -716,9 +758,9 @@
    }
   },
   {
-   "id": "BJ",
+   "id": "BL",
    "from": "B",
-   "to": "J",
+   "to": "L",
    "label": "1",
    "labelAt": "w",
    "step": "one",
@@ -732,9 +774,9 @@
    }
   },
   {
-   "id": "Ji",
-   "from": "J",
-   "to": "i",
+   "id": "GL",
+   "from": "L",
+   "to": "G",
    "label": "φ",
    "labelAt": "w",
    "step": "phi",
@@ -748,9 +790,9 @@
    }
   },
   {
-   "id": "iH",
-   "from": "i",
-   "to": "H",
+   "id": "GM",
+   "from": "G",
+   "to": "M",
    "label": "φ²",
    "labelAt": "w",
    "labelDy": -2,
@@ -765,9 +807,9 @@
    }
   },
   {
-   "id": "Gi",
-   "from": "G",
-   "to": "i",
+   "id": "FG",
+   "from": "F",
+   "to": "G",
    "label": "φ",
    "labelAt": "sw",
    "step": "phi",
@@ -781,9 +823,9 @@
    }
   },
   {
-   "id": "ii′",
-   "from": "i",
-   "to": "i′",
+   "id": "GH",
+   "from": "G",
+   "to": "H",
    "label": "1",
    "labelAt": "s",
    "step": "one",
@@ -797,9 +839,9 @@
    }
   },
   {
-   "id": "i′E",
-   "from": "i′",
-   "to": "E",
+   "id": "DH",
+   "from": "H",
+   "to": "D",
    "label": "φ",
    "labelAt": "s",
    "step": "phi",
@@ -815,7 +857,7 @@
  ],
  "lengths": [
   {
-   "id": "AD",
+   "id": "AC",
    "label": "√2 Φ",
    "lengthSquares": {
     "exact": "√2 Φ",
@@ -827,7 +869,7 @@
    }
   },
   {
-   "id": "AF",
+   "id": "AE",
    "label": "√2 Φ²",
    "lengthSquares": {
     "exact": "√2 Φ²",
@@ -839,7 +881,7 @@
    }
   },
   {
-   "id": "EA",
+   "id": "AD",
    "label": "√10",
    "lengthSquares": {
     "exact": "√10",
@@ -851,7 +893,7 @@
    }
   },
   {
-   "id": "GE",
+   "id": "DF",
    "label": "√5",
    "lengthSquares": {
     "exact": "√5",
@@ -863,7 +905,7 @@
    }
   },
   {
-   "id": "Bi",
+   "id": "BG",
    "label": "Φ",
    "lengthSquares": {
     "exact": "Φ",
@@ -875,7 +917,7 @@
    }
   },
   {
-   "id": "Li",
+   "id": "GJ",
    "label": "Φ²",
    "lengthSquares": {
     "exact": "Φ²",
@@ -887,7 +929,7 @@
    }
   },
   {
-   "id": "DF",
+   "id": "CE",
    "label": "√2",
    "lengthSquares": {
     "exact": "√2",
@@ -901,108 +943,108 @@
  ],
  "cuts": [
   {
-   "id": "B on AD",
+   "id": "B on AC",
    "point": "B",
-   "segment": "AD",
-   "long": "BD",
+   "segment": "AC",
+   "long": "BC",
    "short": "AB",
    "ratio": "long ÷ short = Φ",
-   "statement": "BD ÷ AB = Φ",
-   "work": "BD ÷ AB = √2 ÷ √2 φ = 1 ÷ φ = Φ",
+   "statement": "BC ÷ AB = Φ",
+   "work": "BC ÷ AB = √2 ÷ √2 φ = 1 ÷ φ = Φ",
    "unit": "grid squares"
   },
   {
-   "id": "D on BE",
+   "id": "C on BD",
+   "point": "C",
+   "segment": "BD",
+   "long": "BC",
+   "short": "CD",
+   "ratio": "long ÷ short = Φ",
+   "statement": "BC ÷ CD = Φ",
+   "work": "BC ÷ CD = √2 ÷ √2 φ = 1 ÷ φ = Φ",
+   "unit": "grid squares"
+  },
+  {
+   "id": "D on CE",
    "point": "D",
-   "segment": "BE",
-   "long": "BD",
+   "segment": "CE",
+   "long": "CD",
    "short": "DE",
    "ratio": "long ÷ short = Φ",
-   "statement": "BD ÷ DE = Φ",
-   "work": "BD ÷ DE = √2 ÷ √2 φ = 1 ÷ φ = Φ",
+   "statement": "CD ÷ DE = Φ",
+   "work": "CD ÷ DE = √2 φ ÷ √2 φ² = 1 ÷ φ = Φ",
    "unit": "grid squares"
   },
   {
-   "id": "E on DF",
-   "point": "E",
-   "segment": "DF",
-   "long": "DE",
-   "short": "EF",
+   "id": "C on AE",
+   "point": "C",
+   "segment": "AE",
+   "long": "AC",
+   "short": "CE",
    "ratio": "long ÷ short = Φ",
-   "statement": "DE ÷ EF = Φ",
-   "work": "DE ÷ EF = √2 φ ÷ √2 φ² = 1 ÷ φ = Φ",
+   "statement": "AC ÷ CE = Φ",
+   "work": "AC ÷ CE = √2 Φ ÷ √2 = Φ",
    "unit": "grid squares"
   },
   {
-   "id": "D on AF",
-   "point": "D",
-   "segment": "AF",
-   "long": "AD",
-   "short": "DF",
+   "id": "G on LM",
+   "point": "G",
+   "segment": "LM",
+   "long": "GL",
+   "short": "GM",
    "ratio": "long ÷ short = Φ",
-   "statement": "AD ÷ DF = Φ",
-   "work": "AD ÷ DF = √2 Φ ÷ √2 = Φ",
+   "statement": "GL ÷ GM = Φ",
+   "work": "GL ÷ GM = φ ÷ φ² = 1 ÷ φ = Φ",
    "unit": "grid squares"
   },
   {
-   "id": "i on JH",
-   "point": "i",
-   "segment": "JH",
-   "long": "Ji",
-   "short": "iH",
+   "id": "L on BG",
+   "point": "L",
+   "segment": "BG",
+   "long": "BL",
+   "short": "GL",
    "ratio": "long ÷ short = Φ",
-   "statement": "Ji ÷ iH = Φ",
-   "work": "Ji ÷ iH = φ ÷ φ² = 1 ÷ φ = Φ",
+   "statement": "BL ÷ GL = Φ",
+   "work": "BL ÷ GL = 1 ÷ φ = Φ",
    "unit": "grid squares"
   },
   {
-   "id": "J on Bi",
-   "point": "J",
-   "segment": "Bi",
-   "long": "BJ",
-   "short": "Ji",
-   "ratio": "long ÷ short = Φ",
-   "statement": "BJ ÷ Ji = Φ",
-   "work": "BJ ÷ Ji = 1 ÷ φ = Φ",
-   "unit": "grid squares"
-  },
-  {
-   "id": "B on Li",
+   "id": "B on GJ",
    "point": "B",
-   "segment": "Li",
-   "long": "Bi",
-   "short": "LB",
+   "segment": "GJ",
+   "long": "BG",
+   "short": "BJ",
    "ratio": "long ÷ short = Φ",
-   "statement": "Bi ÷ LB = Φ",
-   "work": "Bi ÷ LB = Φ ÷ 1 = Φ",
+   "statement": "BG ÷ BJ = Φ",
+   "work": "BG ÷ BJ = Φ ÷ 1 = Φ",
    "unit": "grid squares"
   },
   {
-   "id": "i on Gi′",
-   "point": "i",
-   "segment": "Gi′",
-   "long": "ii′",
-   "short": "Gi",
+   "id": "G on FH",
+   "point": "G",
+   "segment": "FH",
+   "long": "GH",
+   "short": "FG",
    "ratio": "long ÷ short = Φ",
-   "statement": "ii′ ÷ Gi = Φ",
-   "work": "ii′ ÷ Gi = 1 ÷ φ = Φ",
+   "statement": "GH ÷ FG = Φ",
+   "work": "GH ÷ FG = 1 ÷ φ = Φ",
    "unit": "grid squares"
   },
   {
-   "id": "i′ on iE",
-   "point": "i′",
-   "segment": "iE",
-   "long": "ii′",
-   "short": "i′E",
+   "id": "H on DG",
+   "point": "H",
+   "segment": "DG",
+   "long": "GH",
+   "short": "DH",
    "ratio": "long ÷ short = Φ",
-   "statement": "ii′ ÷ i′E = Φ",
-   "work": "ii′ ÷ i′E = 1 ÷ φ = Φ",
+   "statement": "GH ÷ DH = Φ",
+   "work": "GH ÷ DH = 1 ÷ φ = Φ",
    "unit": "grid squares"
   },
   {
-   "id": "−√5 on the axis",
-   "point": "−√5 on the ruler",
-   "segment": "−3 … −1",
+   "id": "N on the x-axis",
+   "point": "N = (−√5, 0), on the ruler",
+   "segment": "−3 … −1 on the x-axis",
    "long": "−√5 … −1 (φ step)",
    "short": "−3 … −√5 (φ² step)",
    "ratio": "long ÷ short = Φ",
@@ -1013,7 +1055,7 @@
     -2.2360679775,
     0
    ],
-   "atLabel": "−√5",
+   "atLabel": "N (−√5, 0)",
    "longValue": {
     "exact": "φ",
     "decimal": 0.618034
@@ -1146,7 +1188,7 @@
    "steps": [
     {
      "text": "x² + x² = 10 ⇒ x = √5",
-     "note": "point E"
+     "note": "point D"
     },
     {
      "text": "√5 − 1 = 2φ",
@@ -1177,48 +1219,48 @@
   },
   "table": [
    "AB",
-   "BD",
+   "BC",
+   "CD",
    "DE",
-   "EF",
+   "AC",
+   "AE",
    "AD",
-   "AF",
-   "EA",
-   "GE",
-   "Bi",
-   "Li"
+   "DF",
+   "BG",
+   "GJ"
   ],
-  "tableNote": "Sheet 1 labels are lengths in grid squares = the coordinate length ÷ 2 (for example AF = 7.405 ÷ 2 = 3.702 squares = √2 Φ²). A 45° piece is √2 × the ruler step it is coloured by. EA is the circle's diameter.",
+  "tableNote": "Sheet 1 labels are lengths in grid squares = the coordinate length ÷ 2 (for example AE = 7.405 ÷ 2 = 3.702 squares = √2 Φ²). A 45° piece is √2 × the ruler step it is coloured by. AD is the circle's diameter.",
   "whyGolden": {
    "intro": "Every golden cut on sheet 1 reduces to one of five short sums. Pick a cut to light it on the figure.",
    "groups": [
     {
      "work": "φ ÷ φ² = 1 ÷ φ = Φ",
      "cuts": [
-      "E on DF",
-      "i on JH",
-      "−√5 on the axis"
+      "D on CE",
+      "G on LM",
+      "N on the x-axis"
      ]
     },
     {
      "work": "1 ÷ φ = Φ",
      "cuts": [
-      "B on AD",
-      "D on BE",
-      "J on Bi",
-      "i on Gi′",
-      "i′ on iE"
+      "B on AC",
+      "C on BD",
+      "L on BG",
+      "G on FH",
+      "H on DG"
      ]
     },
     {
      "work": "(1 + φ) ÷ 1 = Φ ÷ 1 = Φ",
      "cuts": [
-      "B on Li"
+      "B on GJ"
      ]
     },
     {
      "work": "(φ + 1) ÷ (φ + φ²) = Φ ÷ 1 = Φ",
      "cuts": [
-      "D on AF"
+      "C on AE"
      ]
     },
     {
@@ -1231,7 +1273,7 @@
    ]
   },
   "notGolden": [
-   "Perimeter ÷ circumference = 24 ÷ 2π√10 ≈ 1.208. Circle area ÷ grid area = 10π ÷ 36 ≈ 0.873. Ki ÷ iH = √5 ÷ (3 − √5) = (√5 ÷ 2) Φ² ≈ 2.927.",
+   "Perimeter ÷ circumference = 24 ÷ 2π√10 ≈ 1.208. Circle area ÷ grid area = 10π ÷ 36 ≈ 0.873. GK ÷ GM = √5 ÷ (3 − √5) = (√5 ÷ 2) Φ² ≈ 2.927.",
    "Axis points (±√10, 0) and (0, ±√10): √10 = √2 · √5 adds a factor √2, which gives a regular octagon with the silver ratio 1 + √2, not Φ.",
    "Sheet 2 reports that no 36°–72°–72° or 36°–36°–108° triangle appears among the labelled points; the triangles present are right triangles with legs in the ratio Φ.",
    "The circle overshoots the grid edge by √10 − 3 = 1 ÷ (3 + √10), where 3 + √10 ≈ 6.162 is the sixth metallic mean (Φ is the first)."
@@ -1245,7 +1287,7 @@
    "tone": "gold",
    "label": "golden rectangle",
    "sub": "1 × φ",
-   "info": "Golden rectangle J, D, i′, i: 1 × φ grid squares (2 × (√5 − 1) in coordinates, side 2); width ÷ height = Φ."
+   "info": "Golden rectangle L, C, H, G: 1 × φ grid squares (2 × (√5 − 1) in coordinates, side 2); width ÷ height = Φ."
   },
   {
    "id": "sliver",
@@ -1262,15 +1304,15 @@
   "intro": "Sheet 3 is more Φ structure inside the same construction. Pick a shape to lay it over the figure; lengths are in grid squares (side 2) unless a coordinate range is given.",
   "shapes": [
    {
-    "id": "V",
-    "name": "Vertical golden rectangle V",
+    "id": "tall",
+    "name": "Tall golden rectangle",
     "statement": "height ÷ width = Φ",
-    "info": "V: corners B, (1, −1), i′, i. 1 × Φ grid squares; height ÷ width = Φ.",
+    "info": "Tall rectangle: corners B, P, H, G. 1 × Φ grid squares; height ÷ width = Φ.",
     "facts": [
-     ["Corners", "B, (1, −1), i′, i"],
+     ["Corners", "B, P, H, G; P = (1, −1) in coordinates"],
      ["Range", "x ∈ [−1, 1], y ∈ [−1, √5] (coordinates, side 2)"],
      ["Size", "width 2, height 1 + √5 = 2Φ (coordinates)"],
-     ["Cut", "along JD (y = 1): a 1 × 1 square and a 1 × φ rectangle"]
+     ["Cut", "along CL (y = 1): a 1 × 1 square and a 1 × φ rectangle"]
     ],
     "measures": {
      "width": {"exact": "1", "decimal": 1, "unit": "grid squares"},
@@ -1286,19 +1328,19 @@
      {"kind": "rect", "role": "sq", "from": [-1, -1], "to": [1, 1]},
      {"kind": "rect", "role": "gold", "from": [-1, 1], "to": [1, 2.2360679775]},
      {"kind": "rect", "role": "v", "from": [-1, -1], "to": [1, 2.2360679775]},
-     {"kind": "line", "role": "cut", "from": "J", "to": "D"},
-     {"kind": "label", "text": "V", "at": [-0.55, 0.55], "cls": "big v"},
+     {"kind": "line", "role": "cut", "from": "L", "to": "C"},
+     {"kind": "label", "text": "tall", "at": [-0.55, 0.55], "cls": "big v"},
      {"kind": "label", "text": "1 × 1", "at": [0.5, -0.5], "side": "c", "cls": "opt"},
      {"kind": "label", "text": "1 × φ", "at": [0, 1.62], "side": "c", "cls": "opt"}
     ]
    },
    {
-    "id": "H",
-    "name": "Horizontal golden rectangle H",
+    "id": "wide",
+    "name": "Wide golden rectangle",
     "statement": "width ÷ height = Φ",
-    "info": "H: corners J, (√5, 1), (√5, 3), H. Φ × 1 grid squares; width ÷ height = Φ.",
+    "info": "Wide rectangle: corners L, R, S, M. Φ × 1 grid squares; width ÷ height = Φ.",
     "facts": [
-     ["Corners", "J, (√5, 1), (√5, 3), H"],
+     ["Corners", "L, R, S, M; R = (√5, 1) and S = (√5, 3) in coordinates"],
      ["Range", "x ∈ [−1, √5], y ∈ [1, 3] (coordinates, side 2)"],
      ["Size", "width √5 + 1 = 2Φ, height 2 (coordinates)"],
      ["Cut", "along x = 1: a 1 × 1 square and a φ × 1 rectangle"]
@@ -1320,19 +1362,19 @@
      {"kind": "line", "role": "cut", "from": [1, 1], "to": [1, 3]},
      {"kind": "dot", "at": [2.2360679775, 1]},
      {"kind": "dot", "at": [2.2360679775, 3]},
-     {"kind": "label", "text": "(√5, 1)", "at": [2.2360679775, 1], "side": "se", "cls": "opt"},
-     {"kind": "label", "text": "(√5, 3)", "at": [2.2360679775, 3], "side": "ne", "cls": "opt"},
-     {"kind": "label", "text": "H", "at": [1.62, 2], "side": "c", "cls": "big h"},
+     {"kind": "label", "text": "R", "at": [2.2360679775, 1], "side": "se", "cls": "opt"},
+     {"kind": "label", "text": "S", "at": [2.2360679775, 3], "side": "ne", "cls": "opt"},
+     {"kind": "label", "text": "wide", "at": [1.62, 2], "side": "c", "cls": "big h"},
      {"kind": "label", "text": "1 × 1", "at": [-0.4, 2.55], "side": "c", "cls": "opt"}
     ]
    },
    {
-    "id": "VH",
-    "name": "V and H overlap",
+    "id": "overlap",
+    "name": "Tall and wide overlap",
     "statement": "width ÷ height = Φ",
-    "info": "V and H overlap in the 1 × φ strip J, D, i′, i (sheet 1's golden rectangle).",
+    "info": "The tall and wide rectangles overlap in the 1 × φ strip L, C, H, G (sheet 1's golden rectangle).",
     "facts": [
-     ["Overlap", "the strip J, D, i′, i"],
+     ["Overlap", "the strip L, C, H, G"],
      ["Range", "x ∈ [−1, 1], y ∈ [1, √5] (coordinates, side 2)"],
      ["Size", "1 × φ grid squares"]
     ],
@@ -1345,16 +1387,16 @@
      {"kind": "rect", "role": "v", "from": [-1, -1], "to": [1, 2.2360679775], "faint": true},
      {"kind": "rect", "role": "h", "from": [-1, 1], "to": [2.2360679775, 3], "faint": true},
      {"kind": "rect", "role": "ov", "from": [-1, 1], "to": [1, 2.2360679775]},
-     {"kind": "label", "text": "V ∩ H", "at": [0, 1.62], "side": "c", "cls": "big"}
+     {"kind": "label", "text": "overlap", "at": [0, 1.62], "side": "c", "cls": "big"}
     ]
    },
    {
-    "id": "B",
-    "name": "Right triangle B, (1, −1), i′",
+    "id": "right",
+    "name": "Right triangle B, P, H",
     "statement": "legs 1 and Φ; angles 58.3° and 31.7°",
     "info": "Legs 1 and Φ, hypotenuse √(Φ + 2) ≈ 1.902 grid squares; angle at B ≈ 58.3°.",
     "facts": [
-     ["Corners", "B, (1, −1), i′; right angle at (1, −1)"],
+     ["Corners", "B, P, H; right angle at P = (1, −1) in coordinates (side 2)"],
      ["Legs", "1 and Φ grid squares (2 and 2Φ in coordinates)"],
      ["Hypotenuse", "√(1 + Φ²) = √(Φ + 2) grid squares"],
      ["Angles", "arctan Φ and arctan φ: a Φ-leg right triangle, not the 36°–72°–72° pentagon triangle"]
@@ -1367,13 +1409,13 @@
     "ratios": [
      {"label": "long ÷ short", "num": ["long leg"], "den": ["short leg"], "equals": "Φ"},
      {"label": "angle at B = arctan(long ÷ short)", "num": ["long leg"], "den": ["short leg"], "angle": true},
-     {"label": "angle at i′ = arctan(short ÷ long)", "num": ["short leg"], "den": ["long leg"], "angle": true}
+     {"label": "angle at H = arctan(short ÷ long)", "num": ["short leg"], "den": ["long leg"], "angle": true}
     ],
     "draw": [
-     {"kind": "poly", "role": "tri", "points": ["B", [1, -1], "i′"]},
+     {"kind": "poly", "role": "tri", "points": ["B", [1, -1], "H"]},
      {"kind": "right", "at": [1, -1], "a": [-1, 0], "b": [0, 1]},
      {"kind": "dot", "at": [1, -1]},
-     {"kind": "label", "text": "(1, −1)", "at": [1, -1], "side": "se"},
+     {"kind": "label", "text": "P", "at": [1, -1], "side": "se"},
      {"kind": "label", "text": "1", "at": [0, -1], "side": "n"},
      {"kind": "label", "text": "Φ", "at": [1, 0.6], "side": "e"},
      {"kind": "label", "text": "58.3°", "at": [-0.9, -0.7], "side": "e", "cls": "opt"},
@@ -1382,72 +1424,72 @@
    },
    {
     "id": "copy",
-    "name": "Self-similar copy D, i′, P",
+    "name": "Self-similar copy C, H, Q",
     "statement": "legs φ² and φ: the same 1 : Φ shape at scale φ²",
-    "info": "P = (√5 − 2, 1) ≈ (0.236, 1) coordinates. D, i′, P: legs φ² and φ grid squares, area φ⁴ times B, (1, −1), i′.",
+    "info": "Q = (√5 − 2, 1) ≈ (0.236, 1) coordinates. C, H, Q: legs φ² and φ grid squares, area φ⁴ times B, P, H.",
     "facts": [
      [
       "Point",
-      "P = (√5 − 2, 1) ≈ (0.236, 1) in coordinates (side 2); the line y = 1 meets the hypotenuse B i′ at P"
+      "Q = (√5 − 2, 1) ≈ (0.236, 1) in coordinates (side 2); the line y = 1 meets the hypotenuse BH at Q"
      ],
-     ["Corners", "D, i′, P; right angle at D"],
-     ["Legs", "DP = φ², D i′ = φ (grid squares)"],
-     ["Scale", "φ² times B, (1, −1), i′; area φ⁴ times"],
-     ["Off the grid", "P lies on no grid line: it is the cut spiral step 3 needs"]
+     ["Corners", "C, H, Q; right angle at C"],
+     ["Legs", "CQ = φ², CH = φ (grid squares)"],
+     ["Scale", "φ² times B, P, H; area φ⁴ times"],
+     ["Off the grid", "Q lies on no grid line: it is the cut spiral step 3 needs"]
     ],
     "measures": {
-     "DP": {"exact": "φ²", "decimal": 0.381966, "unit": "grid squares"},
-     "D i′": {"exact": "φ", "decimal": 0.618034, "unit": "grid squares"},
-     "area of D, i′, P": {"exact": "φ³ ÷ 2", "decimal": 0.118034, "unit": "grid squares²"},
-     "area of B, (1, −1), i′": {"exact": "Φ ÷ 2", "decimal": 0.809017, "unit": "grid squares²"}
+     "CQ": {"exact": "φ²", "decimal": 0.381966, "unit": "grid squares"},
+     "CH": {"exact": "φ", "decimal": 0.618034, "unit": "grid squares"},
+     "area of C, H, Q": {"exact": "φ³ ÷ 2", "decimal": 0.118034, "unit": "grid squares²"},
+     "area of B, P, H": {"exact": "Φ ÷ 2", "decimal": 0.809017, "unit": "grid squares²"}
     },
     "ratios": [
-     {"label": "D i′ ÷ DP", "num": ["D i′"], "den": ["DP"], "equals": "Φ"},
+     {"label": "CH ÷ CQ", "num": ["CH"], "den": ["CQ"], "equals": "Φ"},
      {
-      "label": "area ÷ area of B, (1, −1), i′",
-      "num": ["area of D, i′, P"],
-      "den": ["area of B, (1, −1), i′"],
+      "label": "area ÷ area of B, P, H",
+      "num": ["area of C, H, Q"],
+      "den": ["area of B, P, H"],
       "equals": "φ⁴"
      }
     ],
     "draw": [
-     {"kind": "poly", "role": "tri", "points": ["B", [1, -1], "i′"], "faint": true},
-     {"kind": "poly", "role": "copy", "points": ["D", "i′", [0.2360679775, 1]]},
+     {"kind": "poly", "role": "tri", "points": ["B", [1, -1], "H"], "faint": true},
+     {"kind": "poly", "role": "copy", "points": ["C", "H", [0.2360679775, 1]]},
      {"kind": "right", "at": [1, 1], "a": [-1, 0], "b": [0, 1]},
      {"kind": "dot", "at": [0.2360679775, 1], "big": true},
-     {"kind": "label", "text": "P", "at": [0.2360679775, 1], "side": "nw", "cls": "big"},
+     {"kind": "label", "text": "Q", "at": [0.2360679775, 1], "side": "nw", "cls": "big"},
      {"kind": "label", "text": "φ²", "at": [0.62, 1], "side": "s", "cls": "opt"},
      {"kind": "label", "text": "φ", "at": [1, 1.62], "side": "e", "cls": "opt"}
     ]
    },
    {
     "id": "twin",
-    "name": "Mirror twin J, P, B: P cuts twice",
-    "statement": "JP ÷ PD = Φ and BP ÷ P i′ = Φ",
-    "info": "J, P, B: legs 1 and φ grid squares. P cuts JD as φ : φ² and B i′ as BP : P i′ = Φ.",
+    "name": "Mirror twin L, Q, B: Q cuts twice",
+    "statement": "LQ ÷ CQ = Φ and BQ ÷ QH = Φ",
+    "info": "L, Q, B: legs 1 and φ grid squares. Q cuts CL as φ : φ² and BH as BQ : QH = Φ.",
     "facts": [
-     ["Corners", "J, P, B; right angle at J"],
-     ["Legs", "JB = 1, JP = φ (grid squares): the size of J, D, i′ at scale φ"],
-     ["Along JD", "JP : PD = φ : φ²"],
-     ["Along the hypotenuse", "BP : P i′ = Φ (1.176 : 0.727 grid squares)"]
+     ["Corners", "L, Q, B; right angle at L"],
+     ["Legs", "BL = 1, LQ = φ (grid squares): the size of L, C, H at scale φ"],
+     ["Along CL", "LQ : CQ = φ : φ²"],
+     ["Along the hypotenuse", "BQ : QH = Φ (1.176 : 0.727 grid squares)"]
     ],
     "measures": {
-     "JP": {"exact": "φ", "decimal": 0.618034, "unit": "grid squares"},
-     "PD": {"exact": "φ²", "decimal": 0.381966, "unit": "grid squares"},
-     "BP": {"exact": "√(1 + φ²)", "decimal": 1.175571, "unit": "grid squares"},
-     "P i′": {"exact": "φ √(1 + φ²)", "decimal": 0.726543, "unit": "grid squares"}
+     "LQ": {"exact": "φ", "decimal": 0.618034, "unit": "grid squares"},
+     "CQ": {"exact": "φ²", "decimal": 0.381966, "unit": "grid squares"},
+     "BQ": {"exact": "√(1 + φ²)", "decimal": 1.175571, "unit": "grid squares"},
+     "QH": {"exact": "φ √(1 + φ²)", "decimal": 0.726543, "unit": "grid squares"}
     },
     "ratios": [
-     {"label": "JP ÷ PD", "num": ["JP"], "den": ["PD"], "equals": "Φ"},
-     {"label": "BP ÷ P i′", "num": ["BP"], "den": ["P i′"], "equals": "Φ"}
+     {"label": "LQ ÷ CQ", "num": ["LQ"], "den": ["CQ"], "equals": "Φ"},
+     {"label": "BQ ÷ QH", "num": ["BQ"], "den": ["QH"], "equals": "Φ"}
     ],
     "draw": [
-     {"kind": "poly", "role": "twin", "points": ["J", [0.2360679775, 1], "B"]},
-     {"kind": "poly", "role": "copy", "points": ["D", "i′", [0.2360679775, 1]], "faint": true},
-     {"kind": "line", "role": "hyp", "from": "B", "to": "i′"},
+     {"kind": "poly", "role": "twin", "points": ["L", [0.2360679775, 1], "B"]},
+     {"kind": "poly", "role": "copy", "points": ["C", "H", [0.2360679775, 1]], "faint": true},
+     {"kind": "line", "role": "hyp", "from": "B", "to": "H"},
      {"kind": "right", "at": [-1, 1], "a": [1, 0], "b": [0, -1]},
      {"kind": "dot", "at": [0.2360679775, 1], "big": true},
-     {"kind": "label", "text": "P", "at": [0.2360679775, 1], "side": "ne", "cls": "big"},
+     {"kind": "label", "text": "Q", "at": [0.2360679775, 1], "side": "ne", "cls": "big"},
      {"kind": "label", "text": "φ", "at": [-0.38, 1], "side": "n", "cls": "opt"},
      {"kind": "label", "text": "φ²", "at": [0.62, 1], "side": "s", "cls": "opt"}
     ]
@@ -1458,8 +1500,8 @@
     "statement": "step 3 needs x = √5 − 2, which is not a grid line",
     "info": "Steps 1 and 2 sit on the grid; step 3 needs x = √5 − 2 ≈ 0.236 (coordinates), not a grid line.",
     "facts": [
-     ["Step 1", "the 1 × 1 centre square B–D"],
-     ["Step 2", "the 1 × φ rectangle above it (J, i, i′, D)"],
+     ["Step 1", "the 1 × 1 centre square B–C"],
+     ["Step 2", "the 1 × φ rectangle above it (L, G, H, C)"],
      [
       "Step 3",
       "a φ × φ square: it needs the cut at x = √5 − 2 ≈ 0.236 (coordinates, side 2), which is not a grid line"
@@ -1492,43 +1534,43 @@
    },
    {
     "id": "scale",
-    "name": "AF = Φ⁴ × EF",
-    "statement": "AF ÷ EF = Φ⁴",
-    "info": "AF ÷ EF = Φ⁴ ≈ 6.854. With EF = 1, AF = Φ⁴; with EF = φ, AF = Φ³ ≈ 4.236.",
+    "name": "AE = Φ⁴ × DE",
+    "statement": "AE ÷ DE = Φ⁴",
+    "info": "AE ÷ DE = Φ⁴ ≈ 6.854. With DE = 1, AE = Φ⁴; with DE = φ, AE = Φ³ ≈ 4.236.",
     "facts": [
-     ["Pieces", "AF = AB + BD + DE + EF = √2 (φ + 1 + φ + φ²) = √2 (1 + φ)² = √2 Φ²"],
-     ["EF", "√2 φ² grid squares"],
-     ["Ratio", "AF ÷ EF = Φ² ÷ φ² = Φ⁴"],
-     ["Rescaled", "with EF = φ, AF = Φ⁴ × φ = Φ³ = 2 + √5 (not Φ⁴)"]
+     ["Pieces", "AE = AB + BC + CD + DE = √2 (φ + 1 + φ + φ²) = √2 (1 + φ)² = √2 Φ²"],
+     ["DE", "√2 φ² grid squares"],
+     ["Ratio", "AE ÷ DE = Φ² ÷ φ² = Φ⁴"],
+     ["Rescaled", "with DE = φ, AE = Φ⁴ × φ = Φ³ = 2 + √5 (not Φ⁴)"]
     ],
     "measures": {
-     "AF": {"exact": "√2 Φ²", "decimal": 3.702459, "unit": "grid squares"},
-     "EF": {"exact": "√2 φ²", "decimal": 0.540182, "unit": "grid squares"}
+     "AE": {"exact": "√2 Φ²", "decimal": 3.702459, "unit": "grid squares"},
+     "DE": {"exact": "√2 φ²", "decimal": 0.540182, "unit": "grid squares"}
     },
     "ratios": [
-     {"label": "AF ÷ EF", "num": ["AF"], "den": ["EF"], "equals": "Φ⁴"},
-     {"label": "AF ÷ EF × φ (EF set to φ)", "num": ["AF"], "den": ["EF"], "times": "φ", "equals": "Φ³"},
-     {"label": "AF ÷ EF × φ² (EF set to φ²)", "num": ["AF"], "den": ["EF"], "times": "φ²", "equals": "Φ²"}
+     {"label": "AE ÷ DE", "num": ["AE"], "den": ["DE"], "equals": "Φ⁴"},
+     {"label": "AE ÷ DE × φ (DE set to φ)", "num": ["AE"], "den": ["DE"], "times": "φ", "equals": "Φ³"},
+     {"label": "AE ÷ DE × φ² (DE set to φ²)", "num": ["AE"], "den": ["DE"], "times": "φ²", "equals": "Φ²"}
     ],
     "draw": [
-     {"kind": "line", "role": "whole", "from": "A", "to": "F"},
-     {"kind": "line", "role": "long", "from": "A", "to": "E"},
-     {"kind": "line", "role": "short", "from": "E", "to": "F"},
-     {"kind": "label", "text": "AF", "at": [-1.6, -1.6], "side": "se", "cls": "big"},
-     {"kind": "label", "text": "EF", "at": [2.62, 2.62], "side": "nw", "cls": "big"}
+     {"kind": "line", "role": "whole", "from": "A", "to": "E"},
+     {"kind": "line", "role": "long", "from": "A", "to": "D"},
+     {"kind": "line", "role": "short", "from": "D", "to": "E"},
+     {"kind": "label", "text": "AE", "at": [-1.6, -1.6], "side": "se", "cls": "big"},
+     {"kind": "label", "text": "DE", "at": [2.62, 2.62], "side": "nw", "cls": "big"}
     ]
    }
   ],
   "alsoTrue": [
-   "Right triangle B, (1, −1), i′: legs 1 and Φ (2 and 2Φ on the grid scale), hypotenuse √(Φ + 2) ≈ 1.902. Acute angles arctan Φ ≈ 58.3° and 31.7°: a Φ-leg right triangle, not the 36°–72°–72° pentagon triangle.",
-   "Self-similar copy, right angle at D: the line y = 1 meets the hypotenuse at P = (√5 − 2, 1). D, i′, P has legs φ² and φ: the same 1 : Φ shape at scale φ² (area φ⁴). P is off the grid (spiral step 3's cut).",
-   "Mirror twin: J, P, B has its right angle at J, legs JB = 1 and JP = φ (same size as J, D, i′, scale φ). So P is a golden cut twice: JP : PD = φ : φ² along JD, and BP : P i′ = Φ along the hypotenuse (1.176 : 0.727).",
-   "Scale: AF ÷ EF = Φ⁴ ≈ 6.854, because AF = √2 Φ² and EF = √2 φ² grid squares. With EF = 1, AF = Φ⁴. With EF = φ, AF = Φ³ = 2 + √5 ≈ 4.236."
+   "Right triangle B, P, H: legs 1 and Φ (2 and 2Φ on the grid scale), hypotenuse √(Φ + 2) ≈ 1.902. Acute angles arctan Φ ≈ 58.3° and 31.7°: a Φ-leg right triangle, not the 36°–72°–72° pentagon triangle.",
+   "Self-similar copy, right angle at C: the line y = 1 meets the hypotenuse at Q = (√5 − 2, 1). C, H, Q has legs φ² and φ: the same 1 : Φ shape at scale φ² (area φ⁴). Q is off the grid (spiral step 3's cut).",
+   "Mirror twin: L, Q, B has its right angle at L, legs BL = 1 and LQ = φ (same size as L, C, H, scale φ). So Q is a golden cut twice: LQ : CQ = φ : φ² along CL, and BQ : QH = Φ along the hypotenuse (1.176 : 0.727).",
+   "Scale: AE ÷ DE = Φ⁴ ≈ 6.854, because AE = √2 Φ² and DE = √2 φ² grid squares. With DE = 1, AE = Φ⁴. With DE = φ, AE = Φ³ = 2 + √5 ≈ 4.236."
   ],
   "notGolden": [
-   "Trapezoid G, E, D, J: its diagonals split in the ratio of the bases, √5 : 1 ≈ 2.236, not Φ.",
-   "B i′ = √(Φ + 2) ≈ 1.902 is not √5 · φ (≈ 1.382), and J lies at distance φ from i, not 1.",
-   "Chord GE gives its Φ cuts by grid symmetry; the sheet notes it is not Odom's equilateral-triangle construction."
+   "Trapezoid F, D, C, L: its diagonals split in the ratio of the bases, √5 : 1 ≈ 2.236, not Φ.",
+   "BH = √(Φ + 2) ≈ 1.902 is not √5 · φ (≈ 1.382), and L lies at distance φ from G, not 1.",
+   "Chord DF gives its Φ cuts by grid symmetry; the sheet notes it is not Odom's equilateral-triangle construction."
   ]
  }
 }

@@ -191,7 +191,7 @@
 .mark.rect-mark { fill: none; stroke-width: 2.4; }
 /* I17: a narrow figure keeps the rectangle labels, with the short line only (see drawRects) */
 .figure.narrow .rect-label, .figure.narrow .rect-teal .rect-label { font-size: 10px; stroke-width: 2.5px; }
-.figure.narrow .rect-teal .rect-label { font-size: 9px; letter-spacing: -.02em; } /* I19: keep clear of i and i′ */
+.figure.narrow .rect-teal .rect-label { font-size: 9px; letter-spacing: -.02em; } /* I19: keep clear of G and H */
 
 /* ---------- Shapes tab (sheet 3): rectangles, triangles and the spiral seed over the figure ---------- */
 .sh { stroke-width: 2.4; pointer-events: none; stroke-linejoin: round; }
