@@ -19,4 +19,4 @@ Sheet 1 is a live SVG on golden-angle's unchanged `js/figure.js` and `js/geometr
 - The figure leaves a lot of empty space on a phone.
 
 ## Next
-See `docs/BUILD-PLAN.md` for the next unticked step.
+S7 Golden cuts explorer (Sonnet · medium): the `cuts` list in `data/figure.json` has each golden cut (point, segment, long, short).
