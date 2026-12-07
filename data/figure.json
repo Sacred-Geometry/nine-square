@@ -78,6 +78,7 @@
   "name": "A Golden Ruler: sheet 1",
   "summary": "The circle x² + y² = 10 over a 3×3 grid of squares of side 2.",
   "credit": "Giacomo Aureo",
+  "completed": "The finished sheet. Each piece measures one ruler step, φ², φ or 1 grid squares, times √2 where it lies on the diagonal.",
   "grid": 3.5,
   "tools": "1 circle, 8 grid lines",
   "result": {
@@ -396,7 +397,8 @@
     ]
    },
    {
-    "text": "Colour each piece by its ruler step (φ² teal, φ gold, 1 blue). Lengths on the sheet are in grid squares; coordinate length = 2 × that.",
+    "text": "Colour each piece by its ruler step (φ² teal, φ gold, 1 blue) and label it with its length. Lengths on the sheet are in grid squares; coordinate length = 2 × that.",
+    "layers": ["lengths"],
     "draw": [
      {
       "segment": "AB",
@@ -465,6 +467,11 @@
       "style": "part-b"
      }
     ]
+   },
+   {
+    "text": "Add the golden ruler along the left and bottom edges. Its five steps φ², φ, 1, φ, φ² (grid squares) end at −3, −√5, −1, 1, √5 and 3 on each axis (coordinates, side 2). Every piece matches one step.",
+    "layers": ["ruler"],
+    "draw": []
    }
   ]
  },
@@ -679,7 +686,8 @@
    "from": "E",
    "to": "F",
    "label": "√2 φ²",
-   "labelAt": "nw",
+   "labelAt": "e",
+   "labelDx": 8,
    "step": "phi2",
    "lengthSquares": {
     "exact": "√2 φ²",

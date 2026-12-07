@@ -36,6 +36,13 @@ async function main() {
   const pts = new Map(data.points.map((p) => [p.id, p]));
   const hitPts = data.points.filter((p) => p.id !== 'O'); // O and C are the same point; C carries the note
   const show = { labels: true, lengths: true, ruler: true };
+  const recipe = data.construction.steps; // the draw items; a step may also name page layers: "layers": ["lengths"]
+  const N = recipe.length;
+  let step = null; // null: the finished sheet; 0…N-1: walking the recipe; N: completed
+  // A page layer (lengths, ruler) is on when its switch is on and the recipe has reached it.
+  const reached = (name) => step === null || step >= N || recipe.slice(0, step + 1).some((s) => (s.layers || []).includes(name));
+  const layerOn = (name) => show[name] && reached(name);
+  const pointShown = (id) => { const o = fig.c.objects.get(id); return !o || o.step < fig.shown; };
   let selected = null; // { kind: 'point' | 'piece', id }
   let hover = null;
 
@@ -67,7 +74,7 @@ async function main() {
   }
   function drawRuler() {
     gRuler.replaceChildren();
-    if (!show.ruler) return;
+    if (!layerOn('ruler')) return;
     const segs = segments();
     const g = el('g', { class: 'ruler' }, gRuler);
     for (const axis of ['y', 'x']) {
@@ -110,15 +117,15 @@ async function main() {
   // ----- piece lengths -----
   function drawLengths() {
     gLengths.replaceChildren();
-    if (!show.lengths) return;
+    if (!layerOn('lengths')) return;
     for (const p of data.pieces) {
       const [x0, y0] = fig.px(...P(p.from));
       const [x1, y1] = fig.px(...P(p.to));
       const [ox, oy] = SIDES[p.labelAt] || SIDES.n;
       const t = el('text', {
         class: `piece-label ${STEP_CLASS[p.step]}`,
-        x: (x0 + x1) / 2 + ox * 12,
-        y: (y0 + y1) / 2 + oy * 12 + 5,
+        x: (x0 + x1) / 2 + ox * 12 + (p.labelDx || 0),
+        y: (y0 + y1) / 2 + oy * 12 + 5 + (p.labelDy || 0), // labelDx, labelDy: optional nudges in px (EF sits outside the grid edge, I5)
         'text-anchor': ox > 0 ? 'start' : ox < 0 ? 'end' : 'middle',
         'data-piece': p.id,
       }, gLengths);
@@ -192,11 +199,13 @@ async function main() {
     const reach = e.pointerType === 'touch' ? 22 : 14;
     let best = null; let bd = reach;
     for (const p of hitPts) {
+      if (!pointShown(p.id)) continue;
       const [x, y] = fig.px(...p.at);
       const d = Math.hypot(mx - x, my - y);
       if (d < bd) { bd = d; best = { kind: 'point', id: p.id }; }
     }
     if (best) return best;
+    if (!reached('lengths')) return null; // the pieces are not coloured yet
     bd = reach / 1.6;
     for (const q of data.pieces) {
       const [x0, y0] = fig.px(...P(q.from));
@@ -249,11 +258,133 @@ async function main() {
     tagPoints();
     svg.classList.toggle('hide-labels', !show.labels);
   };
+  fig.drawAngle = () => {}; // this sheet measures lengths, not an angle: Completed shows no wedge
   fig.set(c);
-  fig.show(c.steps.length, false, false);
-  refreshInfo();
 
-  document.getElementById('caption').textContent = c.steps.map((s) => s.caption).join(' ');
+  // ----- the step player (same ids, classes and function names as golden-angle) -----
+  const panel = document.getElementById('recipe');
+  const esc = (t) => String(t).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  const PLAY_MS = 3000;
+  const PLAY_LABEL = '<span aria-hidden="true">▶</span> Play';
+  const PAUSE_LABEL = '<span aria-hidden="true">❚❚</span> Pause';
+  const baseLabel = svg.getAttribute('aria-label');
+  const playing = { on: false, timer: null };
+  const hashFor = (i) => (i === null ? '#recipe' : i >= N ? '#recipe-done' : `#recipe-${i + 1}`);
+
+  function stopPlay() {
+    playing.on = false;
+    clearTimeout(playing.timer);
+    const b = document.getElementById('play');
+    if (b) { b.setAttribute('aria-pressed', 'false'); b.innerHTML = PLAY_LABEL; }
+  }
+  function schedule() {
+    clearTimeout(playing.timer);
+    playing.timer = setTimeout(() => { if (playing.on) goStep(step + 1, { auto: true }); }, PLAY_MS);
+  }
+  function startPlay() {
+    playing.on = true;
+    if (step === null || step >= N) goStep(0, { auto: true }); else schedule();
+    const b = document.getElementById('play');
+    if (b) { b.setAttribute('aria-pressed', 'true'); b.innerHTML = PAUSE_LABEL; b.focus({ preventScroll: true }); }
+  }
+  const togglePlay = () => (playing.on ? stopPlay() : startPlay());
+
+  function showOverview(animate = false, { hash = true } = {}) {
+    stopPlay();
+    step = null;
+    selected = null; hover = null;
+    fig.show(N, false, animate);
+    svg.setAttribute('aria-label', baseLabel);
+    if (hash) history.replaceState(null, '', location.pathname + location.search + '#recipe');
+    panel.innerHTML = `
+      <h3 id="recipe-title">Recipe</h3>
+      <p class="step-text">Rebuild the sheet in ${N} steps, then see it completed: grid, circle, diagonal, chord, the points on x = −1, the coloured pieces and the golden ruler.</p>
+      <div class="step-nav"><button type="button" class="primary" id="start-steps">See steps to construct <span aria-hidden="true">→</span></button></div>`;
+    document.getElementById('start-steps').addEventListener('click', () => goStep(0));
+    refreshInfo();
+  }
+
+  function goStep(i, { auto = false, focus = true, hash = true } = {}) {
+    if (!auto) stopPlay();
+    i = Math.max(0, Math.min(i, N));
+    if (i === step) return;
+    const forward = step === null || i > step;
+    step = i;
+    selected = null; hover = null;
+    const done = i === N;
+    fig.show(done ? N : i + 1, done, forward);
+    if (hash) history.replaceState(null, '', location.pathname + location.search + hashFor(i));
+    const dots = recipe.map((_, k) => `<button type="button" class="dot${k < i ? ' past' : ''}${k === i ? ' now' : ''}" data-step="${k}" aria-label="Step ${k + 1}"></button>`).join('')
+      + `<button type="button" class="dot end${done ? ' now' : ''}" data-step="${N}" aria-label="Completed"></button>`;
+    if (!done) {
+      svg.setAttribute('aria-label', `Step ${i + 1} of ${N}: ${c.steps[i].caption}`);
+      panel.innerHTML = `
+        <h3 id="recipe-title">Recipe</h3>
+        <p class="eyebrow">Step ${i + 1} of ${N}</p>
+        <p class="step-text" aria-live="polite">${esc(c.steps[i].caption)}</p>
+        <div class="dots">${dots}</div>
+        <div class="step-nav">
+          <button type="button" class="secondary" id="back" ${i === 0 ? 'disabled' : ''}><span aria-hidden="true">←</span> Back</button>
+          <button type="button" class="primary" id="next">${i === N - 1 ? 'Complete' : 'Next'} <span aria-hidden="true">→</span></button>
+          <button type="button" class="secondary play" id="play" aria-pressed="false">${PLAY_LABEL}</button>
+        </div>
+        <button type="button" class="link" id="exit">Show the finished sheet</button>
+        <p class="hint">Tip: use the ← → keys; P plays or pauses; Esc shows the finished sheet.</p>`;
+      document.getElementById('next').addEventListener('click', () => goStep(i + 1));
+      document.getElementById('back').addEventListener('click', () => goStep(i - 1));
+      document.getElementById('exit').addEventListener('click', () => showOverview());
+      document.getElementById('play').addEventListener('click', togglePlay);
+      if (playing.on) { const b = document.getElementById('play'); b.setAttribute('aria-pressed', 'true'); b.innerHTML = PAUSE_LABEL; schedule(); if (focus) b.focus({ preventScroll: true }); }
+      else if (focus) document.getElementById('next').focus({ preventScroll: true });
+    } else {
+      stopPlay();
+      svg.setAttribute('aria-label', `${baseLabel}: completed.`);
+      panel.innerHTML = `
+        <h3 id="recipe-title">Recipe</h3>
+        <p class="completed" aria-live="polite"><span class="check" aria-hidden="true">✓</span> Completed</p>
+        <p class="step-text">${esc(c.completed || '')}</p>
+        <div class="dots">${dots}</div>
+        <div class="step-nav">
+          <button type="button" class="secondary" id="back"><span aria-hidden="true">←</span> Back</button>
+          <button type="button" class="secondary" id="replay">Replay</button>
+          <button type="button" class="primary" id="done">Done</button>
+          <button type="button" class="secondary play" id="play" aria-pressed="false">${PLAY_LABEL}</button>
+        </div>`;
+      document.getElementById('play').addEventListener('click', () => { step = null; startPlay(); });
+      document.getElementById('back').addEventListener('click', () => goStep(N - 1));
+      document.getElementById('replay').addEventListener('click', () => { step = null; goStep(0); });
+      document.getElementById('done').addEventListener('click', () => showOverview());
+      if (focus) document.getElementById('done').focus({ preventScroll: true });
+    }
+    panel.querySelectorAll('.dots .dot').forEach((b) => b.addEventListener('click', () => goStep(Number(b.dataset.step))));
+    refreshInfo();
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (step === null || e.target.closest('input, textarea, select')) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); goStep(step + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goStep(step - 1); }
+    if (e.key === 'Escape') showOverview();
+    if ((e.key === 'p' || e.key === 'P') && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest('button, a, label')) {
+      e.preventDefault();
+      if (step >= N) step = null;
+      togglePlay();
+    }
+  });
+
+  // #recipe-4 is step 4; #recipe-done is Completed; #recipe is the finished sheet.
+  function fromHash(initial) {
+    const m = /^#recipe-(\d+|done)$/.exec(location.hash);
+    if (m) {
+      const i = m[1] === 'done' ? N : Number(m[1]) - 1;
+      if (i >= 0 && i <= N) { goStep(i, { focus: false, hash: false }); if (!initial) panel.scrollIntoView({ block: 'nearest' }); return; }
+    }
+    if (!initial && step !== null) showOverview(false, { hash: false });
+  }
+  window.addEventListener('hashchange', () => fromHash(false));
+  showOverview(false, { hash: false });
+  fromHash(true);
+
   document.getElementById('zoom-in').onclick = () => fig.zoom(1.25);
   document.getElementById('zoom-out').onclick = () => fig.zoom(1 / 1.25);
   document.getElementById('zoom-fit').onclick = () => fig.fit(true);
