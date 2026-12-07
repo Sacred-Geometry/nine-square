@@ -230,7 +230,7 @@
 @media (max-width: 520px) { .sh-label.opt { font-size: 10px; stroke-width: 2.5px; } } /* I17: the optional labels stay, smaller */
 
 /* ---------- Export (S11) ---------- */
-.stage .export { margin-top: 0.6rem; }
+.stage .export { margin: 0; padding: 0.7rem 0.9rem 0.9rem; } /* lines up with the info bar above (0.9rem) */
 .stage .export a.secondary { text-decoration: none; display: inline-block; }
 
 /* Print: three landscape sheets (see js/print.js). The light palette is forced, whatever the screen theme. */
