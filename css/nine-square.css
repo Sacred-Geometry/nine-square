@@ -35,3 +35,8 @@
   .ruler-label, .ruler-num { font-size: 11px; }
   .point .label { font-size: 13px; }
 }
+
+/* Recipe: the step player below the figure (classes from golden-angle's style.css). */
+.recipe { padding: 0.9rem; }
+.recipe h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
+.recipe .step-text { min-height: 5.5em; }
