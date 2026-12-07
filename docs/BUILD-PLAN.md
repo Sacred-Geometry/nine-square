@@ -8,7 +8,7 @@ Mirrors the public steps in the owner's ledger. One step is one session and one 
 
 ## Phase 1 · Repo, kit and Pages
 - [x] S3 Set up the repo: session kit and page shell (Sonnet · medium)
-- [ ] S4 Upload the sheets PDF and turn on Pages (owner)
+- [x] S4 Upload the sheets PDF and turn on Pages (owner)
 
 ## Phase 2 · Interactive figure
 - [ ] S5 Interactive figure: grid, circle, points and the golden ruler (Sonnet · high)
