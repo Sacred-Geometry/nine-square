@@ -37,6 +37,18 @@
 .layers { display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; padding: 0.65rem 0.9rem 0.3rem; }
 .layers .switch { margin: 0; align-items: center; }
 .layers .switch input { margin: 0; }
+/* Units (I22) and label presets (I25): two small segmented controls under the switches */
+.presets { display: flex; flex-wrap: wrap; gap: 0.35rem 1.2rem; padding: 0.35rem 0.9rem 0.4rem; }
+.seg { display: inline-flex; align-items: center; gap: 0; font: 0.8rem var(--sans); }
+.seg-label { color: var(--muted); margin-right: 0.45rem; }
+.seg button { font: 600 0.8rem var(--sans); color: var(--ink-soft); background: var(--surface); border: 1px solid var(--line); padding: 0.25rem 0.65rem; min-height: 32px; cursor: pointer; }
+.seg button + button { border-left: 0; }
+.seg-label + button { border-radius: 999px 0 0 999px; }
+.seg button:last-child { border-radius: 0 999px 999px 0; }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { color: var(--ink); background: color-mix(in srgb, var(--gold) 16%, var(--surface)); border-color: var(--gold); }
+.seg button[aria-pressed="true"] + button { border-left: 1px solid var(--gold); }
+.seg button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; position: relative; }
 .side .stage-hint { border-bottom: 1px solid var(--line); padding: 0.1rem 0.9rem 0.6rem; font-size: 0.8rem; line-height: 1.4; }
 .tabs { display: flex; gap: 0.3rem; padding: 0.6rem 0.9rem 0; border-bottom: 1px solid var(--line); }
 .tabs button { font: 600 0.9rem var(--sans); color: var(--muted); background: none; border: 0; border-bottom: 3px solid transparent; padding: 0.45rem 0.7rem; margin-bottom: -1px; cursor: pointer; border-radius: 6px 6px 0 0; min-height: 40px; }
@@ -267,3 +279,20 @@
   .ps-phi2 { background: #4fc1bd; } .ps-phi { background: #e0b35a; } .ps-one { background: #86b6ec; }
   .print-sheet svg, .print-sheet .ps-bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* ---------- Points and letters (I21) ---------- */
+.points { padding-block: clamp(1.4rem, 3vw, 2.2rem) clamp(1.6rem, 4vw, 3rem); }
+.points .section-head { max-width: 62rem; margin-bottom: 0.8rem; }
+.points .section-head h2 { margin: 0 0 0.3rem; font-size: clamp(1.4rem, 2.6vw, 1.8rem); }
+.points .section-head p { font-size: 0.95rem; line-height: 1.45; }
+.points-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 0.4rem 0.9rem; }
+.points-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.points-table th, .points-table td { padding: 0.3rem 0.5rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.points-table tbody tr:last-child th, .points-table tbody tr:last-child td { border-bottom: 0; }
+.points-table thead th { font: 600 0.75rem/1.25 var(--sans); color: var(--muted); vertical-align: bottom; }
+.points-table .r { text-align: right; white-space: nowrap; }
+.points-table td.num { white-space: nowrap; }
+.points-table .seg-row { font-family: var(--serif); }
+.points-table .seg-row[aria-pressed="true"] { background: color-mix(in srgb, var(--gold) 14%, var(--surface)); }
+#points-earlier { max-width: 62rem; margin: 0.7rem 0 0; }
+@media (max-width: 560px) { .points-table { font-size: 0.82rem; } .points-table th, .points-table td { padding: 0.25rem 0.3rem; } }

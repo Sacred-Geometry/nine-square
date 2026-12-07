@@ -5,6 +5,11 @@
   "lengths": "Sheet 1 labels are lengths in grid squares = coordinate length ÷ 2 (AE = √2 Φ² squares = 7.405 coordinate units = 3.702 squares). A 45° piece is √2 × the ruler step it is coloured by."
  },
  "source": "Golden Ruler Sheets.pdf, sheet 1 (points, where the golden ratio cuts) and sheet 2 (recipe, segment lengths).",
+ "legend": {
+  "title": "Points and letters",
+  "intro": "Every point has one capital letter. O is the origin; the other letters follow the order the recipe draws the points, and I is skipped so it is not read as 1. Coordinates use grid side 2. Pick a letter to find its point on the figure.",
+  "earlier": "The first version of the sheets used other letters: i and i′ on the chord, a second name C for the origin, and different letters along the diagonal and on x = −1. The last column gives each point's letter on that sheet 1, so older notes and printouts can be read against this page."
+ },
  "constants": {
   "Φ": {
    "exact": "(1 + √5) / 2",
@@ -466,6 +471,8 @@
  "points": [
   {
    "id": "O",
+   "where": "origin, the centre of the circle and the grid",
+   "was": "O, C",
    "exact": [
     "0",
     "0"
@@ -478,6 +485,8 @@
   },
   {
    "id": "A",
+   "where": "diagonal meets the circle",
+   "was": "A",
    "exact": [
     "−√5",
     "−√5"
@@ -489,6 +498,8 @@
   },
   {
    "id": "B",
+   "where": "diagonal, centre square",
+   "was": "B",
    "exact": [
     "−1",
     "−1"
@@ -500,6 +511,8 @@
   },
   {
    "id": "C",
+   "where": "diagonal, centre square",
+   "was": "D",
    "exact": [
     "1",
     "1"
@@ -511,6 +524,8 @@
   },
   {
    "id": "D",
+   "where": "diagonal meets the circle",
+   "was": "E",
    "exact": [
     "√5",
     "√5"
@@ -522,6 +537,8 @@
   },
   {
    "id": "E",
+   "where": "grid corner",
+   "was": "F",
    "exact": [
     "3",
     "3"
@@ -533,6 +550,8 @@
   },
   {
    "id": "F",
+   "where": "chord meets the circle",
+   "was": "G",
    "exact": [
     "−√5",
     "√5"
@@ -544,6 +563,8 @@
   },
   {
    "id": "G",
+   "where": "chord meets x = −1",
+   "was": "i",
    "exact": [
     "−1",
     "√5"
@@ -555,6 +576,8 @@
   },
   {
    "id": "H",
+   "where": "chord meets x = 1",
+   "was": "i′",
    "exact": [
     "1",
     "√5"
@@ -566,6 +589,8 @@
   },
   {
    "id": "J",
+   "where": "x = −1 meets the circle (low)",
+   "was": "L",
    "exact": [
     "−1",
     "−3"
@@ -577,6 +602,8 @@
   },
   {
    "id": "K",
+   "where": "x = −1 meets the x-axis",
+   "was": "K",
    "exact": [
     "−1",
     "0"
@@ -588,6 +615,8 @@
   },
   {
    "id": "L",
+   "where": "x = −1 meets y = 1",
+   "was": "J",
    "exact": [
     "−1",
     "1"
@@ -599,6 +628,8 @@
   },
   {
    "id": "M",
+   "where": "x = −1 meets the circle (high)",
+   "was": "H",
    "exact": [
     "−1",
     "3"
@@ -610,6 +641,8 @@
   },
   {
    "id": "N",
+   "where": "the ruler's cut on the x-axis",
+   "was": "",
    "exact": [
     "−√5",
     "0"
@@ -623,6 +656,8 @@
   },
   {
    "id": "P",
+   "where": "corner of the right triangle B, P, H",
+   "was": "",
    "exact": [
     "1",
     "−1"
@@ -636,6 +671,8 @@
   },
   {
    "id": "Q",
+   "where": "the self-similar copy's cut",
+   "was": "P",
    "exact": [
     "√5 − 2",
     "1"
@@ -649,6 +686,8 @@
   },
   {
    "id": "R",
+   "where": "corner of the wide rectangle",
+   "was": "",
    "exact": [
     "√5",
     "1"
@@ -662,6 +701,8 @@
   },
   {
    "id": "S",
+   "where": "corner of the wide rectangle",
+   "was": "",
    "exact": [
     "√5",
     "3"
@@ -680,6 +721,7 @@
    "from": "A",
    "to": "B",
    "label": "√2 φ",
+   "labelCoordinates": "2√2 φ",
    "labelAt": "nw",
    "step": "phi",
    "lengthSquares": {
@@ -696,6 +738,7 @@
    "from": "B",
    "to": "C",
    "label": "√2",
+   "labelCoordinates": "2√2",
    "labelAt": "se",
    "step": "one",
    "lengthSquares": {
@@ -712,6 +755,7 @@
    "from": "C",
    "to": "D",
    "label": "√2 φ",
+   "labelCoordinates": "2√2 φ",
    "labelAt": "se",
    "labelDx": -8,
    "step": "phi",
@@ -729,6 +773,7 @@
    "from": "D",
    "to": "E",
    "label": "√2 φ²",
+   "labelCoordinates": "2√2 φ²",
    "labelAt": "e",
    "labelDx": 8,
    "step": "phi2",
@@ -746,6 +791,7 @@
    "from": "J",
    "to": "B",
    "label": "1",
+   "labelCoordinates": "2",
    "labelAt": "e",
    "step": "one",
    "lengthSquares": {
@@ -762,6 +808,7 @@
    "from": "B",
    "to": "L",
    "label": "1",
+   "labelCoordinates": "2",
    "labelAt": "w",
    "step": "one",
    "lengthSquares": {
@@ -778,6 +825,7 @@
    "from": "L",
    "to": "G",
    "label": "φ",
+   "labelCoordinates": "2φ",
    "labelAt": "w",
    "step": "phi",
    "lengthSquares": {
@@ -794,6 +842,7 @@
    "from": "G",
    "to": "M",
    "label": "φ²",
+   "labelCoordinates": "2φ²",
    "labelAt": "w",
    "labelDy": -2,
    "step": "phi2",
@@ -811,6 +860,7 @@
    "from": "F",
    "to": "G",
    "label": "φ",
+   "labelCoordinates": "2φ",
    "labelAt": "sw",
    "step": "phi",
    "lengthSquares": {
@@ -827,6 +877,7 @@
    "from": "G",
    "to": "H",
    "label": "1",
+   "labelCoordinates": "2",
    "labelAt": "s",
    "step": "one",
    "lengthSquares": {
@@ -843,6 +894,7 @@
    "from": "H",
    "to": "D",
    "label": "φ",
+   "labelCoordinates": "2φ",
    "labelAt": "s",
    "step": "phi",
    "lengthSquares": {
@@ -859,6 +911,7 @@
   {
    "id": "AC",
    "label": "√2 Φ",
+   "labelCoordinates": "2√2 Φ",
    "lengthSquares": {
     "exact": "√2 Φ",
     "decimal": 2.288246
@@ -871,6 +924,7 @@
   {
    "id": "AE",
    "label": "√2 Φ²",
+   "labelCoordinates": "2√2 Φ²",
    "lengthSquares": {
     "exact": "√2 Φ²",
     "decimal": 3.702459
@@ -883,6 +937,7 @@
   {
    "id": "AD",
    "label": "√10",
+   "labelCoordinates": "2√10",
    "lengthSquares": {
     "exact": "√10",
     "decimal": 3.162278
@@ -895,6 +950,7 @@
   {
    "id": "DF",
    "label": "√5",
+   "labelCoordinates": "2√5",
    "lengthSquares": {
     "exact": "√5",
     "decimal": 2.236068
@@ -907,6 +963,7 @@
   {
    "id": "BG",
    "label": "Φ",
+   "labelCoordinates": "2Φ",
    "lengthSquares": {
     "exact": "Φ",
     "decimal": 1.618034
@@ -919,6 +976,7 @@
   {
    "id": "GJ",
    "label": "Φ²",
+   "labelCoordinates": "2Φ²",
    "lengthSquares": {
     "exact": "Φ²",
     "decimal": 2.618034
@@ -931,6 +989,7 @@
   {
    "id": "CE",
    "label": "√2",
+   "labelCoordinates": "2√2",
    "lengthSquares": {
     "exact": "√2",
     "decimal": 1.414214
@@ -1287,6 +1346,7 @@
    "tone": "gold",
    "label": "golden rectangle",
    "sub": "1 × φ",
+  "subCoordinates": "2 × 2φ",
    "info": "Golden rectangle L, C, H, G: 1 × φ grid squares (2 × (√5 − 1) in coordinates, side 2); width ÷ height = Φ."
   },
   {
@@ -1296,6 +1356,7 @@
    "tone": "teal",
    "label": "",
    "sub": "1 × φ²",
+  "subCoordinates": "2 × 2φ²",
    "info": "The sliver from the chord up to y = 3: 1 × φ² grid squares (2 × (3 − √5) in coordinates); its height is φ times the golden rectangle's."
   }
  ],

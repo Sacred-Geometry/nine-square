@@ -7,6 +7,36 @@
   <meta name="description" content="One circle, x² + y² = 10, over a 3×3 grid of squares, where every cut is golden.">
   <link rel="canonical" href="https://sacred-geometry.github.io/nine-square/">
   <meta name="author" content="Giacomo Aureo">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sacred Geometry">
+  <meta property="og:title" content="A Golden Ruler: nine squares, one circle">
+  <meta property="og:description" content="One circle, x² + y² = 10, over a 3×3 grid of squares, where every cut is golden. An interactive figure with the rebuild recipe, the golden cuts and their exact lengths.">
+  <meta property="og:url" content="https://sacred-geometry.github.io/nine-square/">
+  <meta property="og:image" content="https://sacred-geometry.github.io/nine-square/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The circle x² + y² = 10 over a 3×3 grid, its pieces coloured φ², φ and 1, with the golden ruler along the left and bottom edges.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A Golden Ruler: nine squares, one circle">
+  <meta name="twitter:description" content="One circle, x² + y² = 10, over a 3×3 grid of squares, where every cut is golden.">
+  <meta name="twitter:image" content="https://sacred-geometry.github.io/nine-square/og-image.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    "name": "A Golden Ruler: nine squares, one circle",
+    "description": "One circle, x² + y² = 10, over a 3×3 grid of squares, where every cut is golden: an interactive figure with a seven-step rebuild recipe, eleven golden cuts, exact segment lengths and the golden rectangles and triangles inside it.",
+    "url": "https://sacred-geometry.github.io/nine-square/",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "learningResourceType": "Interactive drawing",
+    "author": { "@type": "Person", "name": "Giacomo Aureo" },
+    "isPartOf": { "@type": "WebSite", "name": "Sacred Geometry", "url": "https://github.com/Sacred-Geometry" },
+    "about": { "@type": "Thing", "name": "Golden ratio" },
+    "image": "https://sacred-geometry.github.io/nine-square/og-image.png",
+    "sameAs": "https://github.com/Sacred-Geometry/nine-square"
+  }
+  </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Ccircle r='8' fill='none' stroke='%23a8741a' stroke-width='1.6'/%3E%3Cpath d='M-3 -9V9M3 -9V9M-9 -3H9M-9 3H9' stroke='%231f2f4d' stroke-width='1' fill='none'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/palette.css">
@@ -24,6 +54,7 @@
       <a href="#recipe">Recipe</a>
       <a href="#cuts">Golden cuts</a>
       <a href="#formulas">Formulas</a>
+      <a href="#points">Points</a>
       <a href="https://sacred-geometry.github.io/golden-angle/" target="_blank" rel="noopener">Golden Angle ↗</a>
     </nav>
   </header>
@@ -105,11 +136,11 @@
       <div class="explorer-layout">
         <div class="stage">
           <div class="figure-wrap">
-            <svg id="figure" class="figure" role="img" aria-label="The circle x² + y² = 10 over a 3×3 grid"></svg>
+            <svg id="figure" class="figure" role="group" aria-label="The circle x² + y² = 10 over a 3×3 grid. Tab to a point, a length or a rectangle to read it."></svg>
             <div class="figure-tools">
               <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
               <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
-              <button type="button" id="zoom-fit" aria-label="Fit to view">Fit</button>
+              <button type="button" id="zoom-fit" aria-label="Fit to view and clear the highlight">Fit</button>
             </div>
             <output id="readout" class="readout num" aria-hidden="true"></output>
           </div>
@@ -118,6 +149,7 @@
             <span class="export-label">Export</span>
             <button type="button" class="secondary" id="export-print">Print sheets</button>
             <button type="button" class="secondary" id="export-svg">Copy SVG</button>
+            <button type="button" class="secondary" id="export-text">Download text</button>
             <a class="secondary" href="docs/Golden-Ruler-Sheets-current.pdf" target="_blank" rel="noopener">Sheets PDF ↗</a>
             <span id="export-status" class="export-status small muted" role="status"></span>
           </div>
@@ -125,9 +157,21 @@
         <aside class="side" aria-label="Figure options, recipe, golden cuts, formulas and shapes">
           <div class="layers" role="group" aria-label="Show on the figure">
             <label class="switch"><input type="checkbox" id="show-labels" checked> Point labels</label>
-            <label class="switch"><input type="checkbox" id="show-lengths" checked> Lengths (grid squares)</label>
+            <label class="switch"><input type="checkbox" id="show-lengths" checked> Lengths</label>
             <label class="switch"><input type="checkbox" id="show-ruler" checked> Golden ruler</label>
             <label class="switch"><input type="checkbox" id="show-rects" checked> Golden rectangles</label>
+          </div>
+          <div class="presets">
+            <div class="seg" role="group" aria-label="Lengths in">
+              <span class="seg-label">Lengths in</span>
+              <button type="button" data-units="squares" aria-pressed="true">grid squares</button>
+              <button type="button" data-units="coordinates" aria-pressed="false">coordinates</button>
+            </div>
+            <div class="seg" role="group" aria-label="Labels">
+              <span class="seg-label">Labels</span>
+              <button type="button" data-preset="all" aria-pressed="true">all</button>
+              <button type="button" data-preset="minimal" aria-pressed="false">minimal</button>
+            </div>
           </div>
           <p class="stage-hint muted small">Drag to pan. Pinch or Ctrl + scroll to zoom. Hover, tap or Tab to a point for its coordinates.</p>
           <div class="tabs" role="tablist" aria-label="Recipe, golden cuts, formulas or shapes">
@@ -138,13 +182,27 @@
           </div>
           <div id="recipe" class="recipe" role="tabpanel" aria-labelledby="tab-recipe"></div>
           <div id="cuts" class="cuts" role="tabpanel" aria-labelledby="tab-cuts" hidden>
-            <p class="cuts-intro muted small">Sheet 1 lists eleven golden cuts. Pick one to light its segment and cut point on the figure (long part solid, short part dashed); long ÷ short = Φ is worked out below. Lengths are in grid squares.</p>
+            <p class="cuts-intro muted small">Sheet 1 lists eleven golden cuts. Pick one to light its segment and cut point on the figure (long part solid, short part dashed); long ÷ short = Φ is worked out below. Lengths are in the unit picked above the tabs (grid squares, as on the sheet, or coordinates).</p>
             <div id="cuts-body" class="cuts-body"></div>
           </div>
           <div id="formulas" class="formulas" role="tabpanel" aria-labelledby="tab-formulas" hidden></div>
           <div id="shapes" class="shapes" role="tabpanel" aria-labelledby="tab-shapes" hidden></div>
         </aside>
       </div>
+    </section>
+
+    <section id="points" class="points" aria-labelledby="points-title">
+      <div class="section-head">
+        <h2 id="points-title">Points and letters</h2>
+        <p id="points-intro"></p>
+      </div>
+      <div class="points-wrap">
+        <table class="points-table">
+          <thead><tr><th scope="col">letter</th><th scope="col">coordinates (side 2)</th><th scope="col" class="r">decimal</th><th scope="col">where</th><th scope="col">earlier letter</th></tr></thead>
+          <tbody id="points-body"></tbody>
+        </table>
+      </div>
+      <p id="points-earlier" class="muted small"></p>
     </section>
   </main>
 

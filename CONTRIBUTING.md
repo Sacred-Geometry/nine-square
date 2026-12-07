@@ -2,7 +2,9 @@
 
 Content lives in `data/figure.json`. Adding an item to any list below needs no code change. Exact values (surds, fractions) are strings; decimals are numbers kept beside them. Lengths are in grid squares (coordinate length ÷ 2) unless a key says coordinates (grid side 2). Say the unit next to every number you add.
 
-Top level: `{version, unit, source, constants, ruler, colors, construction, points, pieces, lengths, cuts, sheet2, rects, sheet3}`.
+Top level: `{version, unit, source, legend, constants, ruler, colors, construction, points, pieces, lengths, cuts, sheet2, rects, sheet3}`.
+
+The page can show lengths in grid squares (the default, as on the sheets) or in coordinates; keys ending in `Coordinates` give the coordinate form. Points are always in coordinates.
 
 ## `constants`, `unit`, `source`
 
@@ -34,13 +36,15 @@ The rule: `O` is the origin (the centre of the circle and the grid, as on every 
 | `Q` | (√5 − 2, 1) | the self-similar copy's cut | `P` |
 | `R`, `S` | (√5, 1), (√5, 3) | corners of the wide rectangle | none |
 
-`docs/Golden-Ruler-Sheets.pdf` (the owner's original sheets, no longer linked from the page) still uses the sheet 1 letters in the last column.
+`docs/Golden-Ruler-Sheets.pdf` (the owner's original sheets, no longer linked from the page) still uses the sheet 1 letters in the last column. The page shows this table under the figure ("Points and letters", I21), built from `where` and `was` below and the `legend` texts.
 
 | key | meaning |
 | --- | --- |
 | `id` | The letter. |
 | `exact` | `[x, y]` as strings, in coordinates, e.g. `["−√5", "−√5"]`. |
 | `at` | `[x, y]` as decimals, used for drawing and hit tests. |
+| `where` | Short description for the point legend, e.g. `chord meets x = −1`. |
+| `was` | The point's letter on the first sheet 1 (empty if it had none). |
 | `note` | Optional sentence shown in the info bar. |
 | `shapeOnly` | `true` for points that are not on the finished sheet (`N`, `P`, `Q`, `R`, `S`): they are drawn only with the cut or shape that uses them and cannot be hovered on the sheet. |
 
@@ -51,6 +55,7 @@ The rule: `O` is the origin (the centre of the circle and the grid, as on every 
 | `id` | Two point letters in alphabetical order, e.g. `AB`, `GH`. |
 | `from`, `to` | The end points (ids in `points`). |
 | `label` | The sheet label in grid squares, shown on the figure. |
+| `labelCoordinates` | The same length in coordinates (twice the label, e.g. `2√2 φ`), shown when the page is set to coordinates. |
 | `labelAt` | Side of the piece for the label: `n`, `ne`, `e`, `se`, `s`, `sw`, `w`, `nw`. |
 | `labelDx`, `labelDy` | Optional nudges in pixels. |
 | `step` | Ruler step the piece is coloured by: `phi2` (teal), `phi` (gold) or `one` (blue). |
@@ -60,7 +65,11 @@ Every piece label takes keyboard focus on the figure and fills the info bar.
 
 ## `lengths` (sheet-2 segments with no drawn piece)
 
-Same keys as a piece without `from`, `to`, `labelAt` and `step`. The segment is found from the point ids in `id` (`AC`, `BG`, `GJ`).
+Same keys as a piece (including `labelCoordinates`) without `from`, `to`, `labelAt` and `step`. The segment is found from the point ids in `id` (`AC`, `BG`, `GJ`).
+
+## `legend` (Points and letters)
+
+`title`, `intro` (shown above the point table) and `earlier` (the note on the first sheets' letters, shown under it and in the text export).
 
 ## `ruler` and `colors`
 
@@ -85,7 +94,9 @@ Each entry is one row of "Where the golden ratio cuts" on sheet 1. Adding a row 
 | `longValue`, `shortValue` | Optional `{exact, decimal}`; use when the parts are not in `pieces`/`lengths` (the axis and area rows). |
 | `shapes`, `whole`, `at`, `atLabel` | Optional drawing for rows that are not point cuts: `shapes` are `{role: long\|short, kind: segment\|rect, from, to}` in coordinates (grid side 2), `whole` the full segment, `at` the cut point. |
 
-The page computes long ÷ short from the decimals and Φ from `(1 + √5) ÷ 2`. Lengths are in grid squares (coordinate length ÷ 2).
+The page computes long ÷ short from the decimals and Φ from `(1 + √5) ÷ 2`. Lengths are in grid squares (coordinate length ÷ 2); set to coordinates, the page uses the parts' `lengthCoordinates`, or doubles `longValue`/`shortValue` (four times for an area).
+
+Each cut has a link: `#cut-` and its `id` in lower case with every run of other characters turned into `-` (`B on AC` → `#cut-b-on-ac`, `N on the x-axis` → `#cut-n-on-the-x-axis`). Keep ids unique after that change.
 
 ## `sheet2` (the Formulas tab)
 
@@ -112,6 +123,9 @@ The two shaded areas of sheet 1, drawn under the pieces and switched with "Golde
 | `from`, `to` | Opposite corners as `[x, y]` decimals, in coordinates (side 2). |
 | `tone` | `gold` or `teal` (the fill). |
 | `label`, `sub` | The two label lines in the rectangle, e.g. `golden rectangle` and `1 × φ`. Under 560 px the label shows only the `sub` line, smaller (I17). |
+| `subCoordinates` | The `sub` line in coordinates, e.g. `2 × 2φ`. |
+
+On a small figure the page moves a rectangle label off the centre, or writes it tighter (`1×φ²`), when the point letters or a length label would touch it, and leaves it out when nothing fits (I19); the info bar still gives it.
 | `info` | The sentence shown in the info bar. |
 
 ## `sheet3` (the Shapes tab)
@@ -124,7 +138,7 @@ Sheet 3 as shapes laid over the finished sheet, plus its two notes. Adding a sha
 | `shapes` | The list of rows (below). |
 | `alsoTrue`, `notGolden` | Paragraphs for "Also true" and "Checked, not golden". Report outside claims as the source's claim. |
 
-Each entry of `shapes`:
+Each shape has a link, `#shape-` and its `id` made the same way (`#shape-tall`). Each entry of `shapes`:
 
 | key | meaning |
 | --- | --- |
@@ -136,3 +150,7 @@ Each entry of `shapes`:
 | `draw` | Draw items, in coordinates (side 2). A point is `[x, y]` decimals or a point id from `points`. |
 
 Draw items (`kind`): `rect` `{role, from, to}`; `poly` `{role, points}`; `line` `{role, from, to}`; `arc` `{role, center, r, a0, a1}` (degrees, counter-clockwise); `right` `{at, a, b}` (right-angle mark, `a` and `b` are directions along the two legs); `dot` `{at, big?}`; `label` `{text, at, side, cls?}` (`side` is `n`…`nw` or `c`; `cls` `big`, `v`, `h` or `opt`, and `opt` labels shrink under 520 px). Roles: `v`, `h`, `ov`, `sq`, `gold`, `tri`, `copy`, `twin` for areas; `cut`, `hyp`, `arc`, `off`, `whole`, `long`, `short` for lines. Add `"faint": true` to an area to draw it dashed and dim.
+
+## Exports
+
+**Print sheets** and **Copy SVG** draw the finished sheet in grid squares, with the switches as set. **Download text** (`js/text.js`, `sheetText(data)`) writes every point, segment length, golden cut and shape ratio as Markdown, with decimals to 6 places and ratios computed from them; it reads only `data/figure.json`, so a new item appears in it without a code change.

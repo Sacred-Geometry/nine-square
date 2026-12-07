@@ -22,5 +22,5 @@ Mirrors the public steps in the owner's ledger. One step is one session and one 
 
 ## Phase 4 · Share and publish
 - [x] S11 Print sheets and SVG copy (Sonnet · medium)
-- [ ] S12 README, social preview and SEO pass (Haiku · low)
+- [x] S12 README, social preview and SEO pass (Haiku · low)
 - [ ] S13 Release v1.0 on GitHub Pages (owner)
