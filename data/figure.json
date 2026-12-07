@@ -2,9 +2,76 @@
  "version": 1,
  "unit": {
   "coordinates": "Coordinates use grid side 2: the 3×3 grid spans −3 to 3, so one grid square is 2 coordinate units.",
-  "lengths": "Lengths on the sheets are in grid squares = coordinate length ÷ 2 (AF = √2 Φ² squares = 7.405 coordinate units)."
+  "lengths": "Sheet 1 labels are lengths in grid squares = coordinate length ÷ 2 (AF = √2 Φ² squares = 7.405 coordinate units = 3.702 squares). A 45° piece is √2 × the ruler step it is coloured by."
  },
- "status": "Provisional: Golden Ruler Sheets.pdf was not available in S3, so the sheet's letters A to L, i, i′, the pieces and the golden cuts are still to be added from it (see 'pieces' and 'cuts').",
+ "source": "Golden Ruler Sheets.pdf, sheet 1 (points, where the golden ratio cuts) and sheet 2 (recipe, segment lengths).",
+ "constants": {
+  "Φ": {
+   "exact": "(1 + √5) / 2",
+   "decimal": 1.618034
+  },
+  "φ": {
+   "exact": "1 / Φ = Φ − 1",
+   "decimal": 0.618034
+  },
+  "φ²": {
+   "exact": "1 − φ",
+   "decimal": 0.381966
+  }
+ },
+ "ruler": {
+  "levels": [
+   -3,
+   -2.23606797749979,
+   -1,
+   0,
+   1,
+   2.23606797749979,
+   3
+  ],
+  "exact": [
+   "−3",
+   "−√5",
+   "−1",
+   "0",
+   "1",
+   "√5",
+   "3"
+  ],
+  "steps": [
+   {
+    "step": "phi2",
+    "label": "φ²",
+    "squares": 0.381966
+   },
+   {
+    "step": "phi",
+    "label": "φ",
+    "squares": 0.618034
+   },
+   {
+    "step": "one",
+    "label": "1",
+    "squares": 1
+   },
+   {
+    "step": "phi",
+    "label": "φ",
+    "squares": 0.618034
+   },
+   {
+    "step": "phi2",
+    "label": "φ²",
+    "squares": 0.381966
+   }
+  ],
+  "note": "The same levels run along both axes."
+ },
+ "colors": {
+  "phi2": "teal",
+  "phi": "gold",
+  "one": "blue"
+ },
  "construction": {
   "id": "sheet1",
   "label": "S1",
@@ -15,12 +82,12 @@
   "tools": "1 circle, 8 grid lines",
   "result": {
    "vertex": "O",
-   "from": "(3,1)",
-   "to": "(1,3)"
+   "from": "H",
+   "to": "F"
   },
   "steps": [
    {
-    "text": "Draw the 3×3 grid: squares of side 2, so the lines are x and y = −3, −1, 1, 3 (coordinate units).",
+    "text": "Draw a 3×3 grid of squares of side 2 centred at C = (0, 0): lines x and y = ±1, ±3 (coordinate units).",
     "draw": [
      {
       "line": "x=-3",
@@ -65,81 +132,283 @@
     ]
    },
    {
-    "text": "Draw the circle Γ: x² + y² = 10, centre O, radius √10 ≈ 3.1623 coordinate units (≈ 1.5811 grid squares).",
+    "text": "Draw the circle x² + y² = 10 (radius √10 ≈ 3.1623 coordinate units). It passes through (±1, ±3) and (±3, ±1).",
     "draw": [
      {
       "circle": "Γ",
       "center": "O",
-      "radius": 3.1622776601683795
+      "radius": 3.1622776601683795,
+      "exact": {
+       "radius": "√10"
+      }
      }
     ]
    },
    {
-    "text": "Mark the eight grid corners the circle passes through: (±1, ±3) and (±3, ±1).",
+    "text": "Draw the diagonal y = x. It meets the circle at A = (−√5, −√5) and E = (√5, √5). B = (−1, −1) and D = (1, 1) are corners of the centre square; F = (3, 3) is the grid corner.",
     "draw": [
      {
-      "point": "(1,3)",
-      "at": [
-       1,
-       3
+      "line": "y=x",
+      "through": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ]
       ],
-      "labelAt": "ne"
+      "style": "light"
      },
      {
-      "point": "(3,1)",
+      "point": "A",
       "at": [
-       3,
-       1
+       -2.23606797749979,
+       -2.23606797749979
       ],
-      "labelAt": "ne"
-     },
-     {
-      "point": "(3,-1)",
-      "at": [
-       3,
-       -1
-      ],
-      "labelAt": "se"
-     },
-     {
-      "point": "(1,-3)",
-      "at": [
-       1,
-       -3
-      ],
-      "labelAt": "se"
-     },
-     {
-      "point": "(-1,-3)",
-      "at": [
-       -1,
-       -3
+      "exact": [
+       "−√5",
+       "−√5"
       ],
       "labelAt": "sw"
      },
      {
-      "point": "(-3,-1)",
+      "point": "B",
       "at": [
-       -3,
+       -1,
        -1
+      ],
+      "exact": [
+       "−1",
+       "−1"
+      ],
+      "labelAt": "se"
+     },
+     {
+      "point": "C",
+      "at": [
+       0,
+       0
+      ],
+      "exact": [
+       "0",
+       "0"
+      ],
+      "labelAt": "ne"
+     },
+     {
+      "point": "D",
+      "at": [
+       1,
+       1
+      ],
+      "exact": [
+       "1",
+       "1"
+      ],
+      "labelAt": "se"
+     },
+     {
+      "point": "E",
+      "at": [
+       2.23606797749979,
+       2.23606797749979
+      ],
+      "exact": [
+       "√5",
+       "√5"
+      ],
+      "labelAt": "se"
+     },
+     {
+      "point": "F",
+      "at": [
+       3,
+       3
+      ],
+      "exact": [
+       "3",
+       "3"
+      ],
+      "labelAt": "ne"
+     }
+    ]
+   },
+   {
+    "text": "Draw the chord y = √5 from G = (−√5, √5) to E. It crosses x = −1 at i and x = +1 at i′.",
+    "draw": [
+     {
+      "point": "G",
+      "at": [
+       -2.23606797749979,
+       2.23606797749979
+      ],
+      "exact": [
+       "−√5",
+       "√5"
+      ],
+      "labelAt": "nw"
+     },
+     {
+      "point": "i",
+      "at": [
+       -1,
+       2.23606797749979
+      ],
+      "exact": [
+       "−1",
+       "√5"
+      ],
+      "labelAt": "ne"
+     },
+     {
+      "point": "i′",
+      "at": [
+       1,
+       2.23606797749979
+      ],
+      "exact": [
+       "1",
+       "√5"
+      ],
+      "labelAt": "nw"
+     },
+     {
+      "segment": "GE",
+      "from": "G",
+      "to": "E",
+      "style": "light"
+     }
+    ]
+   },
+   {
+    "text": "On x = −1 mark L = (−1, −3), B, K = (−1, 0), J = (−1, 1), i = (−1, √5) and H = (−1, 3).",
+    "draw": [
+     {
+      "point": "L",
+      "at": [
+       -1,
+       -3
+      ],
+      "exact": [
+       "−1",
+       "−3"
       ],
       "labelAt": "sw"
      },
      {
-      "point": "(-3,1)",
+      "point": "K",
       "at": [
-       -3,
-       1
+       -1,
+       0
       ],
-      "labelAt": "nw"
+      "exact": [
+       "−1",
+       "0"
+      ],
+      "labelAt": "ne"
      },
      {
-      "point": "(-1,3)",
+      "point": "J",
+      "at": [
+       -1,
+       1
+      ],
+      "exact": [
+       "−1",
+       "1"
+      ],
+      "labelAt": "ne"
+     },
+     {
+      "point": "H",
       "at": [
        -1,
        3
       ],
+      "exact": [
+       "−1",
+       "3"
+      ],
       "labelAt": "nw"
+     },
+     {
+      "segment": "LH",
+      "from": "L",
+      "to": "H",
+      "style": "light"
+     }
+    ]
+   },
+   {
+    "text": "Colour each piece by its ruler step (φ² teal, φ gold, 1 blue). Lengths on the sheet are in grid squares; coordinate length = 2 × that.",
+    "draw": [
+     {
+      "segment": "AB",
+      "from": "A",
+      "to": "B",
+      "style": "part-b"
+     },
+     {
+      "segment": "BD",
+      "from": "B",
+      "to": "D",
+      "style": "part-a"
+     },
+     {
+      "segment": "DE",
+      "from": "D",
+      "to": "E",
+      "style": "part-b"
+     },
+     {
+      "segment": "EF",
+      "from": "E",
+      "to": "F",
+      "style": "part-c"
+     },
+     {
+      "segment": "LB",
+      "from": "L",
+      "to": "B",
+      "style": "part-a"
+     },
+     {
+      "segment": "BJ",
+      "from": "B",
+      "to": "J",
+      "style": "part-a"
+     },
+     {
+      "segment": "Ji",
+      "from": "J",
+      "to": "i",
+      "style": "part-b"
+     },
+     {
+      "segment": "iH",
+      "from": "i",
+      "to": "H",
+      "style": "part-c"
+     },
+     {
+      "segment": "Gi",
+      "from": "G",
+      "to": "i",
+      "style": "part-b"
+     },
+     {
+      "segment": "ii′",
+      "from": "i",
+      "to": "i′",
+      "style": "part-a"
+     },
+     {
+      "segment": "i′E",
+      "from": "i′",
+      "to": "E",
+      "style": "part-b"
      }
     ]
    }
@@ -155,89 +424,90 @@
    "at": [
     0,
     0
+   ],
+   "note": "Same point as C, the centre of the circle."
+  },
+  {
+   "id": "A",
+   "exact": [
+    "−√5",
+    "−√5"
+   ],
+   "at": [
+    -2.2360679775,
+    -2.2360679775
    ]
   },
   {
-   "id": "(1,3)",
+   "id": "B",
    "exact": [
-    "1",
-    "3"
+    "−1",
+    "−1"
    ],
    "at": [
-    1,
-    3
-   ]
-  },
-  {
-   "id": "(3,1)",
-   "exact": [
-    "3",
-    "1"
-   ],
-   "at": [
-    3,
-    1
-   ]
-  },
-  {
-   "id": "(3,-1)",
-   "exact": [
-    "3",
-    "-1"
-   ],
-   "at": [
-    3,
+    -1,
     -1
    ]
   },
   {
-   "id": "(1,-3)",
+   "id": "C",
+   "exact": [
+    "0",
+    "0"
+   ],
+   "at": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "D",
    "exact": [
     "1",
-    "-3"
-   ],
-   "at": [
-    1,
-    -3
-   ]
-  },
-  {
-   "id": "(-1,-3)",
-   "exact": [
-    "-1",
-    "-3"
-   ],
-   "at": [
-    -1,
-    -3
-   ]
-  },
-  {
-   "id": "(-3,-1)",
-   "exact": [
-    "-3",
-    "-1"
-   ],
-   "at": [
-    -3,
-    -1
-   ]
-  },
-  {
-   "id": "(-3,1)",
-   "exact": [
-    "-3",
     "1"
    ],
    "at": [
-    -3,
+    1,
     1
    ]
   },
   {
-   "id": "(-1,3)",
+   "id": "E",
    "exact": [
-    "-1",
+    "√5",
+    "√5"
+   ],
+   "at": [
+    2.2360679775,
+    2.2360679775
+   ]
+  },
+  {
+   "id": "F",
+   "exact": [
+    "3",
+    "3"
+   ],
+   "at": [
+    3,
+    3
+   ]
+  },
+  {
+   "id": "G",
+   "exact": [
+    "−√5",
+    "√5"
+   ],
+   "at": [
+    -2.2360679775,
+    2.2360679775
+   ]
+  },
+  {
+   "id": "H",
+   "exact": [
+    "−1",
     "3"
    ],
    "at": [
@@ -246,50 +516,412 @@
    ]
   },
   {
-   "id": "axis+x",
+   "id": "i",
    "exact": [
-    "√10",
+    "−1",
+    "√5"
+   ],
+   "at": [
+    -1,
+    2.2360679775
+   ]
+  },
+  {
+   "id": "i′",
+   "exact": [
+    "1",
+    "√5"
+   ],
+   "at": [
+    1,
+    2.2360679775
+   ]
+  },
+  {
+   "id": "J",
+   "exact": [
+    "−1",
+    "1"
+   ],
+   "at": [
+    -1,
+    1
+   ]
+  },
+  {
+   "id": "K",
+   "exact": [
+    "−1",
     "0"
    ],
    "at": [
-    3.1622776601683795,
+    -1,
     0
    ]
   },
   {
-   "id": "axis−x",
+   "id": "L",
    "exact": [
-    "−√10",
-    "0"
+    "−1",
+    "−3"
    ],
    "at": [
-    -3.1622776601683795,
-    0
-   ]
-  },
-  {
-   "id": "axis+y",
-   "exact": [
-    "0",
-    "√10"
-   ],
-   "at": [
-    0,
-    3.1622776601683795
-   ]
-  },
-  {
-   "id": "axis−y",
-   "exact": [
-    "0",
-    "−√10"
-   ],
-   "at": [
-    0,
-    -3.1622776601683795
+    -1,
+    -3
    ]
   }
  ],
- "pieces": [],
- "cuts": []
+ "pieces": [
+  {
+   "id": "AB",
+   "from": "A",
+   "to": "B",
+   "label": "√2 φ",
+   "step": "phi",
+   "lengthSquares": {
+    "exact": "√2 φ",
+    "decimal": 0.874032
+   },
+   "lengthCoordinates": {
+    "exact": "√2 (√5 − 1)",
+    "decimal": 1.748064
+   }
+  },
+  {
+   "id": "BD",
+   "from": "B",
+   "to": "D",
+   "label": "√2",
+   "step": "one",
+   "lengthSquares": {
+    "exact": "√2",
+    "decimal": 1.414214
+   },
+   "lengthCoordinates": {
+    "exact": "2√2",
+    "decimal": 2.828427
+   }
+  },
+  {
+   "id": "DE",
+   "from": "D",
+   "to": "E",
+   "label": "√2 φ",
+   "step": "phi",
+   "lengthSquares": {
+    "exact": "√2 φ",
+    "decimal": 0.874032
+   },
+   "lengthCoordinates": {
+    "exact": "√2 (√5 − 1)",
+    "decimal": 1.748064
+   }
+  },
+  {
+   "id": "EF",
+   "from": "E",
+   "to": "F",
+   "label": "√2 φ²",
+   "step": "phi2",
+   "lengthSquares": {
+    "exact": "√2 φ²",
+    "decimal": 0.540182
+   },
+   "lengthCoordinates": {
+    "exact": "√2 (3 − √5)",
+    "decimal": 1.080363
+   }
+  },
+  {
+   "id": "LB",
+   "from": "L",
+   "to": "B",
+   "label": "1",
+   "step": "one",
+   "lengthSquares": {
+    "exact": "1",
+    "decimal": 1.0
+   },
+   "lengthCoordinates": {
+    "exact": "2",
+    "decimal": 2
+   }
+  },
+  {
+   "id": "BJ",
+   "from": "B",
+   "to": "J",
+   "label": "1",
+   "step": "one",
+   "lengthSquares": {
+    "exact": "1",
+    "decimal": 1.0
+   },
+   "lengthCoordinates": {
+    "exact": "2",
+    "decimal": 2
+   }
+  },
+  {
+   "id": "Ji",
+   "from": "J",
+   "to": "i",
+   "label": "φ",
+   "step": "phi",
+   "lengthSquares": {
+    "exact": "φ",
+    "decimal": 0.618034
+   },
+   "lengthCoordinates": {
+    "exact": "√5 − 1",
+    "decimal": 1.236068
+   }
+  },
+  {
+   "id": "iH",
+   "from": "i",
+   "to": "H",
+   "label": "φ²",
+   "step": "phi2",
+   "lengthSquares": {
+    "exact": "φ²",
+    "decimal": 0.381966
+   },
+   "lengthCoordinates": {
+    "exact": "3 − √5",
+    "decimal": 0.763932
+   }
+  },
+  {
+   "id": "Gi",
+   "from": "G",
+   "to": "i",
+   "label": "φ",
+   "step": "phi",
+   "lengthSquares": {
+    "exact": "φ",
+    "decimal": 0.618034
+   },
+   "lengthCoordinates": {
+    "exact": "√5 − 1",
+    "decimal": 1.236068
+   }
+  },
+  {
+   "id": "ii′",
+   "from": "i",
+   "to": "i′",
+   "label": "1",
+   "step": "one",
+   "lengthSquares": {
+    "exact": "1",
+    "decimal": 1.0
+   },
+   "lengthCoordinates": {
+    "exact": "2",
+    "decimal": 2
+   }
+  },
+  {
+   "id": "i′E",
+   "from": "i′",
+   "to": "E",
+   "label": "φ",
+   "step": "phi",
+   "lengthSquares": {
+    "exact": "φ",
+    "decimal": 0.618034
+   },
+   "lengthCoordinates": {
+    "exact": "√5 − 1",
+    "decimal": 1.236068
+   }
+  }
+ ],
+ "lengths": [
+  {
+   "id": "AD",
+   "label": "√2 Φ",
+   "lengthSquares": {
+    "exact": "√2 Φ",
+    "decimal": 2.288246
+   },
+   "lengthCoordinates": {
+    "exact": "2√2 Φ",
+    "decimal": 4.576491
+   }
+  },
+  {
+   "id": "AF",
+   "label": "√2 Φ²",
+   "lengthSquares": {
+    "exact": "√2 Φ²",
+    "decimal": 3.702459
+   },
+   "lengthCoordinates": {
+    "exact": "√2 (3 + √5)",
+    "decimal": 7.404918
+   }
+  },
+  {
+   "id": "EA",
+   "label": "√10",
+   "lengthSquares": {
+    "exact": "√10",
+    "decimal": 3.162278
+   },
+   "lengthCoordinates": {
+    "exact": "2√10",
+    "decimal": 6.324555
+   }
+  },
+  {
+   "id": "GE",
+   "label": "√5",
+   "lengthSquares": {
+    "exact": "√5",
+    "decimal": 2.236068
+   },
+   "lengthCoordinates": {
+    "exact": "2√5",
+    "decimal": 4.472136
+   }
+  },
+  {
+   "id": "Bi",
+   "label": "Φ",
+   "lengthSquares": {
+    "exact": "Φ",
+    "decimal": 1.618034
+   },
+   "lengthCoordinates": {
+    "exact": "√5 + 1",
+    "decimal": 3.236068
+   }
+  },
+  {
+   "id": "Li",
+   "label": "Φ²",
+   "lengthSquares": {
+    "exact": "Φ²",
+    "decimal": 2.618034
+   },
+   "lengthCoordinates": {
+    "exact": "√5 + 3",
+    "decimal": 5.236068
+   }
+  }
+ ],
+ "cuts": [
+  {
+   "id": "B on AD",
+   "point": "B",
+   "segment": "AD",
+   "long": "BD",
+   "short": "AB",
+   "ratio": "long ÷ short = Φ",
+   "statement": "BD ÷ AB = Φ",
+   "mirrored": true
+  },
+  {
+   "id": "D on BE",
+   "point": "D",
+   "segment": "BE",
+   "long": "BD",
+   "short": "DE",
+   "ratio": "long ÷ short = Φ",
+   "statement": "BD ÷ DE = Φ",
+   "mirrored": true
+  },
+  {
+   "id": "E on DF",
+   "point": "E",
+   "segment": "DF",
+   "long": "DE",
+   "short": "EF",
+   "ratio": "long ÷ short = Φ",
+   "statement": "DE ÷ EF = Φ",
+   "mirrored": true
+  },
+  {
+   "id": "D on AF",
+   "point": "D",
+   "segment": "AF",
+   "long": "AD",
+   "short": "DF",
+   "ratio": "long ÷ short = Φ",
+   "statement": "AD ÷ DF = Φ",
+   "mirrored": true
+  },
+  {
+   "id": "i on JH",
+   "point": "i",
+   "segment": "JH",
+   "long": "Ji",
+   "short": "iH",
+   "ratio": "long ÷ short = Φ",
+   "statement": "Ji ÷ iH = Φ",
+   "mirrored": true
+  },
+  {
+   "id": "J on Bi",
+   "point": "J",
+   "segment": "Bi",
+   "long": "BJ",
+   "short": "Ji",
+   "ratio": "long ÷ short = Φ",
+   "statement": "BJ ÷ Ji = Φ",
+   "mirrored": true
+  },
+  {
+   "id": "B on Li",
+   "point": "B",
+   "segment": "Li",
+   "long": "Bi",
+   "short": "LB",
+   "ratio": "long ÷ short = Φ",
+   "statement": "Bi ÷ LB = Φ",
+   "mirrored": true
+  },
+  {
+   "id": "i on Gi′",
+   "point": "i",
+   "segment": "Gi′",
+   "long": "ii′",
+   "short": "Gi",
+   "ratio": "long ÷ short = Φ",
+   "statement": "ii′ ÷ Gi = Φ",
+   "mirrored": true
+  },
+  {
+   "id": "i′ on iE",
+   "point": "i′",
+   "segment": "iE",
+   "long": "ii′",
+   "short": "i′E",
+   "ratio": "long ÷ short = Φ",
+   "statement": "ii′ ÷ i′E = Φ",
+   "mirrored": true
+  },
+  {
+   "id": "−√5 on the axis",
+   "point": "−√5 on the ruler",
+   "segment": "−3 … −1",
+   "long": "φ step",
+   "short": "φ² step",
+   "ratio": "long ÷ short = Φ",
+   "statement": "φ ÷ φ² = Φ",
+   "mirrored": true
+  },
+  {
+   "id": "Upper-square area",
+   "point": "chord y = √5",
+   "segment": "square above y = 1",
+   "long": "rectangle (1 × φ)",
+   "short": "sliver (1 × φ²)",
+   "ratio": "area ÷ area = Φ",
+   "statement": "φ ÷ φ² = Φ",
+   "mirrored": false
+  }
+ ]
 }

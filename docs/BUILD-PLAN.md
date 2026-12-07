@@ -7,7 +7,7 @@ Mirrors the public steps in the owner's ledger. One step is one session and one 
 - [~] S2 Ongoing: outside audit calls (NVIDIA · OpenRouter free) (Sonnet · medium)
 
 ## Phase 1 · Repo, kit and Pages
-- [~] S3 Set up the repo: session kit and page shell (Sonnet · medium) — shell, grid and sister link done; sheet 1's lettered points, pieces and cuts still to add from the PDF
+- [x] S3 Set up the repo: session kit and page shell (Sonnet · medium)
 - [ ] S4 Upload the sheets PDF and turn on Pages (owner)
 
 ## Phase 2 · Interactive figure

@@ -15,3 +15,6 @@
     --part-a: #86b6ec;
   }
 }
+
+/* Ruler steps (sheet 1): φ² teal, φ gold (.style-part-b), 1 blue (.style-part-a). */
+.shape.style-part-c { stroke: var(--accent); stroke-width: 4.5; }
