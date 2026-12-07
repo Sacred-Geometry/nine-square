@@ -189,7 +189,7 @@
 .rect-teal .rect-label { fill: var(--accent); font-size: 11px; }
 .rect-label:focus-visible { stroke: var(--gold); stroke-width: 5px; }
 .mark.rect-mark { fill: none; stroke-width: 2.4; }
-@media (max-width: 560px) { .rect-label { display: none; } } /* the labels would sit on i, i′ and J; tap the shaded area for its info */
+@media (max-width: 560px) { .rect-label { display: none; } } /* the labels would sit on G, H and L; tap the shaded area for its info */
 
 /* ---------- Shapes tab (sheet 3): rectangles, triangles and the spiral seed over the figure ---------- */
 .sh { stroke-width: 2.4; pointer-events: none; stroke-linejoin: round; }

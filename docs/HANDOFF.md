@@ -13,7 +13,8 @@ Sheet 1 is a live SVG on golden-angle's unchanged `js/figure.js` and `js/geometr
 
 ## Known problems
 - Under 560 px the rectangle labels are hidden, and under 520 px the optional shape labels are, so the small figure stays readable.
-- The sheet prints AD as 4.577; the exact value 2√2 Φ gives 4.576 (the page shows the computed value).
+- The sheet prints its AD (now AC) as 4.577; the exact value 2√2 Φ gives 4.576 (the page shows the computed value).
+- Point letters were redrawn before S11 (`CONTRIBUTING.md` has the old and new letters). `docs/Golden-Ruler-Sheets.pdf` and any printed sheet still use the old ones; S11 should print the new letters.
 - Golden-angle's header has no link back to this page.
 
 ## Next

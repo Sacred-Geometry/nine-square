@@ -8,22 +8,47 @@ Top level: `{version, unit, source, constants, ruler, colors, construction, poin
 
 `constants` maps a symbol (`Φ`, `φ`, `φ²`) to `{exact, decimal}`. `unit` holds the two sentences about coordinates and grid squares; `source` names the sheet.
 
-## `points`
+## `points` and the letters
 
-One entry per labelled point, `A`–`L`, `i`, `i′` and `O` (the same point as `C`).
+One entry per named point: the origin `O` and the letters `A`–`H`, `J`–`N`, `P`–`S`. Every id is one capital letter: no lowercase, no primes, and no second name for the same point.
+
+The rule: `O` is the origin (the centre of the circle and the grid, as on every Sacred Geometry page). The other letters follow the order the recipe draws the points: the diagonal first, then the chord, then x = −1, each left to right or bottom to top, then the points that only sheets 2 and 3 use. `I` is skipped so it is not read as 1, and `O` is kept for the origin. A segment is named by its two letters in alphabetical order (`AB`, `GH`).
+
+| letter | coordinates (side 2) | where | sheet 1 letter |
+| --- | --- | --- | --- |
+| `O` | (0, 0) | origin | `O`, `C` |
+| `A` | (−√5, −√5) | diagonal meets the circle | `A` |
+| `B` | (−1, −1) | diagonal, centre square | `B` |
+| `C` | (1, 1) | diagonal, centre square | `D` |
+| `D` | (√5, √5) | diagonal meets the circle | `E` |
+| `E` | (3, 3) | grid corner | `F` |
+| `F` | (−√5, √5) | chord meets the circle | `G` |
+| `G` | (−1, √5) | chord meets x = −1 | `i` |
+| `H` | (1, √5) | chord meets x = 1 | `i′` |
+| `J` | (−1, −3) | x = −1 meets the circle (low) | `L` |
+| `K` | (−1, 0) | x = −1 meets the x-axis | `K` |
+| `L` | (−1, 1) | x = −1 meets y = 1 | `J` |
+| `M` | (−1, 3) | x = −1 meets the circle (high) | `H` |
+| `N` | (−√5, 0) | the ruler's cut on the x-axis | none |
+| `P` | (1, −1) | corner of the right triangle B, P, H | none |
+| `Q` | (√5 − 2, 1) | the self-similar copy's cut | `P` |
+| `R`, `S` | (√5, 1), (√5, 3) | corners of the wide rectangle | none |
+
+`docs/Golden-Ruler-Sheets.pdf` still uses the sheet 1 letters in the last column.
 
 | key | meaning |
 | --- | --- |
-| `id` | The label. `i′` is one id. |
+| `id` | The letter. |
 | `exact` | `[x, y]` as strings, in coordinates, e.g. `["−√5", "−√5"]`. |
 | `at` | `[x, y]` as decimals, used for drawing and hit tests. |
 | `note` | Optional sentence shown in the info bar. |
+| `shapeOnly` | `true` for points that are not on the finished sheet (`N`, `P`, `Q`, `R`, `S`): they are drawn only with the cut or shape that uses them and cannot be hovered on the sheet. |
 
 ## `pieces` (the 11 coloured pieces, drawn and labelled)
 
 | key | meaning |
 | --- | --- |
-| `id` | Two point ids joined, e.g. `AB`, `ii′`. |
+| `id` | Two point letters in alphabetical order, e.g. `AB`, `GH`. |
 | `from`, `to` | The end points (ids in `points`). |
 | `label` | The sheet label in grid squares, shown on the figure. |
 | `labelAt` | Side of the piece for the label: `n`, `ne`, `e`, `se`, `s`, `sw`, `w`, `nw`. |
@@ -35,7 +60,7 @@ Every piece label takes keyboard focus on the figure and fills the info bar.
 
 ## `lengths` (sheet-2 segments with no drawn piece)
 
-Same keys as a piece without `from`, `to`, `labelAt` and `step`. The segment is found from the point ids in `id` (`AD`, `Bi`, `Li`).
+Same keys as a piece without `from`, `to`, `labelAt` and `step`. The segment is found from the point ids in `id` (`AC`, `BG`, `GJ`).
 
 ## `ruler` and `colors`
 
@@ -51,8 +76,8 @@ Each entry is one row of "Where the golden ratio cuts" on sheet 1. Adding a row 
 
 | key | meaning |
 | --- | --- |
-| `id` | Row title, e.g. `B on AD`. |
-| `point`, `segment` | The cut point and the segment it cuts, written with point ids (`i′` is one id). |
+| `id` | Row title, e.g. `B on AC`. |
+| `point`, `segment` | The cut point and the segment it cuts, written with point letters. |
 | `long`, `short` | The two parts. For a point cut these are two-point names whose lengths are found in `pieces` or `lengths` (by `id`) and drawn from `points`. |
 | `ratio`, `statement` | Text shown under the title, e.g. `BD ÷ AB = Φ`. |
 | `work` | The exact working, shown as written. |
