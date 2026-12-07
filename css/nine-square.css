@@ -40,3 +40,27 @@
 .recipe { padding: 0.9rem; }
 .recipe h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
 .recipe .step-text { min-height: 5.5em; }
+
+/* Golden cuts explorer */
+.cut-whole { fill: none; stroke: var(--gold); stroke-width: 15; stroke-linecap: round; opacity: 0.38; pointer-events: none; }
+.cut-part { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; pointer-events: none; }
+.cut-part.cut-short, .cut-rect.cut-short { stroke-dasharray: 7 5; }
+.cut-rect { stroke: var(--ink); stroke-width: 2.4; pointer-events: none; }
+.cut-rect.cut-long { fill: var(--gold); fill-opacity: 0.32; }
+.cut-rect.cut-short { fill: var(--accent); fill-opacity: 0.32; }
+.cut-ring { fill: none; stroke: var(--ink); stroke-width: 2.4; pointer-events: none; }
+.cut-at { font: 700 13px var(--serif); fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; pointer-events: none; }
+.cuts-body { padding: 0.9rem; }
+.cut-detail { min-height: 11rem; padding: 0.7rem 0.9rem; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 0.9rem; }
+.cut-detail h3 { margin: 0 0 0.2rem; font-size: 1.05rem; }
+.cut-statement { margin: 0 0 0.5rem; font-weight: 700; }
+.cut-facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 0.8rem; margin: 0; font-size: 0.92rem; }
+.cut-facts dt { color: var(--muted); }
+.cut-facts dd { margin: 0; overflow-wrap: anywhere; }
+.cut-list { list-style: none; margin: 0 0 0.6rem; padding: 0; display: grid; gap: 0.4rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.cut-row { width: 100%; min-height: 44px; display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; padding: 0.4rem 0.7rem; text-align: left; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+.cut-row:hover { border-color: var(--gold); }
+.cut-row[aria-pressed="true"] { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); background: color-mix(in srgb, var(--gold) 12%, var(--surface)); }
+.cut-row:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.cut-name { font-weight: 700; }
+.cut-eq { color: var(--ink-soft); font-size: 0.88rem; white-space: nowrap; }
