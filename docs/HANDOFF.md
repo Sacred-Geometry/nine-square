@@ -9,7 +9,7 @@ Sheet 1 is a live SVG on golden-angle's unchanged `js/figure.js` and `js/geometr
 - Owner notes done: hero logo (static inline SVG, `.logo-*`), side-by-side layout, calipers port. The Φ and φ section sits after the figure to keep the figure high on the page.
 - I7: `DE` label nudged (`labelDx`). I8: `fig.fit` overridden in `app.js` with smaller padding; switches and info moved into the side panel and under the figure. I9: `mirrored` removed from the data and `CONTRIBUTING.md`. I11: the figure is sticky under 820 px, and a lit cut prints one line in `#info`.
 - D2: plain HTML and Unicode (no maths library). D5: solid and dashed kept.
-- Audits (milestone): NVIDIA `nemotron-3.5-lightning-30b-a3b` and OpenRouter free `nemotron-3.5-lightning`; 19 notes, none held up (list in the ledger-sync summary). Headless Chromium at 1280, 768, 375 and 320 px, light and dark: no console errors, no horizontal overflow.
+- Audits (milestone): NVIDIA `nemotron-3.5-lightning-30b-a3b` and OpenRouter free `nemotron-3.5-lightning`; 20 notes, none held up (list in the ledger-sync summary). Headless Chromium at 1280, 768, 375 and 320 px, light and dark: no console errors, no horizontal overflow.
 
 ## Known problems
 - Only points take keyboard focus; pieces are hover or tap only.
