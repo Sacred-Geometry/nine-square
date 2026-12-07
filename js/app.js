@@ -49,7 +49,7 @@ async function main() {
 
   const pts = new Map(data.points.map((p) => [p.id, p]));
   const hitPts = data.points.filter((p) => p.id !== 'O'); // O and C are the same point; C carries the note
-  const show = { labels: true, lengths: true, ruler: true };
+  const show = { labels: true, lengths: true, ruler: true, rects: true };
   const recipe = data.construction.steps; // the draw items; a step may also name page layers: "layers": ["lengths"]
   const N = recipe.length;
   let step = null; // null: the finished sheet; 0…N-1: walking the recipe; N: completed
@@ -61,14 +61,17 @@ async function main() {
   let hover = null;
   let cutNow = null; // index into data.cuts while a golden cut is lit on the figure
   let segNow = null; // id of a segment lit from the formulas table (one of data.pieces or data.lengths)
+  let shapeNow = null; // index into data.sheet3.shapes while a sheet-3 shape is laid over the figure
   const segData = new Map([...data.pieces, ...data.lengths].map((q) => [q.id, q]));
 
   // Layers: ruler under the shapes, lengths and marks above them.
   const layer = (name) => el('g', { class: `layer-${name}` });
   const gRuler = layer('ruler');
+  const gRects = layer('rects');
   const gLengths = layer('lengths');
   const gMarks = layer('marks');
   svg.insertBefore(gRuler, fig.layers.shapes);
+  svg.insertBefore(gRects, fig.layers.shapes);
   svg.insertBefore(gLengths, fig.layers.points);
   svg.appendChild(gMarks);
 
@@ -145,6 +148,68 @@ async function main() {
     el('text', { class: 'ruler-title', x: bx, y: by + BAR / 2 + 32, 'text-anchor': 'middle' }, g).textContent = 'GOLDEN RULER';
   }
 
+  // ----- sheet 1's shaded rectangles (I6): the 1 × φ golden rectangle and the 1 × φ² sliver -----
+  const rectData = new Map(data.rects.map((q) => [q.id, q]));
+  function drawRects() {
+    gRects.replaceChildren();
+    if (!layerOn('rects')) return;
+    for (const q of data.rects) {
+      const [x0, y0] = fig.px(...q.from); const [x1, y1] = fig.px(...q.to);
+      const w = Math.abs(x1 - x0); const h = Math.abs(y1 - y0);
+      const g = el('g', { class: `sheet-rect rect-${q.tone}` }, gRects);
+      el('rect', { x: Math.min(x0, x1), y: Math.min(y0, y1), width: w, height: h }, g);
+      const cx = (x0 + x1) / 2; const cy = (y0 + y1) / 2;
+      const t = el('text', { class: 'rect-label', x: cx, 'text-anchor': 'middle', 'data-rect': q.id, tabindex: 0, role: 'img', 'aria-label': rectInfo(q).speak }, g);
+      const lines = [q.label, q.sub].filter(Boolean);
+      lines.forEach((ln, k) => { el('tspan', { x: cx, y: cy + 4 + (k - (lines.length - 1) / 2) * 15 }, t).textContent = ln; });
+      t.addEventListener('focus', () => { selected = { kind: 'rect', id: q.id }; hover = null; drawMarks(); refreshInfo(); });
+    }
+  }
+  function rectInfo(q) {
+    const t = q.label ? `${q.label} ${q.sub}` : q.sub;
+    return { title: t, html: q.info, speak: `${t}: ${q.info}` };
+  }
+
+  // ----- sheet 3 shapes laid over the figure (drawn in the marks layer) -----
+  const px = (q) => fig.px(...(typeof q === 'string' ? P(q) : q));
+  function drawShape() {
+    if (shapeNow === null) return;
+    const sh = data.sheet3.shapes[shapeNow];
+    const g = el('g', { class: 'shape-layer' }, gMarks);
+    const unit = (a, b) => { const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / d, (b[1] - a[1]) / d]; };
+    for (const it of sh.draw) {
+      const faint = it.faint ? ' faint' : '';
+      if (it.kind === 'rect') {
+        const [x0, y0] = px(it.from); const [x1, y1] = px(it.to);
+        el('rect', { x: Math.min(x0, x1), y: Math.min(y0, y1), width: Math.abs(x1 - x0), height: Math.abs(y1 - y0), class: `sh sh-${it.role}${faint}` }, g);
+      } else if (it.kind === 'poly') {
+        el('path', { d: `M${it.points.map((q) => px(q).join(' ')).join('L')}Z`, class: `sh sh-${it.role}${faint}` }, g);
+      } else if (it.kind === 'line') {
+        const [x0, y0] = px(it.from); const [x1, y1] = px(it.to);
+        el('path', { d: `M${x0} ${y0}L${x1} ${y1}`, class: `sh-line sh-${it.role}` }, g);
+      } else if (it.kind === 'arc') { // counter-clockwise from a0 to a1 degrees, sampled in coordinates
+        const pts = [];
+        for (let k = 0; k <= 40; k++) {
+          const a = (it.a0 + (it.a1 - it.a0) * k / 40) * Math.PI / 180;
+          pts.push(px([it.center[0] + it.r * Math.cos(a), it.center[1] + it.r * Math.sin(a)]).join(' '));
+        }
+        el('path', { d: `M${pts.join('L')}`, class: `sh-line sh-${it.role}` }, g);
+      } else if (it.kind === 'right') { // right-angle square at a vertex; a and b are directions along the two legs
+        const o = px(it.at);
+        const ua = unit(o, px([it.at[0] + it.a[0], it.at[1] + it.a[1]])); const ub = unit(o, px([it.at[0] + it.b[0], it.at[1] + it.b[1]]));
+        const k = 9;
+        el('path', { d: `M${o[0] + ua[0] * k} ${o[1] + ua[1] * k}l${ub[0] * k} ${ub[1] * k}l${-ua[0] * k} ${-ua[1] * k}`, class: 'sh-right' }, g);
+      } else if (it.kind === 'dot') {
+        const [x, y] = px(it.at);
+        el('circle', { cx: x, cy: y, r: it.big ? 5 : 4, class: 'sh-dot' }, g);
+      } else if (it.kind === 'label') {
+        const [x, y] = px(it.at);
+        const [ox, oy] = SIDES[it.side] || [0, 0];
+        el('text', { x: x + ox * 11, y: y + oy * 11 + 5, 'text-anchor': ox > 0 ? 'start' : ox < 0 ? 'end' : 'middle', class: `sh-label ${it.cls || ''}` }, g).textContent = it.text;
+      }
+    }
+  }
+
   // ----- piece lengths -----
   function drawLengths() {
     gLengths.replaceChildren();
@@ -209,13 +274,19 @@ async function main() {
 
   function drawMarks() {
     gMarks.replaceChildren();
+    svg.classList.toggle('shape-lit', shapeNow !== null); // a laid-over shape hides sheet 1's rectangle labels
     drawCut();
     drawSeg();
+    drawShape();
     const mark = (m, cls) => {
       if (!m) return;
       if (m.kind === 'point') {
         const [x, y] = fig.px(...P(m.id));
         el('circle', { cx: x, cy: y, r: 10, class: cls }, gMarks);
+      } else if (m.kind === 'rect') {
+        const q = rectData.get(m.id);
+        const [x0, y0] = fig.px(...q.from); const [x1, y1] = fig.px(...q.to);
+        el('rect', { x: Math.min(x0, x1), y: Math.min(y0, y1), width: Math.abs(x1 - x0), height: Math.abs(y1 - y0), class: `${cls} rect-mark` }, gMarks);
       } else {
         const p = data.pieces.find((q) => q.id === m.id);
         const [x0, y0] = fig.px(...P(p.from));
@@ -238,6 +309,7 @@ async function main() {
         speak: `${p.id}: (${p.exact.join(', ')}), about (${p.at.map(dec).join(', ')}) in coordinates.`,
       };
     }
+    if (m.kind === 'rect') return rectInfo(rectData.get(m.id));
     return segInfo(segData.get(m.id));
   }
   // A piece or a sheet-2 segment: the sheet label in grid squares, the exact length in coordinates.
@@ -249,7 +321,7 @@ async function main() {
 
   function refreshInfo() {
     const m = hover || selected;
-    const t = infoText(m) || (segNow !== null ? segInfo(segData.get(segNow)) : null) || (cutNow !== null ? cutInfo(data.cuts[cutNow]) : null);
+    const t = infoText(m) || (segNow !== null ? segInfo(segData.get(segNow)) : null) || (cutNow !== null ? cutInfo(data.cuts[cutNow]) : null) || (shapeNow !== null ? shapeInfo(data.sheet3.shapes[shapeNow]) : null);
     info.replaceChildren();
     if (!t) { info.textContent = 'Hover, tap or Tab to a point; hover or tap a piece or its length.'; info.classList.add('muted'); return; }
     info.classList.remove('muted');
@@ -281,7 +353,7 @@ async function main() {
       if (d < bd) { bd = d; best = { kind: 'point', id: p.id }; }
     }
     if (best) return best;
-    if (!reached('lengths')) return null; // the pieces are not coloured yet
+    if (!reached('lengths')) return layerOn('rects') ? hitRect(mx, my) : null; // the pieces are not coloured yet
     bd = reach / 1.6;
     for (const q of data.pieces) {
       const [x0, y0] = fig.px(...P(q.from));
@@ -293,7 +365,14 @@ async function main() {
       const b = t.getBBox();
       if (mx >= b.x - 4 && mx <= b.x + b.width + 4 && my >= b.y - 4 && my <= b.y + b.height + 4) best = { kind: 'piece', id: t.dataset.piece };
     }
-    return best;
+    return best || (layerOn('rects') ? hitRect(mx, my) : null);
+  }
+  function hitRect(mx, my) { // the shaded rectangles of sheet 1; points and pieces win over them
+    for (const q of data.rects) {
+      const [x0, y0] = fig.px(...q.from); const [x1, y1] = fig.px(...q.to);
+      if (mx >= Math.min(x0, x1) && mx <= Math.max(x0, x1) && my >= Math.min(y0, y1) && my <= Math.max(y0, y1)) return { kind: 'rect', id: q.id };
+    }
+    return null;
   }
   let down = null;
   svg.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY }; });
@@ -329,6 +408,7 @@ async function main() {
   fig.render = (animate) => {
     render0(animate);
     drawRuler();
+    drawRects();
     drawLengths();
     drawMarks();
     tagPoints();
@@ -337,8 +417,8 @@ async function main() {
   fig.drawAngle = () => {}; // this sheet measures lengths, not an angle: Completed shows no wedge
   fig.set(c);
 
-  // ----- tabs: the recipe and the golden cuts share the panel beside the figure -----
-  const TABS = ['recipe', 'cuts', 'formulas'];
+  // ----- tabs: the recipe, golden cuts, formulas and shapes share the panel beside the figure -----
+  const TABS = ['recipe', 'cuts', 'formulas', 'shapes'];
   const tabEls = Object.fromEntries(TABS.map((n) => [n, document.getElementById(`tab-${n}`)]));
   let tab = 'recipe';
   function showTab(name, { focus = false } = {}) {
@@ -412,7 +492,7 @@ async function main() {
     const forward = step === null || i > step;
     step = i;
     selected = null; hover = null;
-    if (cutNow !== null || segNow !== null) { cutNow = null; segNow = null; renderCuts(); syncFormulas(); }
+    if (cutNow !== null || segNow !== null || shapeNow !== null) { cutNow = null; segNow = null; shapeNow = null; renderCuts(); syncFormulas(); renderShapes(); }
     const done = i === N;
     fig.show(done ? N : i + 1, done, forward);
     if (hash) history.replaceState(null, '', location.pathname + location.search + hashFor(i));
@@ -477,6 +557,7 @@ async function main() {
   // #recipe-4 is step 4; #recipe-done is Completed; #recipe is the finished sheet.
   function fromHash(initial) {
     if (location.hash === '#formulas') { showTab('formulas'); if (!initial) document.querySelector('.explorer-layout').scrollIntoView({ block: 'start' }); return; }
+    if (location.hash === '#shapes') { showTab('shapes'); if (!initial) document.querySelector('.explorer-layout').scrollIntoView({ block: 'start' }); return; }
     if (location.hash === '#cuts') { showTab('cuts'); if (!initial) document.querySelector('.explorer-layout').scrollIntoView({ block: 'start' }); return; }
     const m = /^#recipe-(\d+|done)$/.exec(location.hash);
     if (m) {
@@ -535,10 +616,10 @@ async function main() {
   function selectCut(k, { stay = false } = {}) {
     k = k === cutNow ? null : k;
     if (k !== null && step !== null) showOverview(false); // cuts are shown on the finished sheet
-    cutNow = k; segNow = null;
+    cutNow = k; segNow = null; shapeNow = null;
     if (!stay) showTab('cuts');
     selected = null; hover = null;
-    drawMarks(); refreshInfo(); renderCuts(); syncFormulas();
+    drawMarks(); refreshInfo(); renderCuts(); syncFormulas(); renderShapes();
     if (k !== null) {
       showLit();
       if (!stay) cutsBox.querySelector(`.cut-row[data-cut="${k}"]`)?.focus({ preventScroll: true });
@@ -547,15 +628,16 @@ async function main() {
   function selectSeg(id) {
     id = id === segNow ? null : id;
     if (id !== null && step !== null) showOverview(false);
-    segNow = id; cutNow = null;
+    segNow = id; cutNow = null; shapeNow = null;
     selected = null; hover = null;
-    drawMarks(); refreshInfo(); renderCuts(); syncFormulas();
+    drawMarks(); refreshInfo(); renderCuts(); syncFormulas(); renderShapes();
     if (id !== null) showLit();
   }
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || step !== null) return;
     if (cutNow !== null) selectCut(null, { stay: tab !== 'cuts' });
     else if (segNow !== null) selectSeg(segNow);
+    else if (shapeNow !== null) selectShape(shapeNow);
   });
   renderCuts();
 
@@ -614,6 +696,64 @@ async function main() {
   });
   renderFormulas();
   initCalipers(document.getElementById('calipers'), document.getElementById('calipers-open'), document.getElementById('calipers-readout'));
+
+  // ----- shapes: sheet 3 as overlays on the same figure, with the notes under the list -----
+  const shBox = document.getElementById('shapes');
+  const sh3 = data.sheet3;
+  const KNOWN = {}; // constants the data may name in `equals` / `times`, computed from Φ
+  for (const [name, v] of [['Φ', PHI], ['φ', 1 / PHI], ['φ²', PHI ** -2], ['φ³', PHI ** -3], ['φ⁴', PHI ** -4], ['Φ²', PHI ** 2], ['Φ³', PHI ** 3], ['Φ⁴', PHI ** 4]]) KNOWN[name] = v;
+  const d4 = (v) => minus(String(Number(v.toFixed(4))));
+  function shapeInfo(sh) { return { title: sh.name, html: sh.info }; }
+  // ratios are worked out from the decimals of `measures`: (sum of num) ÷ (sum of den) × times; angle: true shows arctan in degrees
+  function shapeRatio(sh, r) {
+    const sum = (names) => names.reduce((a, n) => a + sh.measures[n].decimal, 0);
+    const v = sum(r.num) / sum(r.den) * (r.times ? KNOWN[r.times] : 1);
+    if (r.angle) return `${esc(r.label)} = arctan ${dec(v)} ≈ ${minus((Math.atan(v) * 180 / Math.PI).toFixed(1))}°`;
+    const ok = r.equals && Math.abs(v - KNOWN[r.equals]) < 1e-4 * KNOWN[r.equals];
+    return `${esc(r.label)} = ${d4(v)}${r.equals ? (ok ? ` = ${esc(r.equals)}` : ` (expected ${esc(r.equals)} = ${d4(KNOWN[r.equals])})`) : ''}`;
+  }
+  function shapeDetail(sh) {
+    const facts = sh.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+    const meas = Object.entries(sh.measures).map(([n, m]) => `<dt>${esc(n)}</dt><dd class="num">${esc(m.exact)} ≈ ${d4(m.decimal)} ${esc(m.unit)}</dd>`).join('');
+    const ratios = sh.ratios.map((r) => `<li class="num">${shapeRatio(sh, r)}</li>`).join('');
+    return `
+      <h3 id="shape-title">${esc(sh.name)}</h3>
+      <p class="cut-statement num">${esc(sh.statement)}</p>
+      <dl class="cut-facts">${facts}</dl>
+      <h4 class="shape-sub">Measures</h4>
+      <dl class="cut-facts">${meas}</dl>
+      <h4 class="shape-sub">Worked out from the decimals</h4>
+      <ul class="f-lines">${ratios}</ul>`;
+  }
+  function renderShapes() {
+    const list = sh3.shapes.map((sh, k) => `<li><button type="button" class="cut-row" data-shape="${k}" aria-pressed="${k === shapeNow}"><span class="cut-name">${esc(sh.name)}</span><span class="cut-eq num">${esc(sh.statement)}</span></button></li>`).join('');
+    shBox.innerHTML = `
+      <p class="cuts-intro muted small">${esc(sh3.intro)}</p>
+      <div class="shapes-body">
+        <div class="cut-detail" aria-live="polite">${shapeNow === null
+          ? '<p class="muted">Pick a shape. It is drawn over the finished sheet, with its measures and ratios worked out here.</p>'
+          : shapeDetail(sh3.shapes[shapeNow])}</div>
+        <ul class="cut-list">${list}</ul>
+        ${shapeNow === null ? '' : '<button type="button" class="link" id="shape-clear">Clear the shape</button>'}
+        <section class="f-sec" aria-labelledby="s3-also"><h3 id="s3-also">Also true</h3>${sh3.alsoTrue.map((t) => `<p>${esc(t)}</p>`).join('')}</section>
+        <section class="f-sec" aria-labelledby="s3-not"><h3 id="s3-not">Checked, not golden</h3>${sh3.notGolden.map((t) => `<p>${esc(t)}</p>`).join('')}</section>
+      </div>`;
+    shBox.querySelectorAll('.cut-row').forEach((b) => b.addEventListener('click', () => selectShape(Number(b.dataset.shape))));
+    document.getElementById('shape-clear')?.addEventListener('click', () => selectShape(shapeNow));
+  }
+  function selectShape(k) {
+    k = k === shapeNow ? null : k;
+    if (k !== null && step !== null) showOverview(false); // shapes are laid over the finished sheet
+    shapeNow = k; cutNow = null; segNow = null;
+    if (k !== null && tab !== 'shapes') showTab('shapes');
+    selected = null; hover = null;
+    drawMarks(); refreshInfo(); renderCuts(); syncFormulas(); renderShapes();
+    if (k !== null) {
+      showLit();
+      shBox.querySelector(`.cut-row[data-shape="${k}"]`)?.focus({ preventScroll: true });
+    }
+  }
+  renderShapes();
 
   document.getElementById('zoom-in').onclick = () => fig.zoom(1.25);
   document.getElementById('zoom-out').onclick = () => fig.zoom(1 / 1.25);

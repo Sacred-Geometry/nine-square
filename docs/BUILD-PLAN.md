@@ -18,7 +18,7 @@ Mirrors the public steps in the owner's ledger. One step is one session and one 
 
 ## Phase 3 · Formulas and proofs
 - [x] S9 Formulas, segment lengths and why √5 (Sonnet · medium)
-- [ ] S10 Golden rectangles, triangles and the spiral seed (Sonnet · high)
+- [x] S10 Golden rectangles, triangles and the spiral seed (Sonnet · high)
 
 ## Phase 4 · Share and publish
 - [ ] S11 Print sheets and SVG copy (Sonnet · medium)

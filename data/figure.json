@@ -397,8 +397,8 @@
     ]
    },
    {
-    "text": "Colour each piece by its ruler step (φ² teal, φ gold, 1 blue) and label it with its length. Lengths on the sheet are in grid squares; coordinate length = 2 × that.",
-    "layers": ["lengths"],
+    "text": "Colour each piece by its ruler step (φ² teal, φ gold, 1 blue) and label it with its length. Lengths on the sheet are in grid squares; coordinate length = 2 × that. Shade the 1 × φ golden rectangle J, D, i′, i and the 1 × φ² sliver above the chord.",
+    "layers": ["lengths", "rects"],
     "draw": [
      {
       "segment": "AB",
@@ -752,8 +752,8 @@
    "from": "i",
    "to": "H",
    "label": "φ²",
-   "labelAt": "e",
-   "labelDy": -4,
+   "labelAt": "w",
+   "labelDy": -2,
    "step": "phi2",
    "lengthSquares": {
     "exact": "φ²",
@@ -1235,6 +1235,300 @@
    "Axis points (±√10, 0) and (0, ±√10): √10 = √2 · √5 adds a factor √2, which gives a regular octagon with the silver ratio 1 + √2, not Φ.",
    "Sheet 2 reports that no 36°–72°–72° or 36°–36°–108° triangle appears among the labelled points; the triangles present are right triangles with legs in the ratio Φ.",
    "The circle overshoots the grid edge by √10 − 3 = 1 ÷ (3 + √10), where 3 + √10 ≈ 6.162 is the sixth metallic mean (Φ is the first)."
+  ]
+ },
+ "rects": [
+  {
+   "id": "golden",
+   "from": [-1, 1],
+   "to": [1, 2.2360679775],
+   "tone": "gold",
+   "label": "golden rectangle",
+   "sub": "1 × φ",
+   "info": "Golden rectangle J, D, i′, i: 1 × φ grid squares (2 × (√5 − 1) in coordinates, side 2); width ÷ height = Φ."
+  },
+  {
+   "id": "sliver",
+   "from": [-1, 2.2360679775],
+   "to": [1, 3],
+   "tone": "teal",
+   "label": "",
+   "sub": "1 × φ²",
+   "info": "The sliver from the chord up to y = 3: 1 × φ² grid squares (2 × (3 − √5) in coordinates); its height is φ times the golden rectangle's."
+  }
+ ],
+ "sheet3": {
+  "title": "Golden rectangles, triangles and the spiral seed",
+  "intro": "Sheet 3 is more Φ structure inside the same construction. Pick a shape to lay it over the figure; lengths are in grid squares (side 2) unless a coordinate range is given.",
+  "shapes": [
+   {
+    "id": "V",
+    "name": "Vertical golden rectangle V",
+    "statement": "height ÷ width = Φ",
+    "info": "V: corners B, (1, −1), i′, i. 1 × Φ grid squares; height ÷ width = Φ.",
+    "facts": [
+     ["Corners", "B, (1, −1), i′, i"],
+     ["Range", "x ∈ [−1, 1], y ∈ [−1, √5] (coordinates, side 2)"],
+     ["Size", "width 2, height 1 + √5 = 2Φ (coordinates)"],
+     ["Cut", "along JD (y = 1): a 1 × 1 square and a 1 × φ rectangle"]
+    ],
+    "measures": {
+     "width": {"exact": "1", "decimal": 1, "unit": "grid squares"},
+     "height": {"exact": "1 + φ = Φ", "decimal": 1.618034, "unit": "grid squares"},
+     "1 × 1 square": {"exact": "1", "decimal": 1, "unit": "grid squares"},
+     "1 × φ strip": {"exact": "φ", "decimal": 0.618034, "unit": "grid squares"}
+    },
+    "ratios": [
+     {"label": "height ÷ width", "num": ["height"], "den": ["width"], "equals": "Φ"},
+     {"label": "(1 + φ) ÷ 1", "num": ["1 × 1 square", "1 × φ strip"], "den": ["1 × 1 square"], "equals": "Φ"}
+    ],
+    "draw": [
+     {"kind": "rect", "role": "sq", "from": [-1, -1], "to": [1, 1]},
+     {"kind": "rect", "role": "gold", "from": [-1, 1], "to": [1, 2.2360679775]},
+     {"kind": "rect", "role": "v", "from": [-1, -1], "to": [1, 2.2360679775]},
+     {"kind": "line", "role": "cut", "from": "J", "to": "D"},
+     {"kind": "label", "text": "V", "at": [-0.55, 0.55], "cls": "big v"},
+     {"kind": "label", "text": "1 × 1", "at": [0.5, -0.5], "side": "c", "cls": "opt"},
+     {"kind": "label", "text": "1 × φ", "at": [0, 1.62], "side": "c", "cls": "opt"}
+    ]
+   },
+   {
+    "id": "H",
+    "name": "Horizontal golden rectangle H",
+    "statement": "width ÷ height = Φ",
+    "info": "H: corners J, (√5, 1), (√5, 3), H. Φ × 1 grid squares; width ÷ height = Φ.",
+    "facts": [
+     ["Corners", "J, (√5, 1), (√5, 3), H"],
+     ["Range", "x ∈ [−1, √5], y ∈ [1, 3] (coordinates, side 2)"],
+     ["Size", "width √5 + 1 = 2Φ, height 2 (coordinates)"],
+     ["Cut", "along x = 1: a 1 × 1 square and a φ × 1 rectangle"]
+    ],
+    "measures": {
+     "width": {"exact": "1 + φ = Φ", "decimal": 1.618034, "unit": "grid squares"},
+     "height": {"exact": "1", "decimal": 1, "unit": "grid squares"},
+     "1 × 1 square": {"exact": "1", "decimal": 1, "unit": "grid squares"},
+     "φ × 1 strip": {"exact": "φ", "decimal": 0.618034, "unit": "grid squares"}
+    },
+    "ratios": [
+     {"label": "width ÷ height", "num": ["width"], "den": ["height"], "equals": "Φ"},
+     {"label": "(1 + φ) ÷ 1", "num": ["1 × 1 square", "φ × 1 strip"], "den": ["1 × 1 square"], "equals": "Φ"}
+    ],
+    "draw": [
+     {"kind": "rect", "role": "sq", "from": [-1, 1], "to": [1, 3]},
+     {"kind": "rect", "role": "gold", "from": [1, 1], "to": [2.2360679775, 3]},
+     {"kind": "rect", "role": "h", "from": [-1, 1], "to": [2.2360679775, 3]},
+     {"kind": "line", "role": "cut", "from": [1, 1], "to": [1, 3]},
+     {"kind": "dot", "at": [2.2360679775, 1]},
+     {"kind": "dot", "at": [2.2360679775, 3]},
+     {"kind": "label", "text": "(√5, 1)", "at": [2.2360679775, 1], "side": "se", "cls": "opt"},
+     {"kind": "label", "text": "(√5, 3)", "at": [2.2360679775, 3], "side": "ne", "cls": "opt"},
+     {"kind": "label", "text": "H", "at": [1.62, 2], "side": "c", "cls": "big h"},
+     {"kind": "label", "text": "1 × 1", "at": [-0.4, 2.55], "side": "c", "cls": "opt"}
+    ]
+   },
+   {
+    "id": "VH",
+    "name": "V and H overlap",
+    "statement": "width ÷ height = Φ",
+    "info": "V and H overlap in the 1 × φ strip J, D, i′, i (sheet 1's golden rectangle).",
+    "facts": [
+     ["Overlap", "the strip J, D, i′, i"],
+     ["Range", "x ∈ [−1, 1], y ∈ [1, √5] (coordinates, side 2)"],
+     ["Size", "1 × φ grid squares"]
+    ],
+    "measures": {
+     "width": {"exact": "1", "decimal": 1, "unit": "grid squares"},
+     "height": {"exact": "φ", "decimal": 0.618034, "unit": "grid squares"}
+    },
+    "ratios": [{"label": "width ÷ height", "num": ["width"], "den": ["height"], "equals": "Φ"}],
+    "draw": [
+     {"kind": "rect", "role": "v", "from": [-1, -1], "to": [1, 2.2360679775], "faint": true},
+     {"kind": "rect", "role": "h", "from": [-1, 1], "to": [2.2360679775, 3], "faint": true},
+     {"kind": "rect", "role": "ov", "from": [-1, 1], "to": [1, 2.2360679775]},
+     {"kind": "label", "text": "V ∩ H", "at": [0, 1.62], "side": "c", "cls": "big"}
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Right triangle B, (1, −1), i′",
+    "statement": "legs 1 and Φ; angles 58.3° and 31.7°",
+    "info": "Legs 1 and Φ, hypotenuse √(Φ + 2) ≈ 1.902 grid squares; angle at B ≈ 58.3°.",
+    "facts": [
+     ["Corners", "B, (1, −1), i′; right angle at (1, −1)"],
+     ["Legs", "1 and Φ grid squares (2 and 2Φ in coordinates)"],
+     ["Hypotenuse", "√(1 + Φ²) = √(Φ + 2) grid squares"],
+     ["Angles", "arctan Φ and arctan φ: a Φ-leg right triangle, not the 36°–72°–72° pentagon triangle"]
+    ],
+    "measures": {
+     "short leg": {"exact": "1", "decimal": 1, "unit": "grid squares"},
+     "long leg": {"exact": "Φ", "decimal": 1.618034, "unit": "grid squares"},
+     "hypotenuse": {"exact": "√(Φ + 2)", "decimal": 1.902113, "unit": "grid squares"}
+    },
+    "ratios": [
+     {"label": "long ÷ short", "num": ["long leg"], "den": ["short leg"], "equals": "Φ"},
+     {"label": "angle at B = arctan(long ÷ short)", "num": ["long leg"], "den": ["short leg"], "angle": true},
+     {"label": "angle at i′ = arctan(short ÷ long)", "num": ["short leg"], "den": ["long leg"], "angle": true}
+    ],
+    "draw": [
+     {"kind": "poly", "role": "tri", "points": ["B", [1, -1], "i′"]},
+     {"kind": "right", "at": [1, -1], "a": [-1, 0], "b": [0, 1]},
+     {"kind": "dot", "at": [1, -1]},
+     {"kind": "label", "text": "(1, −1)", "at": [1, -1], "side": "se"},
+     {"kind": "label", "text": "1", "at": [0, -1], "side": "n"},
+     {"kind": "label", "text": "Φ", "at": [1, 0.6], "side": "e"},
+     {"kind": "label", "text": "58.3°", "at": [-0.9, -0.7], "side": "e", "cls": "opt"},
+     {"kind": "label", "text": "√(Φ + 2)", "at": [0.55, 1.5], "side": "w", "cls": "opt"}
+    ]
+   },
+   {
+    "id": "copy",
+    "name": "Self-similar copy D, i′, P",
+    "statement": "legs φ² and φ: the same 1 : Φ shape at scale φ²",
+    "info": "P = (√5 − 2, 1) ≈ (0.236, 1) coordinates. D, i′, P: legs φ² and φ grid squares, area φ⁴ times B, (1, −1), i′.",
+    "facts": [
+     [
+      "Point",
+      "P = (√5 − 2, 1) ≈ (0.236, 1) in coordinates (side 2); the line y = 1 meets the hypotenuse B i′ at P"
+     ],
+     ["Corners", "D, i′, P; right angle at D"],
+     ["Legs", "DP = φ², D i′ = φ (grid squares)"],
+     ["Scale", "φ² times B, (1, −1), i′; area φ⁴ times"],
+     ["Off the grid", "P lies on no grid line: it is the cut spiral step 3 needs"]
+    ],
+    "measures": {
+     "DP": {"exact": "φ²", "decimal": 0.381966, "unit": "grid squares"},
+     "D i′": {"exact": "φ", "decimal": 0.618034, "unit": "grid squares"},
+     "area of D, i′, P": {"exact": "φ³ ÷ 2", "decimal": 0.118034, "unit": "grid squares²"},
+     "area of B, (1, −1), i′": {"exact": "Φ ÷ 2", "decimal": 0.809017, "unit": "grid squares²"}
+    },
+    "ratios": [
+     {"label": "D i′ ÷ DP", "num": ["D i′"], "den": ["DP"], "equals": "Φ"},
+     {
+      "label": "area ÷ area of B, (1, −1), i′",
+      "num": ["area of D, i′, P"],
+      "den": ["area of B, (1, −1), i′"],
+      "equals": "φ⁴"
+     }
+    ],
+    "draw": [
+     {"kind": "poly", "role": "tri", "points": ["B", [1, -1], "i′"], "faint": true},
+     {"kind": "poly", "role": "copy", "points": ["D", "i′", [0.2360679775, 1]]},
+     {"kind": "right", "at": [1, 1], "a": [-1, 0], "b": [0, 1]},
+     {"kind": "dot", "at": [0.2360679775, 1], "big": true},
+     {"kind": "label", "text": "P", "at": [0.2360679775, 1], "side": "nw", "cls": "big"},
+     {"kind": "label", "text": "φ²", "at": [0.62, 1], "side": "s", "cls": "opt"},
+     {"kind": "label", "text": "φ", "at": [1, 1.62], "side": "e", "cls": "opt"}
+    ]
+   },
+   {
+    "id": "twin",
+    "name": "Mirror twin J, P, B: P cuts twice",
+    "statement": "JP ÷ PD = Φ and BP ÷ P i′ = Φ",
+    "info": "J, P, B: legs 1 and φ grid squares. P cuts JD as φ : φ² and B i′ as BP : P i′ = Φ.",
+    "facts": [
+     ["Corners", "J, P, B; right angle at J"],
+     ["Legs", "JB = 1, JP = φ (grid squares): the size of J, D, i′ at scale φ"],
+     ["Along JD", "JP : PD = φ : φ²"],
+     ["Along the hypotenuse", "BP : P i′ = Φ (1.176 : 0.727 grid squares)"]
+    ],
+    "measures": {
+     "JP": {"exact": "φ", "decimal": 0.618034, "unit": "grid squares"},
+     "PD": {"exact": "φ²", "decimal": 0.381966, "unit": "grid squares"},
+     "BP": {"exact": "√(1 + φ²)", "decimal": 1.175571, "unit": "grid squares"},
+     "P i′": {"exact": "φ √(1 + φ²)", "decimal": 0.726543, "unit": "grid squares"}
+    },
+    "ratios": [
+     {"label": "JP ÷ PD", "num": ["JP"], "den": ["PD"], "equals": "Φ"},
+     {"label": "BP ÷ P i′", "num": ["BP"], "den": ["P i′"], "equals": "Φ"}
+    ],
+    "draw": [
+     {"kind": "poly", "role": "twin", "points": ["J", [0.2360679775, 1], "B"]},
+     {"kind": "poly", "role": "copy", "points": ["D", "i′", [0.2360679775, 1]], "faint": true},
+     {"kind": "line", "role": "hyp", "from": "B", "to": "i′"},
+     {"kind": "right", "at": [-1, 1], "a": [1, 0], "b": [0, -1]},
+     {"kind": "dot", "at": [0.2360679775, 1], "big": true},
+     {"kind": "label", "text": "P", "at": [0.2360679775, 1], "side": "ne", "cls": "big"},
+     {"kind": "label", "text": "φ", "at": [-0.38, 1], "side": "n", "cls": "opt"},
+     {"kind": "label", "text": "φ²", "at": [0.62, 1], "side": "s", "cls": "opt"}
+    ]
+   },
+   {
+    "id": "spiral",
+    "name": "Spiral seed: the first two steps",
+    "statement": "step 3 needs x = √5 − 2, which is not a grid line",
+    "info": "Steps 1 and 2 sit on the grid; step 3 needs x = √5 − 2 ≈ 0.236 (coordinates), not a grid line.",
+    "facts": [
+     ["Step 1", "the 1 × 1 centre square B–D"],
+     ["Step 2", "the 1 × φ rectangle above it (J, i, i′, D)"],
+     [
+      "Step 3",
+      "a φ × φ square: it needs the cut at x = √5 − 2 ≈ 0.236 (coordinates, side 2), which is not a grid line"
+     ],
+     ["So", "the grid holds only the seed; the dashed arc and the dotted line are off the grid"]
+    ],
+    "measures": {
+     "step 1 square side": {"exact": "1", "decimal": 1, "unit": "grid squares"},
+     "step 2 width": {"exact": "1", "decimal": 1, "unit": "grid squares"},
+     "step 2 height": {"exact": "φ", "decimal": 0.618034, "unit": "grid squares"},
+     "step 3 square side": {"exact": "φ", "decimal": 0.618034, "unit": "grid squares"},
+     "left over": {"exact": "φ²", "decimal": 0.381966, "unit": "grid squares"},
+     "cut at x": {"exact": "√5 − 2", "decimal": 0.236068, "unit": "coordinates"}
+    },
+    "ratios": [
+     {"label": "step 2: width ÷ height", "num": ["step 2 width"], "den": ["step 2 height"], "equals": "Φ"},
+     {"label": "after step 3: φ ÷ φ²", "num": ["step 3 square side"], "den": ["left over"], "equals": "Φ"}
+    ],
+    "draw": [
+     {"kind": "rect", "role": "sq", "from": [-1, -1], "to": [1, 1]},
+     {"kind": "rect", "role": "gold", "from": [-1, 1], "to": [1, 2.2360679775]},
+     {"kind": "arc", "role": "arc", "center": [1, 1], "r": 2, "a0": 180, "a1": 270},
+     {"kind": "arc", "role": "off", "center": [0.2360679775, 1], "r": 1.2360679775, "a0": 180, "a1": 90},
+     {"kind": "line", "role": "off", "from": [0.2360679775, 1], "to": [0.2360679775, 2.2360679775]},
+     {"kind": "dot", "at": [0.2360679775, 1], "big": true},
+     {"kind": "label", "text": "1", "at": [0.5, -0.5], "side": "c", "cls": "big opt"},
+     {"kind": "label", "text": "2", "at": [0.55, 1.62], "side": "c", "cls": "big opt"},
+     {"kind": "label", "text": "3: off grid", "at": [0.2360679775, 2.2360679775], "side": "ne", "cls": "opt"}
+    ]
+   },
+   {
+    "id": "scale",
+    "name": "AF = Φ⁴ × EF",
+    "statement": "AF ÷ EF = Φ⁴",
+    "info": "AF ÷ EF = Φ⁴ ≈ 6.854. With EF = 1, AF = Φ⁴; with EF = φ, AF = Φ³ ≈ 4.236.",
+    "facts": [
+     ["Pieces", "AF = AB + BD + DE + EF = √2 (φ + 1 + φ + φ²) = √2 (1 + φ)² = √2 Φ²"],
+     ["EF", "√2 φ² grid squares"],
+     ["Ratio", "AF ÷ EF = Φ² ÷ φ² = Φ⁴"],
+     ["Rescaled", "with EF = φ, AF = Φ⁴ × φ = Φ³ = 2 + √5 (not Φ⁴)"]
+    ],
+    "measures": {
+     "AF": {"exact": "√2 Φ²", "decimal": 3.702459, "unit": "grid squares"},
+     "EF": {"exact": "√2 φ²", "decimal": 0.540182, "unit": "grid squares"}
+    },
+    "ratios": [
+     {"label": "AF ÷ EF", "num": ["AF"], "den": ["EF"], "equals": "Φ⁴"},
+     {"label": "AF ÷ EF × φ (EF set to φ)", "num": ["AF"], "den": ["EF"], "times": "φ", "equals": "Φ³"},
+     {"label": "AF ÷ EF × φ² (EF set to φ²)", "num": ["AF"], "den": ["EF"], "times": "φ²", "equals": "Φ²"}
+    ],
+    "draw": [
+     {"kind": "line", "role": "whole", "from": "A", "to": "F"},
+     {"kind": "line", "role": "long", "from": "A", "to": "E"},
+     {"kind": "line", "role": "short", "from": "E", "to": "F"},
+     {"kind": "label", "text": "AF", "at": [-1.6, -1.6], "side": "se", "cls": "big"},
+     {"kind": "label", "text": "EF", "at": [2.62, 2.62], "side": "nw", "cls": "big"}
+    ]
+   }
+  ],
+  "alsoTrue": [
+   "Right triangle B, (1, −1), i′: legs 1 and Φ (2 and 2Φ on the grid scale), hypotenuse √(Φ + 2) ≈ 1.902. Acute angles arctan Φ ≈ 58.3° and 31.7°: a Φ-leg right triangle, not the 36°–72°–72° pentagon triangle.",
+   "Self-similar copy, right angle at D: the line y = 1 meets the hypotenuse at P = (√5 − 2, 1). D, i′, P has legs φ² and φ: the same 1 : Φ shape at scale φ² (area φ⁴). P is off the grid (spiral step 3's cut).",
+   "Mirror twin: J, P, B has its right angle at J, legs JB = 1 and JP = φ (same size as J, D, i′, scale φ). So P is a golden cut twice: JP : PD = φ : φ² along JD, and BP : P i′ = Φ along the hypotenuse (1.176 : 0.727).",
+   "Scale: AF ÷ EF = Φ⁴ ≈ 6.854, because AF = √2 Φ² and EF = √2 φ² grid squares. With EF = 1, AF = Φ⁴. With EF = φ, AF = Φ³ = 2 + √5 ≈ 4.236."
+  ],
+  "notGolden": [
+   "Trapezoid G, E, D, J: its diagonals split in the ratio of the bases, √5 : 1 ≈ 2.236, not Φ.",
+   "B i′ = √(Φ + 2) ≈ 1.902 is not √5 · φ (≈ 1.382), and J lies at distance φ from i, not 1.",
+   "Chord GE gives its Φ cuts by grid symmetry; the sheet notes it is not Odom's equilateral-triangle construction."
   ]
  }
 }
