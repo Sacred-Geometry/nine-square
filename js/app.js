@@ -5,6 +5,7 @@ import { buildConstruction, minus } from './geometry.js';
 import { Figure } from './figure.js';
 import { initCalipers } from './calipers.js';
 import { printSheetHtml, printableSvg, standaloneSvg, copyText } from './print.js';
+import { sheetText } from './text.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const errorBox = document.getElementById('data-errors');
@@ -34,6 +35,15 @@ function el(name, attrs, parent) {
 }
 
 const dec = (v) => minus(String(Number(v.toFixed(3))));
+// "√2 φ ≈ 0.874 grid squares", or "1 grid square" when the exact value is already a plain number.
+function amount(exact, decimal, unit) {
+  const d = dec(decimal);
+  const u = d === '1' ? unit.replace(/s(²?)$/, '$1') : unit;
+  return exact === d ? `${d} ${u}` : `${exact} ≈ ${d} ${u}`;
+}
+const uniq = (xs) => xs.filter((x, i) => x && xs.indexOf(x) === i);
+// #cut-b-on-ac, #shape-tall: a cut's or shape's id as it appears in a link.
+const slug = (id) => id.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const STEP_CLASS = { phi2: 'step-phi2', phi: 'step-phi', one: 'step-one' };
 const SIDES = { n: [0, -1], ne: [1, -1], e: [1, 0], se: [1, 1], s: [0, 1], sw: [-1, 1], w: [-1, 0], nw: [-1, -1] };
 const BAR = 16; // px, thickness of a ruler bar
@@ -52,6 +62,8 @@ async function main() {
   const pts = new Map(data.points.map((p) => [p.id, p]));
   const hitPts = data.points.filter((p) => !p.shapeOnly); // shape-only points (N, P, Q, R, S) are drawn with a shape, not on the finished sheet
   const show = { labels: true, lengths: true, ruler: true, rects: true };
+  let units = 'squares'; // I22: lengths in grid squares (the sheets' unit) or in coordinates (grid side 2); points are always coordinates
+  const inCoords = () => units === 'coordinates';
   const recipe = data.construction.steps; // the draw items; a step may also name page layers: "layers": ["lengths"]
   const N = recipe.length;
   let step = null; // null: the finished sheet; 0…N-1: walking the recipe; N: completed
@@ -112,7 +124,8 @@ async function main() {
     gRuler.replaceChildren();
     if (!layerOn('ruler')) return;
     const segs = segments();
-    const g = el('g', { class: 'ruler' }, gRuler);
+    // I27: one description for the ruler instead of its 30 bits of text
+    const g = el('g', { class: 'ruler', role: 'img', 'aria-label': `Golden ruler on the left and bottom edges: ${segs.map((s) => s.label).join(', ')} from −3 to 3, with marks at ${data.ruler.exact.join(', ')} (coordinates).` }, gRuler);
     for (const axis of ['y', 'x']) {
       const vertical = axis === 'y';
       for (const s of segs) {
@@ -162,10 +175,40 @@ async function main() {
       el('rect', { x: Math.min(x0, x1), y: Math.min(y0, y1), width: w, height: h }, g);
       const cx = (x0 + x1) / 2; const cy = (y0 + y1) / 2;
       const t = el('text', { class: 'rect-label', x: cx, 'text-anchor': 'middle', 'data-rect': q.id, tabindex: 0, role: 'img', 'aria-label': rectInfo(q).speak }, g);
-      let lines = (fig.size.w < 560 ? [q.sub] : [q.label, q.sub]).filter(Boolean); // I17: a narrow figure keeps the short line
-      if (q.tone === 'teal' && fig.size.w < 340) lines = []; // I19: the sliver is too short for text at 320 px; φ² beside it says the same
+      const sub = inCoords() && q.subCoordinates ? q.subCoordinates : q.sub; // I22: side lengths in the chosen unit
+      const lines = (fig.size.w < 560 ? [sub] : [q.label, sub]).filter(Boolean); // I17: a narrow figure keeps the short line
       lines.forEach((ln, k) => { el('tspan', { x: cx, y: cy + 4 + (k - (lines.length - 1) / 2) * 15 }, t).textContent = ln; });
+      t.dataset.box = [Math.min(x0, x1), Math.min(y0, y1), w, h].join(' ');
       t.addEventListener('focus', () => { selected = { kind: 'rect', id: q.id }; hover = null; drawMarks(); refreshInfo(); });
+    }
+  }
+  // I19: on a small figure the point letters G, H and L and the length 1 on GH crowd the rectangle labels.
+  // After everything is drawn, keep each label where it is clear of the other text: the centre first, then a
+  // tighter "1×φ²", then the lower and upper right of the rectangle; if nothing fits, the label is left out
+  // (the info bar and the φ² beside the sliver still say it).
+  function placeRectLabels() {
+    const others = [...fig.layers.points.querySelectorAll('text'), ...gLengths.querySelectorAll('text')]
+      .map((n) => n.getBBox()).filter((b) => b.width > 0);
+    const clear = (b) => others.every((o) => b.x + b.width + 2 < o.x || o.x + o.width + 2 < b.x || b.y + b.height + 1 < o.y || o.y + o.height + 1 < b.y);
+    for (const t of gRects.querySelectorAll('.rect-label')) {
+      const [bx, by, bw, bh] = t.dataset.box.split(' ').map(Number);
+      const spans = [...t.querySelectorAll('tspan')];
+      const text = spans.map((s) => s.textContent);
+      const y0 = spans.map((s) => Number(s.getAttribute('y')));
+      const fits = (b) => b.x >= bx - 1 && b.x + b.width <= bx + bw + 1 && b.y >= by - 2 && b.y + b.height <= by + bh + 2;
+      const tries = [[0, 0, false], [0, 0, true], [0.22, 0.24, true], [0.22, -0.24, true], [0.28, 0, true], [0.28, 0.24, true]];
+      let ok = false;
+      for (const [fx, fy, tight] of tries) {
+        spans.forEach((s, k) => {
+          s.textContent = tight ? text[k].replace(/\s*×\s*/g, '×') : text[k];
+          s.setAttribute('x', bx + bw / 2 + fx * bw);
+          s.setAttribute('y', y0[k] + fy * bh);
+        });
+        const b = t.getBBox();
+        if (b.width === 0 || (clear(b) && fits(b))) { ok = true; break; }
+      }
+      if (!ok) spans.forEach((s, k) => { s.textContent = text[k]; s.setAttribute('x', bx + bw / 2); s.setAttribute('y', y0[k]); });
+      t.style.display = ok ? '' : 'none';
     }
   }
   function rectInfo(q) {
@@ -231,7 +274,7 @@ async function main() {
         role: 'img',
         'aria-label': infoText({ kind: 'piece', id: p.id }).speak,
       }, gLengths);
-      t.textContent = p.label;
+      t.textContent = inCoords() ? p.labelCoordinates : p.label;
       t.addEventListener('focus', () => { selected = { kind: 'piece', id: p.id }; hover = null; drawMarks(); refreshInfo(); });
     }
   }
@@ -298,6 +341,7 @@ async function main() {
       }
     };
     mark(selected, 'mark selected');
+    for (const o of document.querySelectorAll('#points-body [data-point]')) o.setAttribute('aria-pressed', String(selected?.kind === 'point' && selected.id === o.dataset.point));
     if (hover && !(selected && hover.kind === selected.kind && hover.id === selected.id)) mark(hover, 'mark hover');
   }
 
@@ -306,19 +350,23 @@ async function main() {
     if (m.kind === 'point') {
       const p = pts.get(m.id);
       const note = p.note ? ` ${p.note}` : '';
+      const ex = `(${p.exact.join(', ')})`;
+      const de = `(${p.at.map(dec).join(', ')})`;
       return {
         title: p.id,
-        html: `(${p.exact.join(', ')}) ≈ (${p.at.map(dec).join(', ')}) in coordinates (grid side 2).${note}`,
-        speak: `${p.id}: (${p.exact.join(', ')}), about (${p.at.map(dec).join(', ')}) in coordinates.`,
+        html: `${ex === de ? ex : `${ex} ≈ ${de}`} in coordinates (grid side 2).${note}`,
+        speak: `${p.id}: ${ex === de ? ex : `${ex}, about ${de}`} in coordinates.`,
       };
     }
     if (m.kind === 'rect') return rectInfo(rectData.get(m.id));
     return segInfo(segData.get(m.id));
   }
-  // A piece or a sheet-2 segment: the sheet label in grid squares, the exact length in coordinates.
+  // A piece or a sheet-2 segment, in the chosen unit first: the sheet label in grid squares, the length in coordinates.
   function segInfo(q) {
-    const step = q.step ? ` (ruler step ${data.ruler.steps.find((s) => s.step === q.step).label})` : '';
-    const html = `${q.label} = ${dec(q.lengthSquares.decimal)} grid squares${step}; ${q.lengthCoordinates.exact} = ${dec(q.lengthCoordinates.decimal)} in coordinates (side 2).`;
+    const step = q.step ? ` Ruler step ${data.ruler.steps.find((s) => s.step === q.step).label}.` : '';
+    const sq = amount(uniq([q.label, q.lengthSquares.exact]).join(' = '), q.lengthSquares.decimal, 'grid squares');
+    const co = amount(uniq([q.labelCoordinates, q.lengthCoordinates.exact]).join(' = '), q.lengthCoordinates.decimal, 'coordinate units');
+    const html = inCoords() ? `${co} (side 2); ${sq} on the sheet.${step}` : `${sq}; ${co} (side 2).${step}`;
     return { title: q.id, html, speak: `${q.id}: ${html}` };
   }
 
@@ -417,18 +465,19 @@ async function main() {
     tagPoints();
     svg.classList.toggle('hide-labels', !show.labels);
     svg.classList.toggle('narrow', fig.size.w < 560);
+    placeRectLabels();
   };
   // ----- export (S11): print sheets and Copy SVG -----
   // The figure is redrawn at a fixed size as the finished sheet (every recipe step, nothing selected), copied, then put back.
   function asFinishedSheet(w, h, fn) {
-    const keep = { step, selected, hover, cutNow, segNow, shapeNow, shown: fig.shown, completed: fig.completed, size: fig.size, view: fig.view, moved: fig.userMoved, vb: svg.getAttribute('viewBox') };
-    step = null; selected = null; hover = null; cutNow = null; segNow = null; shapeNow = null;
+    const keep = { step, selected, hover, cutNow, segNow, shapeNow, units, shown: fig.shown, completed: fig.completed, size: fig.size, view: fig.view, moved: fig.userMoved, vb: svg.getAttribute('viewBox') };
+    step = null; selected = null; hover = null; cutNow = null; segNow = null; shapeNow = null; units = 'squares'; // the sheets are in grid squares
     fig.size = { w, h };
     svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
     fig.show(N, false, false);
     fig.fit(false);
     try { return fn(); } finally {
-      ({ step, selected, hover, cutNow, segNow, shapeNow } = keep);
+      ({ step, selected, hover, cutNow, segNow, shapeNow, units } = keep);
       fig.size = keep.size; fig.view = keep.view; fig.userMoved = keep.moved;
       svg.setAttribute('viewBox', keep.vb);
       fig.show(keep.shown, keep.completed, false);
@@ -451,6 +500,16 @@ async function main() {
       title: 'The circle x² + y² = 10 over a 3×3 grid, with the golden ruler (Nine Square, Giacomo Aureo)',
     }));
     say(await copyText(markup) ? 'SVG copied.' : 'Could not copy. Your browser blocked the clipboard.');
+  });
+  // I26: every exact length and ratio as Markdown, for checking offline.
+  document.getElementById('export-text').addEventListener('click', () => {
+    const blob = new Blob([sheetText(data, { url: location.origin + location.pathname, steps: c.steps.map((q) => q.caption) })], { type: 'text/markdown;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'nine-square.md';
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    say('Text file downloaded (nine-square.md).');
   });
 
   fig.drawAngle = () => {}; // this sheet measures lengths, not an angle: Completed shows no wedge
@@ -489,6 +548,7 @@ async function main() {
   const baseLabel = svg.getAttribute('aria-label');
   const playing = { on: false, timer: null };
   const hashFor = (i) => (i === null ? '#recipe' : i >= N ? '#recipe-done' : `#recipe-${i + 1}`);
+  const setHash = (h) => history.replaceState(null, '', location.pathname + location.search + h);
 
   function stopPlay() {
     playing.on = false;
@@ -595,6 +655,15 @@ async function main() {
 
   // #recipe-4 is step 4; #recipe-done is Completed; #recipe is the finished sheet.
   function fromHash(initial) {
+    const lit = /^#(cut|shape)-([a-z0-9-]+)$/.exec(location.hash.toLowerCase());
+    if (lit) { // I23: #cut-b-on-ac lights one golden cut, #shape-tall lays one shape over the figure
+      const k = lit[1] === 'cut' ? data.cuts.findIndex((ct) => slug(ct.id) === lit[2]) : sh3.shapes.findIndex((sh) => slug(sh.id) === lit[2]);
+      if (k >= 0) {
+        if (lit[1] === 'cut') { if (k !== cutNow) selectCut(k, { hash: false }); } else if (k !== shapeNow) selectShape(k, { hash: false });
+        document.querySelector('.explorer-layout').scrollIntoView({ block: 'start' });
+        return;
+      }
+    }
     if (location.hash === '#formulas') { showTab('formulas'); if (!initial) document.querySelector('.explorer-layout').scrollIntoView({ block: 'start' }); return; }
     if (location.hash === '#shapes') { showTab('shapes'); if (!initial) document.querySelector('.explorer-layout').scrollIntoView({ block: 'start' }); return; }
     if (location.hash === '#cuts') { showTab('cuts'); if (!initial) document.querySelector('.explorer-layout').scrollIntoView({ block: 'start' }); return; }
@@ -607,17 +676,25 @@ async function main() {
   }
   window.addEventListener('hashchange', () => fromHash(false));
   showOverview(false, { hash: false });
-  fromHash(true);
 
   // ----- golden cuts explorer: pick a row, see its cut on the figure and the ratio worked out -----
   const cutsBox = document.getElementById('cuts-body');
   const PHI = (1 + Math.sqrt(5)) / 2; // Φ, computed
-  const lenOf = new Map([...data.pieces, ...data.lengths].map((q) => [q.id, q.lengthSquares]));
-  const cutLen = (ct, which) => ct[`${which}Value`] || lenOf.get(ct[which]);
+  // A cut's parts in the chosen unit (I22). The data gives them in grid squares; a part that is a piece or a
+  // sheet-2 segment also has its coordinate length, and the axis and area rows scale by 2 (lengths) or 4 (areas).
+  const segOf = new Map([...data.pieces, ...data.lengths].map((q) => [q.id, q]));
+  function cutLen(ct, which) {
+    const q = segOf.get(ct[which]);
+    if (!inCoords()) return q ? q.lengthSquares : ct[`${which}Value`];
+    if (q) return q.lengthCoordinates;
+    const v = ct[`${which}Value`]; const k = ct.unit.endsWith('²') ? 4 : 2;
+    return { exact: /^\d+$/.test(v.exact) ? String(k * Number(v.exact)) : `${k}${v.exact}`, decimal: k * v.decimal };
+  }
+  const cutUnit = (ct) => (inCoords() ? ct.unit.replace('grid squares', 'coordinate units') : ct.unit);
   // One line for the info bar under the figure, so a lit cut can be read without scrolling to its card.
   function cutInfo(ct) {
     const L = cutLen(ct, 'long'); const S = cutLen(ct, 'short');
-    return { title: ct.id, html: `${ct.long}: ${dec(L.decimal)}; ${ct.short}: ${dec(S.decimal)} ${ct.unit}. Long ÷ short = ${dec(L.decimal / S.decimal)} = Φ.` };
+    return { title: ct.id, html: `${ct.long}: ${dec(L.decimal)}; ${ct.short}: ${dec(S.decimal)} ${cutUnit(ct)}. Long ÷ short = ${dec(L.decimal / S.decimal)} = Φ.` };
   }
   function cutDetail(ct) {
     const L = cutLen(ct, 'long'); const S = cutLen(ct, 'short');
@@ -629,9 +706,9 @@ async function main() {
       <p class="cut-statement num">${esc(ct.statement)} <span class="muted">(${esc(ct.ratio)})</span></p>
       <dl class="cut-facts">
         <dt>Where</dt><dd>${esc(ct.point)} cuts ${esc(ct.segment)}.</dd>
-        <dt>Long</dt><dd class="num">${part(ct.long, L)} ${esc(ct.unit)}</dd>
-        <dt>Short</dt><dd class="num">${part(ct.short, S)} ${esc(ct.unit)}</dd>
-        <dt>Exactly</dt><dd class="num">${esc(ct.work)}</dd>
+        <dt>Long</dt><dd class="num">${part(ct.long, L)} ${esc(cutUnit(ct))}</dd>
+        <dt>Short</dt><dd class="num">${part(ct.short, S)} ${esc(cutUnit(ct))}</dd>
+        <dt>Exactly</dt><dd class="num">${esc(ct.work)}${inCoords() ? ' <span class="muted">(in grid squares; the ratio has no unit)</span>' : ''}</dd>
         <dt>Decimals</dt><dd class="num">${dec(L.decimal)} ÷ ${dec(S.decimal)} = ${dec(ratio)}, and Φ = (1 + √5) ÷ 2 = ${dec(PHI)}.</dd>
       </dl>
       ${isArea ? '<p class="muted small">Areas: the rectangle above the chord y = √5 is 1 × φ grid squares, the sliver from the chord up to y = 3 is 1 × φ².</p>' : ''}`;
@@ -652,11 +729,12 @@ async function main() {
     if (r.top < 0 || r.bottom > innerHeight) svg.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
   // stay: true lights the cut but keeps the current tab (the formulas list links here).
-  function selectCut(k, { stay = false } = {}) {
+  function selectCut(k, { stay = false, hash = true } = {}) {
     k = k === cutNow ? null : k;
     if (k !== null && step !== null) showOverview(false); // cuts are shown on the finished sheet
     cutNow = k; segNow = null; shapeNow = null;
     if (!stay) showTab('cuts');
+    if (hash) setHash(k === null ? `#${tab}` : `#cut-${slug(data.cuts[k].id)}`);
     selected = null; hover = null;
     drawMarks(); refreshInfo(); renderCuts(); syncFormulas(); renderShapes();
     if (k !== null) {
@@ -667,6 +745,7 @@ async function main() {
   function selectSeg(id) {
     id = id === segNow ? null : id;
     if (id !== null && step !== null) showOverview(false);
+    if (cutNow !== null || shapeNow !== null) setHash(`#${tab}`);
     segNow = id; cutNow = null; shapeNow = null;
     selected = null; hover = null;
     drawMarks(); refreshInfo(); renderCuts(); syncFormulas(); renderShapes();
@@ -694,9 +773,12 @@ async function main() {
     const ticks = data.ruler.levels.map((v, i) => `<span style="left:${((v + 3) / 6 * 100).toFixed(2)}%">${esc(data.ruler.exact[i])}</span>`).join('');
     const rows = s2.table.map((id) => {
       const q = segData.get(id);
+      const exact = inCoords() ? uniq([q.labelCoordinates, q.lengthCoordinates.exact]).join(' = ') : uniq([q.label, q.lengthSquares.exact]).join(' = ');
+      const v = inCoords() ? q.lengthCoordinates.decimal : q.lengthSquares.decimal;
       return `<tr data-seg="${esc(id)}"><th scope="row"><button type="button" class="seg-row" data-seg="${esc(id)}" aria-pressed="false">${esc(id)}</button></th>`
-        + `<td class="f-label ${q.step ? STEP_CLASS[q.step] : ''}">${esc(q.label)}</td><td class="num">${esc(q.lengthCoordinates.exact)}</td><td class="num r">${minus(q.lengthCoordinates.decimal.toFixed(3))}</td></tr>`;
+        + `<td class="f-label ${q.step ? STEP_CLASS[q.step] : ''}">${esc(exact)}</td><td class="num r">${minus(v.toFixed(3))}</td></tr>`;
     }).join('');
+    const unitHead = inCoords() ? 'coordinates, side 2' : 'grid squares';
     const groups = s2.whyGolden.groups.map((g) => `
       <div class="f-group"><p class="num f-work">${esc(g.work)}</p>${g.note ? `<p class="muted small">${esc(g.note)}</p>` : ''}
       <p class="chips">${g.cuts.map((id) => `<button type="button" class="chip" data-cutid="${esc(id)}" aria-pressed="false">${esc(id)}</button>`).join('')}</p></div>`).join('');
@@ -711,7 +793,7 @@ async function main() {
         <p class="muted small">${esc(s2.ruler.note)}</p></section>
       <section class="f-sec" aria-labelledby="f-table"><h3 id="f-table">Segment lengths</h3>
         <p class="muted small">Pick a segment to light it on the figure.</p>
-        <table class="f-table"><thead><tr><th scope="col">segment</th><th scope="col">sheet label (squares)</th><th scope="col">length (coordinates)</th><th scope="col" class="r">decimal (coord.)</th></tr></thead><tbody>${rows}</tbody></table>
+        <table class="f-table"><thead><tr><th scope="col">segment</th><th scope="col">${inCoords() ? 'length' : 'sheet label'} (${unitHead})</th><th scope="col" class="r">decimal (${unitHead})</th></tr></thead><tbody>${rows}</tbody></table>
         <p class="muted small">${esc(s2.tableNote)}</p></section>
       <section class="f-sec" aria-labelledby="f-golden"><h3 id="f-golden">Why each cut is golden</h3><p>${esc(s2.whyGolden.intro)}</p>${groups}</section>
       <section class="f-sec" aria-labelledby="f-not"><h3 id="f-not">Not golden</h3>${s2.notGolden.map((t) => `<p>${esc(t)}</p>`).join('')}</section>`;
@@ -780,11 +862,12 @@ async function main() {
     shBox.querySelectorAll('.cut-row').forEach((b) => b.addEventListener('click', () => selectShape(Number(b.dataset.shape))));
     document.getElementById('shape-clear')?.addEventListener('click', () => selectShape(shapeNow));
   }
-  function selectShape(k) {
+  function selectShape(k, { hash = true } = {}) {
     k = k === shapeNow ? null : k;
     if (k !== null && step !== null) showOverview(false); // shapes are laid over the finished sheet
     shapeNow = k; cutNow = null; segNow = null;
     if (k !== null && tab !== 'shapes') showTab('shapes');
+    if (hash) setHash(k === null ? `#${tab}` : `#shape-${slug(sh3.shapes[k].id)}`);
     selected = null; hover = null;
     drawMarks(); refreshInfo(); renderCuts(); syncFormulas(); renderShapes();
     if (k !== null) {
@@ -796,15 +879,67 @@ async function main() {
 
   document.getElementById('zoom-in').onclick = () => fig.zoom(1.25);
   document.getElementById('zoom-out').onclick = () => fig.zoom(1 / 1.25);
-  document.getElementById('zoom-fit').onclick = () => fig.fit(true);
+  // I24: Fit puts the whole sheet back in view and clears whatever is lit on it.
+  function clearLit() {
+    selected = null; hover = null;
+    if (cutNow !== null || segNow !== null || shapeNow !== null) {
+      cutNow = null; segNow = null; shapeNow = null;
+      renderCuts(); syncFormulas(); renderShapes();
+      if (/^#(cut|shape)-/.test(location.hash)) setHash(`#${tab}`);
+    }
+    refreshInfo();
+  }
+  document.getElementById('zoom-fit').onclick = () => { clearLit(); fig.fit(true); };
 
-  for (const name of Object.keys(show)) {
-    const box = document.getElementById(`show-${name}`);
+  // Layer switches, and the two presets over them (I25): all labels, or minimal = point letters and the coloured pieces only.
+  const boxes = Object.fromEntries(Object.keys(show).map((name) => [name, document.getElementById(`show-${name}`)]));
+  const PRESETS = { all: { labels: true, lengths: true, ruler: true, rects: true }, minimal: { labels: true, lengths: false, ruler: false, rects: false } };
+  function syncPresets() {
+    for (const b of document.querySelectorAll('[data-preset]')) {
+      b.setAttribute('aria-pressed', String(Object.entries(PRESETS[b.dataset.preset]).every(([k, v]) => show[k] === v)));
+    }
+  }
+  function setShow(next) {
+    const refit = next.ruler !== show.ruler && !fig.userMoved;
+    Object.assign(show, next);
+    for (const [name, box] of Object.entries(boxes)) box.checked = show[name];
+    syncPresets();
+    if (refit) fig.fit(false); else fig.render(false);
+  }
+  for (const [name, box] of Object.entries(boxes)) {
     box.checked = show[name];
-    box.addEventListener('change', () => {
-      show[name] = box.checked;
-      if (name === 'ruler' && !fig.userMoved) fig.fit(false); else fig.render(false);
+    box.addEventListener('change', () => setShow({ [name]: box.checked }));
+  }
+  for (const b of document.querySelectorAll('[data-preset]')) b.addEventListener('click', () => setShow(PRESETS[b.dataset.preset]));
+  syncPresets();
+
+  // I22: lengths in grid squares or in coordinates, on the figure, in the info bar, the cut card and the segment table.
+  for (const b of document.querySelectorAll('[data-units]')) {
+    b.addEventListener('click', () => {
+      if (units === b.dataset.units) return;
+      units = b.dataset.units;
+      for (const o of document.querySelectorAll('[data-units]')) o.setAttribute('aria-pressed', String(o === b));
+      fig.render(false); refreshInfo(); renderCuts(); renderFormulas();
     });
   }
+
+  // I21: the point legend under the figure, with each point's letter on the first sheets.
+  document.getElementById('points-intro').textContent = data.legend.intro;
+  document.getElementById('points-earlier').textContent = data.legend.earlier;
+  const ptBody = document.getElementById('points-body');
+  ptBody.innerHTML = data.points.map((p) => {
+    const ex = `(${p.exact.join(', ')})`; const de = `(${p.at.map(dec).join(', ')})`;
+    return `<tr><th scope="row"><button type="button" class="seg-row" data-point="${esc(p.id)}" aria-pressed="false">${esc(p.id)}</button></th>`
+      + `<td class="num">${esc(ex)}</td><td class="num r">${ex === de ? '' : esc(de)}</td><td>${esc(p.where || '')}${p.shapeOnly ? ' <span class="muted">(drawn with its cut or shape)</span>' : ''}</td><td class="num">${esc(p.was || '–')}</td></tr>`;
+  }).join('');
+  ptBody.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-point]');
+    if (!b) return;
+    if (step !== null) showOverview(false);
+    selected = { kind: 'point', id: b.dataset.point }; hover = null;
+    drawMarks(); refreshInfo(); showLit();
+  });
+
+  fromHash(true);
 }
 main().catch((e) => fail(e.message));
