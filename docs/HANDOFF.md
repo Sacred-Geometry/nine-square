@@ -1,19 +1,22 @@
 # Handoff · nine-square
 
-Updated 7 Dec 2026, after S3 and S4. Live: https://sacred-geometry.github.io/nine-square/ (Pages, `main`, root).
+Updated 7 Dec 2026, after S5. Live: https://sacred-geometry.github.io/nine-square/ (Pages, `main`, root).
 
 ## State
-The page loads from `index.html` with golden-angle's shell (header, footer, `css/style.css`, `js/geometry.js`, `js/figure.js`) and this page's palette (`css/palette.css`). It shows the title, the grid (side 2, −3 to 3), the circle x² + y² = 10 and its lettered points A–L, i, i′, with a sister link to Golden Angle in the header and footer. No console errors in headless Chromium.
+Sheet 1 is a live SVG on golden-angle's unchanged `js/figure.js` and `js/geometry.js`: the 3×3 grid (bounded lines), circle x² + y² = 10, diagonal, chord, points A–L, i, i′, and the 11 pieces coloured by ruler step (φ² teal, φ gold, 1 blue) with their length in grid squares. The golden ruler runs along the left and bottom edges. Switches: point labels, lengths, golden ruler. Hover, tap or Tab to a point (or hover, tap a piece) fills the info line below the figure with exact and decimal values and the unit (I2). Light and dark, 375 px and 1440 px checked in headless Chromium: no console errors, no horizontal overflow.
 
-The sheets are in `docs/Golden-Ruler-Sheets.pdf` (sheets 1 to 3).
-
-## This session
-Repo kit, house style in `AGENTS.md`, `data/figure.json` (exact and decimal points, units note). The PDF arrived afterwards: `data/figure.json` now has sheet 1's points A–L, i, i′, the 11 coloured pieces, the other sheet-2 lengths and the 11 golden cuts; the figure draws the circle, diagonal, chord, x = −1 line and coloured pieces.
+## This session (S5)
+- `js/app.js` wraps `Figure.render` and redraws the ruler, length labels and selection layers after every pan and zoom; it also overrides `fig.bounds` for the ruler. Details are in `AGENTS.md` (Page layers).
+- `css/nine-square.css`: page layer styles; hides the engine's generic grid and axes.
+- `data/figure.json`: `pieces[].labelAt`; grid and diagonal are now bounded segments.
+- PR #2 merged. No outside audit (no milestone).
 
 ## Known problems
-- The golden ruler along the axes is in the data (`ruler`) but not drawn yet (S5).
-- Golden-angle's header has no link back to this page yet (its footer has one); that repo was read-only here.
-- The page was shaped on golden-angle's main before its S5 (S5 is still open there).
+- Only points take keyboard focus; pieces are hover or tap only.
+- The label for EF touches the top grid line on a phone.
+- `CONTRIBUTING.md` (data formats) does not exist yet.
+- Golden-angle's header still has no link back to this page.
+- Sheet 1 shades the 1 × φ and 1 × φ² rectangles; the page does not.
 
 ## Next
-S5 Interactive figure (Sonnet · high): draw the golden ruler on both axes and add interaction.
+S6 Rebuild recipe as a step player (Sonnet · medium): the construction already has six steps; `fig.show(n)` drives them.
