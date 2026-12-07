@@ -44,12 +44,13 @@ async function main() {
   if (!res.ok) throw new Error(`Could not load data/figure.json (${res.status}).`);
   const data = await res.json();
   const c = buildConstruction(data.construction);
+  c.objects.get('O').spec = { labelAt: 'sw' }; // the engine's origin: its label sits off the diagonal and clear of K
   const svg = document.getElementById('figure');
   const fig = new Figure(svg, { readout: document.getElementById('readout') });
   const info = document.getElementById('info');
 
   const pts = new Map(data.points.map((p) => [p.id, p]));
-  const hitPts = data.points.filter((p) => p.id !== 'O'); // O and C are the same point; C carries the note
+  const hitPts = data.points.filter((p) => !p.shapeOnly); // shape-only points (N, P, Q, R, S) are drawn with a shape, not on the finished sheet
   const show = { labels: true, lengths: true, ruler: true, rects: true };
   const recipe = data.construction.steps; // the draw items; a step may also name page layers: "layers": ["lengths"]
   const N = recipe.length;
@@ -57,7 +58,7 @@ async function main() {
   // A page layer (lengths, ruler) is on when its switch is on and the recipe has reached it.
   const reached = (name) => step === null || step >= N || recipe.slice(0, step + 1).some((s) => (s.layers || []).includes(name));
   const layerOn = (name) => show[name] && reached(name);
-  const pointShown = (id) => { const o = fig.c.objects.get(id); return !o || o.step < fig.shown; };
+  const pointShown = (id) => { const o = fig.c.objects.get(id); return !o || o.builtin || o.step < fig.shown; };
   let selected = null; // { kind: 'point' | 'piece', id }
   let hover = null;
   let cutNow = null; // index into data.cuts while a golden cut is lit on the figure
@@ -161,7 +162,8 @@ async function main() {
       el('rect', { x: Math.min(x0, x1), y: Math.min(y0, y1), width: w, height: h }, g);
       const cx = (x0 + x1) / 2; const cy = (y0 + y1) / 2;
       const t = el('text', { class: 'rect-label', x: cx, 'text-anchor': 'middle', 'data-rect': q.id, tabindex: 0, role: 'img', 'aria-label': rectInfo(q).speak }, g);
-      const lines = (fig.size.w < 560 ? [q.sub] : [q.label, q.sub]).filter(Boolean); // I17: a narrow figure keeps the short line
+      let lines = (fig.size.w < 560 ? [q.sub] : [q.label, q.sub]).filter(Boolean); // I17: a narrow figure keeps the short line
+      if (q.tone === 'teal' && fig.size.w < 340) lines = []; // I19: the sliver is too short for text at 320 px; φ² beside it says the same
       lines.forEach((ln, k) => { el('tspan', { x: cx, y: cy + 4 + (k - (lines.length - 1) / 2) * 15 }, t).textContent = ln; });
       t.addEventListener('focus', () => { selected = { kind: 'rect', id: q.id }; hover = null; drawMarks(); refreshInfo(); });
     }
@@ -236,7 +238,7 @@ async function main() {
 
   // ----- selection marks and the info card -----
   // A lit golden cut: the whole segment faint, the long part gold, the short part teal, a ring on the cut point.
-  const TOK = /i′|i|[A-Z]/g;
+  const TOK = /[A-Z]/g; // a segment is named by two point letters, e.g. AB
   function cutShapes(ct) {
     if (ct.shapes) return { shapes: ct.shapes, whole: ct.whole, at: ct.at };
     const seg = (name, role) => { const [a, b] = name.match(TOK); return { role, kind: 'segment', from: P(a), to: P(b) }; };
@@ -303,7 +305,7 @@ async function main() {
     if (!m) return null;
     if (m.kind === 'point') {
       const p = pts.get(m.id);
-      const note = m.id === 'C' ? ' Also the origin O, the centre of the circle.' : '';
+      const note = p.note ? ` ${p.note}` : '';
       return {
         title: p.id,
         html: `(${p.exact.join(', ')}) ≈ (${p.at.map(dec).join(', ')}) in coordinates (grid side 2).${note}`,
@@ -394,7 +396,7 @@ async function main() {
   function tagPoints() {
     for (const g of fig.layers.points.querySelectorAll('g.point')) {
       const id = g.querySelector('title')?.textContent.split(' = ')[0];
-      if (!id || id === 'O' || !pts.has(id)) continue;
+      if (!id || !pts.has(id)) continue;
       const t = infoText({ kind: 'point', id });
       g.setAttribute('tabindex', '0');
       g.setAttribute('role', 'img');

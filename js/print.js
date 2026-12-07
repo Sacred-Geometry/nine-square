@@ -78,7 +78,15 @@ export function standaloneSvg(live, { background, title } = {}) {
   const dst = [clone, ...clone.querySelectorAll('*')];
   src.forEach((node, i) => {
     const cs = getComputedStyle(node);
-    const style = SVG_PROPS.map((p) => `${p}:${cs.getPropertyValue(p)}`).join(';');
+    const parent = node === live ? null : getComputedStyle(node.parentNode);
+    // I20: write only what differs from the inherited value (or the default), so the copy stays small.
+    const style = SVG_PROPS.filter((p) => {
+      const v = cs.getPropertyValue(p);
+      if (!parent || node.hasAttribute(p)) return true;
+      if (p === 'opacity') return v !== '1';
+      if (p === 'display') return v !== 'inline';
+      return v !== parent.getPropertyValue(p);
+    }).map((p) => `${p}:${cs.getPropertyValue(p)}`).join(';');
     dst[i].setAttribute('style', style);
     for (const a of ['class', 'tabindex', 'role', 'aria-label', 'data-id', 'data-rect', 'id']) dst[i].removeAttribute(a);
   });
