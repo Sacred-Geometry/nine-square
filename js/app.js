@@ -3,6 +3,7 @@
 // Figure.render is wrapped so they are redrawn on every pan and zoom.
 import { buildConstruction, minus } from './geometry.js';
 import { Figure } from './figure.js';
+import { initCalipers } from './calipers.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const errorBox = document.getElementById('data-errors');
@@ -60,8 +61,22 @@ async function main() {
   const bounds0 = fig.bounds.bind(fig);
   fig.bounds = () => {
     const b = bounds0();
-    if (show.ruler) { b.x0 = Math.min(b.x0, -GAP); b.y0 = Math.min(b.y0, -GAP - 0.5); }
+    if (show.ruler) { b.x0 = Math.min(b.x0, -GAP); b.y0 = Math.min(b.y0, -GAP); }
     return b;
+  };
+
+  // I8: the engine pads 46 px on every side, which wastes a quarter of a phone's width. The drawn extras
+  // (ruler numbers on the left and bottom, its title on top, labels on the right) need less than that.
+  fig.fit = (animate = false) => {
+    const b = fig.bounds();
+    const bw = Math.max(b.x1 - b.x0, 1);
+    const bh = Math.max(b.y1 - b.y0, 1);
+    const narrow = fig.size.w < 560;
+    const [pl, pr, pt, pb] = show.ruler ? (narrow ? [44, 30, 30, 48] : [50, 40, 38, 52]) : [24, 30, 24, 24];
+    const scale = Math.max(Math.min((fig.size.w - pl - pr) / bw, (fig.size.h - pt - pb) / bh), 0.05);
+    fig.view = { cx: (b.x0 + b.x1) / 2 + (pr - pl) / (2 * scale), cy: (b.y0 + b.y1) / 2 + (pt - pb) / (2 * scale), scale };
+    fig.userMoved = false;
+    fig.render(animate);
   };
 
   const P = (id) => pts.get(id).at;
@@ -203,7 +218,7 @@ async function main() {
 
   function refreshInfo() {
     const m = hover || selected;
-    const t = infoText(m);
+    const t = infoText(m) || (cutNow !== null ? cutInfo(data.cuts[cutNow]) : null);
     info.replaceChildren();
     if (!t) { info.textContent = 'Hover, tap or Tab to a point; hover or tap a piece or its length.'; info.classList.add('muted'); return; }
     info.classList.remove('muted');
@@ -291,6 +306,30 @@ async function main() {
   fig.drawAngle = () => {}; // this sheet measures lengths, not an angle: Completed shows no wedge
   fig.set(c);
 
+  // ----- tabs: the recipe and the golden cuts share the panel beside the figure -----
+  const TABS = ['recipe', 'cuts'];
+  const tabEls = Object.fromEntries(TABS.map((n) => [n, document.getElementById(`tab-${n}`)]));
+  let tab = 'recipe';
+  function showTab(name, { focus = false } = {}) {
+    tab = name;
+    for (const n of TABS) {
+      const on = n === name;
+      tabEls[n].setAttribute('aria-selected', String(on));
+      tabEls[n].tabIndex = on ? 0 : -1;
+      document.getElementById(n).hidden = !on;
+    }
+    if (focus) tabEls[name].focus();
+  }
+  for (const n of TABS) {
+    tabEls[n].addEventListener('click', () => showTab(n));
+    tabEls[n].addEventListener('keydown', (e) => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+      e.preventDefault(); e.stopPropagation(); // the step player also listens for the arrow keys
+      const i = e.key === 'Home' ? 0 : e.key === 'End' ? TABS.length - 1 : (TABS.indexOf(n) + (e.key === 'ArrowRight' ? 1 : -1) + TABS.length) % TABS.length;
+      showTab(TABS[i], { focus: true });
+    });
+  }
+
   // ----- the step player (same ids, classes and function names as golden-angle) -----
   const panel = document.getElementById('recipe');
   const esc = (t) => String(t).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
@@ -337,6 +376,7 @@ async function main() {
   function goStep(i, { auto = false, focus = true, hash = true } = {}) {
     if (!auto) stopPlay();
     i = Math.max(0, Math.min(i, N));
+    if (tab !== 'recipe') showTab('recipe');
     if (i === step) return;
     const forward = step === null || i > step;
     step = i;
@@ -392,7 +432,7 @@ async function main() {
   }
 
   document.addEventListener('keydown', (e) => {
-    if (step === null || e.target.closest('input, textarea, select')) return;
+    if (step === null || tab !== 'recipe' || e.target.closest('input, textarea, select')) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); goStep(step + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); goStep(step - 1); }
     if (e.key === 'Escape') showOverview();
@@ -405,12 +445,13 @@ async function main() {
 
   // #recipe-4 is step 4; #recipe-done is Completed; #recipe is the finished sheet.
   function fromHash(initial) {
+    if (location.hash === '#cuts') { showTab('cuts'); if (!initial) document.querySelector('.explorer-layout').scrollIntoView({ block: 'start' }); return; }
     const m = /^#recipe-(\d+|done)$/.exec(location.hash);
     if (m) {
       const i = m[1] === 'done' ? N : Number(m[1]) - 1;
       if (i >= 0 && i <= N) { goStep(i, { focus: false, hash: false }); if (!initial) panel.scrollIntoView({ block: 'nearest' }); return; }
     }
-    if (!initial && step !== null) showOverview(false, { hash: false });
+    if (!initial && location.hash === '#recipe') { showTab('recipe'); if (step !== null) showOverview(false, { hash: false }); }
   }
   window.addEventListener('hashchange', () => fromHash(false));
   showOverview(false, { hash: false });
@@ -421,6 +462,11 @@ async function main() {
   const PHI = (1 + Math.sqrt(5)) / 2; // Φ, computed
   const lenOf = new Map([...data.pieces, ...data.lengths].map((q) => [q.id, q.lengthSquares]));
   const cutLen = (ct, which) => ct[`${which}Value`] || lenOf.get(ct[which]);
+  // One line for the info bar under the figure, so a lit cut can be read without scrolling to its card.
+  function cutInfo(ct) {
+    const L = cutLen(ct, 'long'); const S = cutLen(ct, 'short');
+    return { title: ct.id, html: `${ct.long}: ${dec(L.decimal)}; ${ct.short}: ${dec(S.decimal)} ${ct.unit}. Long ÷ short = ${dec(L.decimal / S.decimal)} = Φ.` };
+  }
   function cutDetail(ct) {
     const L = cutLen(ct, 'long'); const S = cutLen(ct, 'short');
     const ratio = L.decimal / S.decimal;
@@ -453,6 +499,7 @@ async function main() {
     k = k === cutNow ? null : k;
     if (k !== null && step !== null) showOverview(false); // cuts are shown on the finished sheet
     cutNow = k;
+    showTab('cuts');
     selected = null; hover = null;
     drawMarks(); refreshInfo(); renderCuts();
     if (k !== null) {
@@ -465,6 +512,7 @@ async function main() {
     if (e.key === 'Escape' && cutNow !== null && step === null) selectCut(null);
   });
   renderCuts();
+  initCalipers(document.getElementById('calipers'), document.getElementById('calipers-open'), document.getElementById('calipers-readout'));
 
   document.getElementById('zoom-in').onclick = () => fig.zoom(1.25);
   document.getElementById('zoom-out').onclick = () => fig.zoom(1 / 1.25);

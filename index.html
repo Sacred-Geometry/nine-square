@@ -22,6 +22,7 @@
       <a href="#explorer">Figure</a>
       <a href="#recipe">Recipe</a>
       <a href="#cuts">Golden cuts</a>
+      <a href="#phi">Φ and φ</a>
       <a href="https://sacred-geometry.github.io/golden-angle/" target="_blank" rel="noopener">Golden Angle ↗</a>
     </nav>
   </header>
@@ -29,7 +30,32 @@
   <main id="top">
     <section class="hero">
       <h1>A Golden Ruler: nine squares, one circle</h1>
-      <p>One circle, x² + y² = 10, over a 3×3 grid of squares, where every cut is golden. Capital Φ = 1.618… is the golden ratio and small φ = 0.618… is 1/Φ.</p>
+      <div class="hero-logo">
+      <svg class="logo" viewBox="-168 -138 306 306" role="img" aria-labelledby="logo-title">
+        <title id="logo-title">The circle x² + y² = 10 over a 3×3 grid, with the golden ruler along its left and bottom edges</title>
+        <g class="logo-ruler">
+          <rect class="ruler-step step-phi2" x="-157.5" y="-120" width="7" height="30.56"/>
+          <rect class="ruler-step step-phi2" x="-120" y="150.5" width="30.56" height="7"/>
+          <rect class="ruler-step step-phi" x="-157.5" y="-89.44" width="7" height="49.44"/>
+          <rect class="ruler-step step-phi" x="-89.44" y="150.5" width="49.44" height="7"/>
+          <rect class="ruler-step step-one" x="-157.5" y="-40" width="7" height="80"/>
+          <rect class="ruler-step step-one" x="-40" y="150.5" width="80" height="7"/>
+          <rect class="ruler-step step-phi" x="-157.5" y="40" width="7" height="49.44"/>
+          <rect class="ruler-step step-phi" x="40" y="150.5" width="49.44" height="7"/>
+          <rect class="ruler-step step-phi2" x="-157.5" y="89.44" width="7" height="30.56"/>
+          <rect class="ruler-step step-phi2" x="89.44" y="150.5" width="30.56" height="7"/>
+        </g>
+        <path class="logo-grid" d="M-120 -120H120V120H-120ZM-40 -120V120M40 -120V120M-120 -40H120M-120 40H120"/>
+        <path class="logo-chord" d="M-89.44 -89.44H89.44"/>
+        <path class="logo-diag" d="M-89.44 89.44L120 -120"/>
+        <circle class="logo-circle" r="126.49" pathLength="1"/>
+        <g class="logo-dots">
+          <circle cx="-40" cy="-120" r="3.8"/><circle cx="40" cy="-120" r="3.8"/><circle cx="-120" cy="-40" r="3.8"/><circle cx="120" cy="-40" r="3.8"/><circle cx="-120" cy="40" r="3.8"/><circle cx="120" cy="40" r="3.8"/><circle cx="-40" cy="120" r="3.8"/><circle cx="40" cy="120" r="3.8"/>
+          <circle class="gold" cx="-89.44" cy="-89.44" r="3.8"/><circle class="gold" cx="89.44" cy="-89.44" r="3.8"/>
+        </g>
+      </svg>
+      </div>
+      <p class="lede">One circle, x² + y² = 10, over a 3×3 grid of squares, where every cut is golden. Capital Φ = 1.618… is the golden ratio and small φ = 0.618… is 1/Φ.</p>
     </section>
 
     <section id="explorer" class="explorer" aria-labelledby="explorer-title">
@@ -38,33 +64,68 @@
         <p><strong>Units.</strong> Coordinates use grid side 2, so the grid spans −3 to 3. Lengths on the sheets are in grid squares (coordinate length ÷ 2). Every number on this page says which it uses.</p>
       </div>
       <div id="data-errors" class="error" hidden></div>
-      <div class="stage">
-        <div class="layers" role="group" aria-label="Show on the figure">
-          <label class="switch"><input type="checkbox" id="show-labels" checked> Point labels</label>
-          <label class="switch"><input type="checkbox" id="show-lengths" checked> Lengths (grid squares)</label>
-          <label class="switch"><input type="checkbox" id="show-ruler" checked> Golden ruler</label>
-        </div>
-        <p class="stage-hint muted small">Drag to pan. Pinch or Ctrl + scroll to zoom. Hover, tap or Tab to a point for its coordinates.</p>
-        <div class="figure-wrap">
-          <svg id="figure" class="figure" role="img" aria-label="The circle x² + y² = 10 over a 3×3 grid"></svg>
-          <div class="figure-tools">
-            <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
-            <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
-            <button type="button" id="zoom-fit" aria-label="Fit to view">Fit</button>
+      <div class="explorer-layout">
+        <div class="stage">
+          <div class="figure-wrap">
+            <svg id="figure" class="figure" role="img" aria-label="The circle x² + y² = 10 over a 3×3 grid"></svg>
+            <div class="figure-tools">
+              <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+              <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+              <button type="button" id="zoom-fit" aria-label="Fit to view">Fit</button>
+            </div>
+            <output id="readout" class="readout num" aria-hidden="true"></output>
           </div>
-          <output id="readout" class="readout num" aria-hidden="true"></output>
+          <p id="info" class="info muted" aria-live="polite"></p>
         </div>
-        <p id="info" class="info muted" aria-live="polite"></p>
-        <div id="recipe" class="recipe" aria-label="Recipe: rebuild the sheet step by step"></div>
+        <aside class="side" aria-label="Figure options, recipe and golden cuts">
+          <div class="layers" role="group" aria-label="Show on the figure">
+            <label class="switch"><input type="checkbox" id="show-labels" checked> Point labels</label>
+            <label class="switch"><input type="checkbox" id="show-lengths" checked> Lengths (grid squares)</label>
+            <label class="switch"><input type="checkbox" id="show-ruler" checked> Golden ruler</label>
+          </div>
+          <p class="stage-hint muted small">Drag to pan. Pinch or Ctrl + scroll to zoom. Hover, tap or Tab to a point for its coordinates.</p>
+          <div class="tabs" role="tablist" aria-label="Recipe or golden cuts">
+            <button type="button" role="tab" id="tab-recipe" aria-controls="recipe" aria-selected="true">Recipe</button>
+            <button type="button" role="tab" id="tab-cuts" aria-controls="cuts" aria-selected="false" tabindex="-1">Golden cuts</button>
+          </div>
+          <div id="recipe" class="recipe" role="tabpanel" aria-labelledby="tab-recipe"></div>
+          <div id="cuts" class="cuts" role="tabpanel" aria-labelledby="tab-cuts" hidden>
+            <p class="cuts-intro muted small">Sheet 1 lists eleven golden cuts. Pick one to light its segment and cut point on the figure (long part solid, short part dashed); long ÷ short = Φ is worked out below. Lengths are in grid squares.</p>
+            <div id="cuts-body" class="cuts-body"></div>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <section id="cuts" class="explorer cuts" aria-labelledby="cuts-title">
+    <section id="phi" class="phi" aria-labelledby="phi-title">
       <div class="section-head">
-        <h2 id="cuts-title">Where the golden ratio cuts</h2>
-        <p>Sheet 1 lists eleven golden cuts. Click a row to light its segment and cut point on the figure (long part solid, short part dashed); the card shows long ÷ short = Φ worked out exactly and in decimals. Lengths are in grid squares.</p>
+        <h2 id="phi-title">Φ and φ: two golden numbers</h2>
+        <p>Capital <strong>Φ</strong> is the larger number, about 1.618; small <strong>φ</strong> is its reciprocal, about 0.618. The golden ruler on sheet 1 is built from three steps, φ² (teal), φ (gold) and 1 (blue), and φ² + φ = 1. Golden-ratio calipers show the proportion: wherever you open them, the middle tip splits the span into a longer part <span class="key-a">a</span> and a shorter part <span class="key-b">b</span> in the same ratio.</p>
       </div>
-      <div id="cuts-body" class="cuts-body"></div>
+      <div class="phi-grid">
+        <figure class="phi-card calipers-card">
+          <svg id="calipers" class="calipers" role="img" aria-label="Golden-ratio calipers"></svg>
+          <figcaption>
+            <label for="calipers-open">Open the calipers</label>
+            <input type="range" id="calipers-open">
+            <span id="calipers-readout" class="num small" aria-live="polite"></span>
+          </figcaption>
+        </figure>
+        <dl class="phi-defs">
+          <div>
+            <dt><span class="sym">Φ</span> capital phi</dt>
+            <dd><span class="num">(1 + √5) / 2 = 1.6180339887…</span><br>The golden ratio: longer part to shorter, <span class="key-a">a</span> / <span class="key-b">b</span>, and also the whole to the longer part, (<span class="key-a">a</span> + <span class="key-b">b</span>) / <span class="key-a">a</span>.</dd>
+          </div>
+          <div>
+            <dt><span class="sym">φ</span> small phi</dt>
+            <dd><span class="num">(√5 − 1) / 2 = 0.6180339887…</span><br>Shorter part to longer, <span class="key-b">b</span> / <span class="key-a">a</span>. It equals 1 / Φ and also Φ − 1: the two share every decimal after the point.</dd>
+          </div>
+          <div>
+            <dt><span class="sym">φ²</span> small phi squared</dt>
+            <dd><span class="num">1 − φ = 0.3819660112…</span><br>The shorter part's share of the whole, <span class="key-b">b</span> / (<span class="key-a">a</span> + <span class="key-b">b</span>). It is the smallest step of the golden ruler.</dd>
+          </div>
+        </dl>
+      </div>
     </section>
   </main>
 
