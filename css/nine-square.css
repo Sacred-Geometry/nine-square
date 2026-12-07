@@ -1,0 +1,37 @@
+/* Nine Square page layer: ruler, piece labels, selection marks and the figure controls. Loaded after palette.css. */
+.layers { display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; padding: 0.55rem 0.9rem 0.7rem; border-bottom: 1px solid var(--line); }
+.layers .switch { margin: 0; align-items: center; }
+.layers .switch input { margin: 0; }
+
+.ruler-step.step-phi2 { fill: var(--accent); }
+.ruler-step.step-phi { fill: var(--gold); }
+.ruler-step.step-one { fill: var(--part-a); }
+.ruler-label { font: 700 12px var(--serif); fill: var(--surface); pointer-events: none; }
+.ruler-num { font: 12px var(--sans); fill: var(--ink-soft); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+.ruler-tick { stroke: var(--ink-soft); stroke-width: 1.2; fill: none; }
+.ruler-title { font: 600 10px var(--sans); letter-spacing: 0.08em; fill: var(--muted); }
+
+.piece-label { font: 700 14px var(--serif); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; cursor: default; }
+.piece-label.step-phi2 { fill: var(--accent); }
+.piece-label.step-phi { fill: var(--gold); }
+.piece-label.step-one { fill: var(--part-a); }
+
+.figure.hide-labels .point .label { display: none; }
+.point[tabindex] { outline: none; cursor: pointer; }
+.point[tabindex]:focus-visible .dot { stroke: var(--gold); stroke-width: 3; }
+.mark { fill: none; pointer-events: none; }
+.mark.selected { stroke: var(--gold); stroke-width: 2.4; }
+.mark.hover { stroke: var(--ink-soft); stroke-width: 1.6; stroke-dasharray: 3 3; }
+.mark.piece-mark { stroke-width: 9; stroke-linecap: round; opacity: 0.28; }
+
+.info { margin: 0; padding: 0.6rem 0.9rem; min-height: 3.1em; border-top: 1px solid var(--line); font: 0.9rem/1.4 var(--sans); }
+.info strong { font: 700 1rem var(--serif); margin-right: 0.15rem; }
+
+/* Sheet 1 look: only the 3×3 grid, no generic coordinate grid or axis numbers. */
+.figure .grid-minor, .figure .grid-major, .figure .layer-axes { display: none; }
+.shape.style-grid { stroke: var(--ink-soft); stroke-width: 1.3; stroke-dasharray: none; opacity: 0.8; }
+@media (max-width: 520px) {
+  .piece-label { font-size: 12px; stroke-width: 3px; }
+  .ruler-label, .ruler-num { font-size: 11px; }
+  .point .label { font-size: 13px; }
+}

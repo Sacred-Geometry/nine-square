@@ -10,6 +10,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Ccircle r='8' fill='none' stroke='%23a8741a' stroke-width='1.6'/%3E%3Cpath d='M-3 -9V9M3 -9V9M-9 -3H9M-9 3H9' stroke='%231f2f4d' stroke-width='1' fill='none'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/palette.css">
+  <link rel="stylesheet" href="css/nine-square.css">
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
@@ -36,7 +37,12 @@
       </div>
       <div id="data-errors" class="error" hidden></div>
       <div class="stage">
-        <p class="stage-hint muted small">Drag to pan. Pinch or Ctrl + scroll to zoom.</p>
+        <div class="layers" role="group" aria-label="Show on the figure">
+          <label class="switch"><input type="checkbox" id="show-labels" checked> Point labels</label>
+          <label class="switch"><input type="checkbox" id="show-lengths" checked> Lengths (grid squares)</label>
+          <label class="switch"><input type="checkbox" id="show-ruler" checked> Golden ruler</label>
+        </div>
+        <p class="stage-hint muted small">Drag to pan. Pinch or Ctrl + scroll to zoom. Hover, tap or Tab to a point for its coordinates.</p>
         <div class="figure-wrap">
           <svg id="figure" class="figure" role="img" aria-label="The circle x² + y² = 10 over a 3×3 grid"></svg>
           <div class="figure-tools">
@@ -46,7 +52,8 @@
           </div>
           <output id="readout" class="readout num" aria-hidden="true"></output>
         </div>
-        <p id="caption" class="small muted" aria-live="polite"></p>
+        <p id="info" class="info muted" aria-live="polite"></p>
+        <p id="caption" class="small muted"></p>
       </div>
     </section>
   </main>
