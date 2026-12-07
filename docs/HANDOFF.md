@@ -16,4 +16,4 @@ Repo kit, house style in `AGENTS.md`, `data/figure.json` (exact and decimal poin
 - The page was shaped on golden-angle's main before its S5 (S5 is still open there).
 
 ## Next
-S5 Interactive figure (Sonnet · high), which will also fill in the lettered points and cuts.
+S5 Interactive figure (Sonnet · high): draw the golden ruler on both axes and add interaction.
