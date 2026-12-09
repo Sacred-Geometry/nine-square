@@ -1,11 +1,12 @@
 # Handoff · nine-square
 
-Updated 7 Dec 2026, after the open-issue sweep and S12. Live: https://sacred-geometry.github.io/nine-square/ (Pages, `main`, root).
+Updated 8 Dec 2026, after the open-issue sweep, S12 and the copy and tab-order edits. Live: https://sacred-geometry.github.io/nine-square/ (Pages, `main`, root).
 
 ## State
-Sheet 1 is a live SVG on golden-angle's unchanged `js/figure.js` and `js/geometry.js`. Under the hero sits a collapsed "Φ and φ" box. Below it the figure is on the left and a side panel on the right: four layer switches, a "Lengths in grid squares / coordinates" switch and an "all / minimal" label preset, then four tabs: Recipe, Golden cuts, Formulas and Shapes. Under the explorer, "Points and letters" lists every point with its exact coordinates and its letter on the first sheets. Export: Print sheets, Copy SVG, Download text (Markdown), Sheets PDF.
+Sheet 1 is a live SVG on golden-angle's unchanged `js/figure.js` and `js/geometry.js`. Under the hero sits a collapsed "Φ and φ" box. Below it the figure is on the left and a side panel on the right: four layer switches, a "Lengths in grid squares / coordinates" switch and an "all / minimal" label preset, then four tabs: Recipe, Golden cuts, Shapes and Formulas. Under the explorer, "Points and letters" lists every point with its exact coordinates and its letter on the first sheets. Export: Print sheets, Copy SVG, Download text (Markdown), Sheets PDF.
 
 ## This session
+- Page copy: the lede and the meta, Open Graph, Twitter and JSON-LD descriptions now read "abundant with golden-section cuts" in place of "where every cut is golden". Tabs reordered to Recipe, Golden cuts, Shapes, Formulas (markup, `TABS` in `js/app.js` for arrow keys, and README and AGENTS.md to match).
 - Settled I19 (rectangle labels move or tighten to stay clear of G, H, L and the 1 on GH; left out when nothing fits, as at 320 px), I21 (point legend and earlier letters), I22 (units switch), I23 (`#cut-b-on-ac`, `#shape-tall`), I24 (Fit clears what is lit), I25 (minimal preset), I26 (Download text) and I27 (figure is a group, the ruler one image, info texts read cleanly). I4, I18 and I20 were already done; I28 was dismissed to keep the page mathematical.
 - S12: README with the construction and the rebuild recipe, `og-image.png`, Open Graph, Twitter and JSON-LD tags.
 - Checked headless at 1280, 375 and 320 px, light and dark: no console errors, no horizontal overflow; deep links, Esc, Fit, presets, units and the print sheet behave.

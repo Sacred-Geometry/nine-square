@@ -516,7 +516,7 @@ async function main() {
   fig.set(c);
 
   // ----- tabs: the recipe, golden cuts, formulas and shapes share the panel beside the figure -----
-  const TABS = ['recipe', 'cuts', 'formulas', 'shapes'];
+  const TABS = ['recipe', 'cuts', 'shapes', 'formulas'];
   const tabEls = Object.fromEntries(TABS.map((n) => [n, document.getElementById(`tab-${n}`)]));
   let tab = 'recipe';
   function showTab(name, { focus = false } = {}) {
