@@ -44,8 +44,7 @@ grid squares (coordinate length ÷ 2). The page can show lengths in either unit.
   seed, laid over the figure.
 - **Formulas**: sheet 2, with the constants, why √5 starts it, the segment-length table and what is
   not golden.
-- **Points and letters**: every point with its exact coordinates, and the letter it had on the first
-  version of the sheets.
+- **Points**: every point with its exact coordinates and where it sits on the figure.
 - **Export**: print the three sheets, copy the figure as SVG, download every length and ratio as a
   Markdown file, or open the sheets PDF.
 

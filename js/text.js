@@ -29,9 +29,8 @@ export function sheetText(data, { url = '', steps = [] } = {}) {
   out.push(`- ${data.sheet2.constants.identities.join('; ')}`, '');
 
   out.push('## Points (coordinates, grid side 2)', '');
-  out.push(table(['letter', 'exact', 'decimal', 'where', 'earlier letter'],
-    data.points.map((p) => [p.id, `(${p.exact.join(', ')})`, `(${p.at.map(d6).join(', ')})`, p.where || '', p.was || '–'])), '');
-  if (data.legend?.earlier) out.push(data.legend.earlier, '');
+  out.push(table(['letter', 'exact', 'decimal', 'where'],
+    data.points.map((p) => [p.id, `(${p.exact.join(', ')})`, `(${p.at.map(d6).join(', ')})`, p.where || ''])), '');
 
   out.push('## Segment lengths', '');
   const order = [...data.sheet2.table, ...[...seg.keys()].filter((id) => !data.sheet2.table.includes(id))];

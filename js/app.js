@@ -923,14 +923,13 @@ async function main() {
     });
   }
 
-  // I21: the point legend under the figure, with each point's letter on the first sheets.
+  // I21: the point legend under the figure, with each point's letter.
   document.getElementById('points-intro').textContent = data.legend.intro;
-  document.getElementById('points-earlier').textContent = data.legend.earlier;
   const ptBody = document.getElementById('points-body');
   ptBody.innerHTML = data.points.map((p) => {
     const ex = `(${p.exact.join(', ')})`; const de = `(${p.at.map(dec).join(', ')})`;
     return `<tr><th scope="row"><button type="button" class="seg-row" data-point="${esc(p.id)}" aria-pressed="false">${esc(p.id)}</button></th>`
-      + `<td class="num">${esc(ex)}</td><td class="num r">${ex === de ? '' : esc(de)}</td><td>${esc(p.where || '')}${p.shapeOnly ? ' <span class="muted">(drawn with its cut or shape)</span>' : ''}</td><td class="num">${esc(p.was || '–')}</td></tr>`;
+      + `<td class="num">${esc(ex)}</td><td class="num r">${ex === de ? '' : esc(de)}</td><td>${esc(p.where || '')}${p.shapeOnly ? ' <span class="muted">(drawn with its cut or shape)</span>' : ''}</td></tr>`;
   }).join('');
   ptBody.addEventListener('click', (e) => {
     const b = e.target.closest('[data-point]');

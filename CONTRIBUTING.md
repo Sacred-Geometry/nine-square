@@ -36,7 +36,7 @@ The rule: `O` is the origin (the centre of the circle and the grid, as on every 
 | `Q` | (√5 − 2, 1) | the self-similar copy's cut | `P` |
 | `R`, `S` | (√5, 1), (√5, 3) | corners of the wide rectangle | none |
 
-`docs/Golden-Ruler-Sheets.pdf` (the owner's original sheets, no longer linked from the page) still uses the sheet 1 letters in the last column. The page shows this table under the figure ("Points and letters", I21), built from `where` and `was` below and the `legend` texts.
+`docs/Golden-Ruler-Sheets.pdf` (the owner's original sheets, no longer linked from the page) still uses the sheet 1 letters in the last column. The page shows this table under the figure ("Points", I21), built from `exact`, `at` and `where`. The `was` column and `legend.earlier` are no longer shown on the page or in the text export; they stay in the data for the docs.
 
 | key | meaning |
 | --- | --- |
@@ -67,9 +67,9 @@ Every piece label takes keyboard focus on the figure and fills the info bar.
 
 Same keys as a piece (including `labelCoordinates`) without `from`, `to`, `labelAt` and `step`. The segment is found from the point ids in `id` (`AC`, `BG`, `GJ`).
 
-## `legend` (Points and letters)
+## `legend` (Points)
 
-`title`, `intro` (shown above the point table) and `earlier` (the note on the first sheets' letters, shown under it and in the text export).
+`title` and `intro` (shown above the point table). `earlier` (the note on the first sheets' letters) is kept in the data but is not shown on the page or in the text export.
 
 ## `ruler` and `colors`
 
