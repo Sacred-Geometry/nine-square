@@ -855,7 +855,7 @@ async function main() {
           ? '<p class="muted">Pick a shape. It is drawn over the finished sheet, with its measures and ratios worked out here.</p>'
           : shapeDetail(sh3.shapes[shapeNow])}</div>
         <ul class="cut-list">${list}</ul>
-        ${shapeNow === null ? '' : '<button type="button" class="link" id="shape-clear">Clear the shape</button>'}
+        ${shapeNow === null ? '' : '<button type="button" class="link" id="shape-clear">Clear display</button>'}
         <section class="f-sec" aria-labelledby="s3-also"><h3 id="s3-also">Also true</h3>${sh3.alsoTrue.map((t) => `<p>${esc(t)}</p>`).join('')}</section>
         <section class="f-sec" aria-labelledby="s3-not"><h3 id="s3-not">Checked, not golden</h3>${sh3.notGolden.map((t) => `<p>${esc(t)}</p>`).join('')}</section>
       </div>`;
@@ -941,4 +941,15 @@ async function main() {
 
   fromHash(true);
 }
+// Hero Replay: restart the logo's CSS drawing (circle, then the dark belt, then the dots) from the start,
+// as golden-angle's seeds Replay does. With reduced motion nothing animates and CSS hides the button.
+const logoReplay = document.getElementById('logo-replay');
+if (logoReplay) {
+  const logo = document.querySelector('.hero .logo');
+  if (!logo?.getAnimations) logoReplay.hidden = true;
+  else logoReplay.addEventListener('click', () => {
+    for (const anim of logo.getAnimations({ subtree: true })) { anim.cancel(); anim.play(); }
+  });
+}
+
 main().catch((e) => fail(e.message));
