@@ -61,7 +61,7 @@ export function printSheetHtml(data, { figureSvg, steps, url }) {
       <h1>Sheet 3 · ${esc(s3.title)}</h1>
       <p class="ps-sub">${esc(s3.intro)}</p>
       <div class="ps-cols ps-cols2">
-        <div><h2>Shapes</h2><ul class="ps-list">${shapes}</ul></div>
+        <div><h2>Aspects</h2><ul class="ps-list">${shapes}</ul></div>
         <div><h2>Also true</h2>${para(s3.alsoTrue)}<h2>Checked, not golden</h2>${para(s3.notGolden)}</div>
       </div>
       <p class="ps-foot">Nine Square by Giacomo Aureo · ${esc(url)}</p>

@@ -667,7 +667,7 @@
     -1
    ],
    "shapeOnly": true,
-   "note": "Corner of the right triangle B, P, H; shown with that shape."
+   "note": "Corner of the right triangle B, P, H; shown with that aspect."
   },
   {
    "id": "Q",
@@ -682,7 +682,7 @@
     1
    ],
    "shapeOnly": true,
-   "note": "On y = 1 and on the hypotenuse BH; shown with the shapes that use it."
+   "note": "On y = 1 and on the hypotenuse BH; shown with the aspects that use it."
   },
   {
    "id": "R",
@@ -697,7 +697,7 @@
     1
    ],
    "shapeOnly": true,
-   "note": "Corner of the wide rectangle; shown with that shape."
+   "note": "Corner of the wide rectangle; shown with that aspect."
   },
   {
    "id": "S",
@@ -712,7 +712,7 @@
     3
    ],
    "shapeOnly": true,
-   "note": "Corner of the wide rectangle; shown with that shape."
+   "note": "Corner of the wide rectangle; shown with that aspect."
   }
  ],
  "pieces": [
@@ -1362,7 +1362,7 @@
  ],
  "sheet3": {
   "title": "Golden rectangles, triangles and the spiral seed",
-  "intro": "Sheet 3 is more Φ structure inside the same construction. Pick a shape to lay it over the figure; lengths are in grid squares (side 2) unless a coordinate range is given.",
+  "intro": "Sheet 3 is more Φ structure inside the same construction. Pick an aspect to lay it over the figure; lengths are in grid squares (side 2) unless a coordinate range is given.",
   "shapes": [
    {
     "id": "tall",

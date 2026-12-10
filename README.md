@@ -39,8 +39,8 @@ grid squares (coordinate length ÷ 2). The page can show lengths in either unit.
   rectangles; lengths in grid squares or in coordinates; an "all" or "minimal" label preset.
 - **Recipe**: the seven steps above, played on the figure (Back, Next, Play).
 - **Golden cuts**: the eleven cuts of sheet 1; each lights its segment and works out long ÷ short = Φ.
-  A cut or shape can be linked directly, for example `#cut-b-on-ac` or `#shape-tall`.
-- **Shapes**: sheet 3, the golden rectangles and triangles, the self-similar point and the spiral
+  A cut or aspect can be linked directly, for example `#cut-b-on-ac` or `#aspect-tall`.
+- **Aspects**: sheet 3, the golden rectangles and triangles, the self-similar point and the spiral
   seed, laid over the figure.
 - **Formulas**: sheet 2, with the constants, why √5 starts it, the segment-length table and what is
   not golden.
@@ -52,7 +52,7 @@ Every decimal is computed from the exact values in `data/figure.json`.
 
 ## Adding or changing content
 
-The content lives in [`data/figure.json`](data/figure.json); adding a cut, a shape or a point needs
+The content lives in [`data/figure.json`](data/figure.json); adding a cut, an aspect or a point needs
 no code change. [CONTRIBUTING.md](CONTRIBUTING.md) documents every part of the format.
 
 To preview locally, serve the folder (the page loads JSON and ES modules):

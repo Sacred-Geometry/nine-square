@@ -128,9 +128,9 @@ The two shaded areas of sheet 1, drawn under the pieces and switched with "Golde
 On a small figure the page moves a rectangle label off the centre, or writes it tighter (`1×φ²`), when the point letters or a length label would touch it, and leaves it out when nothing fits (I19); the info bar still gives it.
 | `info` | The sentence shown in the info bar. |
 
-## `sheet3` (the Shapes tab)
+## `sheet3` (the Aspects tab)
 
-Sheet 3 as shapes laid over the finished sheet, plus its two notes. Adding a shape needs no code change.
+Sheet 3 as aspects (rectangles, triangles, a line, the spiral seed) laid over the finished sheet, plus its two notes. The page calls them aspects because not every row is a shape; the data key stays `shapes`. Adding one needs no code change.
 
 | key | meaning |
 | --- | --- |
@@ -138,7 +138,7 @@ Sheet 3 as shapes laid over the finished sheet, plus its two notes. Adding a sha
 | `shapes` | The list of rows (below). |
 | `alsoTrue`, `notGolden` | Paragraphs for "Also true" and "Checked, not golden". Report outside claims as the source's claim. |
 
-Each shape has a link, `#shape-` and its `id` made the same way (`#shape-tall`). Each entry of `shapes`:
+Each aspect has a link, `#aspect-` and its `id` made the same way (`#aspect-tall`; the older `#shape-tall` still works, as does `#shapes` for `#aspects`). Each entry of `shapes`:
 
 | key | meaning |
 | --- | --- |
@@ -153,4 +153,4 @@ Draw items (`kind`): `rect` `{role, from, to}`; `poly` `{role, points}`; `line` 
 
 ## Exports
 
-**Print sheets** and **Copy SVG** draw the finished sheet in grid squares, with the switches as set. **Download text** (`js/text.js`, `sheetText(data)`) writes every point, segment length, golden cut and shape ratio as Markdown, with decimals to 6 places and ratios computed from them; it reads only `data/figure.json`, so a new item appears in it without a code change.
+**Print sheets** and **Copy SVG** draw the finished sheet in grid squares, with the switches as set. **Download text** (`js/text.js`, `sheetText(data)`) writes every point, segment length, golden cut and aspect ratio as Markdown, with decimals to 6 places and ratios computed from them; it reads only `data/figure.json`, so a new item appears in it without a code change.

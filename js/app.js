@@ -42,7 +42,7 @@ function amount(exact, decimal, unit) {
   return exact === d ? `${d} ${u}` : `${exact} ≈ ${d} ${u}`;
 }
 const uniq = (xs) => xs.filter((x, i) => x && xs.indexOf(x) === i);
-// #cut-b-on-ac, #shape-tall: a cut's or shape's id as it appears in a link.
+// #cut-b-on-ac, #aspect-tall: a cut's or aspect's id as it appears in a link.
 const slug = (id) => id.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const STEP_CLASS = { phi2: 'step-phi2', phi: 'step-phi', one: 'step-one' };
 const SIDES = { n: [0, -1], ne: [1, -1], e: [1, 0], se: [1, 1], s: [0, 1], sw: [-1, 1], w: [-1, 0], nw: [-1, -1] };
@@ -519,6 +519,8 @@ async function main() {
   const TABS = ['recipe', 'cuts', 'shapes', 'formulas'];
   const tabEls = Object.fromEntries(TABS.map((n) => [n, document.getElementById(`tab-${n}`)]));
   let tab = 'recipe';
+  // The Shapes panel keeps its ids (#shapes, data sheet3.shapes) but is shown as Aspects: its links read #aspects, #aspect-tall.
+  const tabHash = (n) => `#${n === 'shapes' ? 'aspects' : n}`;
   function showTab(name, { focus = false } = {}) {
     tab = name;
     for (const n of TABS) {
@@ -655,8 +657,8 @@ async function main() {
 
   // #recipe-4 is step 4; #recipe-done is Completed; #recipe is the finished sheet.
   function fromHash(initial) {
-    const lit = /^#(cut|shape)-([a-z0-9-]+)$/.exec(location.hash.toLowerCase());
-    if (lit) { // I23: #cut-b-on-ac lights one golden cut, #shape-tall lays one shape over the figure
+    const lit = /^#(cut|shape|aspect)-([a-z0-9-]+)$/.exec(location.hash.toLowerCase());
+    if (lit) { // I23: #cut-b-on-ac lights one golden cut, #aspect-tall (or the older #shape-tall) lays one aspect over the figure
       const k = lit[1] === 'cut' ? data.cuts.findIndex((ct) => slug(ct.id) === lit[2]) : sh3.shapes.findIndex((sh) => slug(sh.id) === lit[2]);
       if (k >= 0) {
         if (lit[1] === 'cut') { if (k !== cutNow) selectCut(k, { hash: false }); } else if (k !== shapeNow) selectShape(k, { hash: false });
@@ -665,7 +667,7 @@ async function main() {
       }
     }
     if (location.hash === '#formulas') { showTab('formulas'); if (!initial) document.querySelector('.explorer-layout').scrollIntoView({ block: 'start' }); return; }
-    if (location.hash === '#shapes') { showTab('shapes'); if (!initial) document.querySelector('.explorer-layout').scrollIntoView({ block: 'start' }); return; }
+    if (location.hash === '#aspects' || location.hash === '#shapes') { showTab('shapes'); if (!initial) document.querySelector('.explorer-layout').scrollIntoView({ block: 'start' }); return; }
     if (location.hash === '#cuts') { showTab('cuts'); if (!initial) document.querySelector('.explorer-layout').scrollIntoView({ block: 'start' }); return; }
     const m = /^#recipe-(\d+|done)$/.exec(location.hash);
     if (m) {
@@ -734,7 +736,7 @@ async function main() {
     if (k !== null && step !== null) showOverview(false); // cuts are shown on the finished sheet
     cutNow = k; segNow = null; shapeNow = null;
     if (!stay) showTab('cuts');
-    if (hash) setHash(k === null ? `#${tab}` : `#cut-${slug(data.cuts[k].id)}`);
+    if (hash) setHash(k === null ? tabHash(tab) : `#cut-${slug(data.cuts[k].id)}`);
     selected = null; hover = null;
     drawMarks(); refreshInfo(); renderCuts(); syncFormulas(); renderShapes();
     if (k !== null) {
@@ -745,7 +747,7 @@ async function main() {
   function selectSeg(id) {
     id = id === segNow ? null : id;
     if (id !== null && step !== null) showOverview(false);
-    if (cutNow !== null || shapeNow !== null) setHash(`#${tab}`);
+    if (cutNow !== null || shapeNow !== null) setHash(tabHash(tab));
     segNow = id; cutNow = null; shapeNow = null;
     selected = null; hover = null;
     drawMarks(); refreshInfo(); renderCuts(); syncFormulas(); renderShapes();
@@ -852,7 +854,7 @@ async function main() {
       <p class="cuts-intro muted small">${esc(sh3.intro)}</p>
       <div class="shapes-body">
         <div class="cut-detail" aria-live="polite">${shapeNow === null
-          ? '<p class="muted">Pick a shape. It is drawn over the finished sheet, with its measures and ratios worked out here.</p>'
+          ? '<p class="muted">Pick an aspect. It is drawn over the finished sheet, with its measures and ratios worked out here.</p>'
           : shapeDetail(sh3.shapes[shapeNow])}</div>
         <ul class="cut-list">${list}</ul>
         ${shapeNow === null ? '' : '<button type="button" class="link" id="shape-clear">Clear display</button>'}
@@ -867,7 +869,7 @@ async function main() {
     if (k !== null && step !== null) showOverview(false); // shapes are laid over the finished sheet
     shapeNow = k; cutNow = null; segNow = null;
     if (k !== null && tab !== 'shapes') showTab('shapes');
-    if (hash) setHash(k === null ? `#${tab}` : `#shape-${slug(sh3.shapes[k].id)}`);
+    if (hash) setHash(k === null ? tabHash(tab) : `#aspect-${slug(sh3.shapes[k].id)}`);
     selected = null; hover = null;
     drawMarks(); refreshInfo(); renderCuts(); syncFormulas(); renderShapes();
     if (k !== null) {
@@ -885,7 +887,7 @@ async function main() {
     if (cutNow !== null || segNow !== null || shapeNow !== null) {
       cutNow = null; segNow = null; shapeNow = null;
       renderCuts(); syncFormulas(); renderShapes();
-      if (/^#(cut|shape)-/.test(location.hash)) setHash(`#${tab}`);
+      if (/^#(cut|shape|aspect)-/.test(location.hash)) setHash(tabHash(tab));
     }
     refreshInfo();
   }
