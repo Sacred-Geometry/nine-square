@@ -1361,7 +1361,7 @@
   }
  ],
  "sheet3": {
-  "title": "Golden rectangles, triangles and the spiral seed",
+  "title": "Golden rectangles, triangles and the golden spiral",
   "intro": "Sheet 3 is more Φ structure inside the same construction. Pick an aspect to lay it over the figure; lengths are in grid squares (side 2) unless a coordinate range is given.",
   "shapes": [
    {
@@ -1496,7 +1496,7 @@
      ["Corners", "C, H, Q; right angle at C"],
      ["Legs", "CQ = φ², CH = φ (grid squares)"],
      ["Scale", "φ² times B, P, H; area φ⁴ times"],
-     ["Off the grid", "Q lies on no grid line: it is the cut spiral step 3 needs"]
+     ["Off the grid", "Q lies on no grid line"]
     ],
     "measures": {
      "CQ": {"exact": "φ²", "decimal": 0.381966, "unit": "grid squares"},
@@ -1557,40 +1557,62 @@
    },
    {
     "id": "spiral",
-    "name": "Spiral seed: the first two steps",
-    "statement": "step 3 needs x = √5 − 2, which is not a grid line",
-    "info": "Steps 1 and 2 sit on the grid; step 3 needs x = √5 − 2 ≈ 0.236 (coordinates), not a grid line.",
+    "name": "Golden spiral: two exact turns",
+    "statement": "radius 1, then φ; the smaller turns are off the lines",
+    "info": "Golden spiral in the 1 × Φ rectangle x ∈ [1, 3], y ∈ [−1, √5] (coordinates): a quarter turn of radius 1 in the middle-right grid square, then one of radius φ in the square C, R, D, H. The smaller turns, dashed, are off the figure's lines.",
     "facts": [
-     ["Step 1", "the 1 × 1 centre square B–C"],
-     ["Step 2", "the 1 × φ rectangle above it (L, G, H, C)"],
+     ["Golden rectangle", "x ∈ [1, 3], y ∈ [−1, √5] (coordinates, side 2): 1 × Φ grid squares"],
      [
-      "Step 3",
-      "a φ × φ square: it needs the cut at x = √5 − 2 ≈ 0.236 (coordinates, side 2), which is not a grid line"
+      "Square 1",
+      "the middle-right grid square, x ∈ [1, 3], y ∈ [−1, 1]; its turn runs from C to (3, −1), centred on (3, 1), where the circle meets the grid"
      ],
-     ["So", "the grid holds only the seed; the dashed arc and the dotted line are off the grid"]
+     ["Square φ", "C, R, D, H, with R = (√5, 1); its turn runs from C to D, centred on R"],
+     [
+      "Then",
+      "a φ² × φ strip, x ∈ [√5, 3]; its square needs the line y = 2√5 − 3 ≈ 1.472 (coordinates), which is not on the figure, so the smaller turns are dashed"
+     ],
+     ["Pole", "the turns wind in toward (2 + 1/√5, 3/√5) ≈ (2.447, 1.342) in coordinates"],
+     [
+      "Why here",
+      "this is the centred seed moved one square to the right, so its φ square ends on the √5 line. Checked over every start square and both turning directions, no golden spiral on this grid gets a third exact turn on the ruler's lines (−3, −√5, −1, 1, √5, 3)."
+     ]
     ],
     "measures": {
-     "step 1 square side": {"exact": "1", "decimal": 1, "unit": "grid squares"},
-     "step 2 width": {"exact": "1", "decimal": 1, "unit": "grid squares"},
-     "step 2 height": {"exact": "φ", "decimal": 0.618034, "unit": "grid squares"},
-     "step 3 square side": {"exact": "φ", "decimal": 0.618034, "unit": "grid squares"},
-     "left over": {"exact": "φ²", "decimal": 0.381966, "unit": "grid squares"},
-     "cut at x": {"exact": "√5 − 2", "decimal": 0.236068, "unit": "coordinates"}
+     "rectangle width": {"exact": "1", "decimal": 1, "unit": "grid squares"},
+     "rectangle height": {"exact": "1 + φ = Φ", "decimal": 1.618034, "unit": "grid squares"},
+     "square 1 side": {"exact": "1", "decimal": 1, "unit": "grid squares"},
+     "square φ side": {"exact": "φ", "decimal": 0.618034, "unit": "grid squares"},
+     "strip width": {"exact": "φ²", "decimal": 0.381966, "unit": "grid squares"}
     },
     "ratios": [
-     {"label": "step 2: width ÷ height", "num": ["step 2 width"], "den": ["step 2 height"], "equals": "Φ"},
-     {"label": "after step 3: φ ÷ φ²", "num": ["step 3 square side"], "den": ["left over"], "equals": "Φ"}
+     {
+      "label": "rectangle: height ÷ width",
+      "num": ["rectangle height"],
+      "den": ["rectangle width"],
+      "equals": "Φ"
+     },
+     {"label": "turn radii: 1 ÷ φ", "num": ["square 1 side"], "den": ["square φ side"], "equals": "Φ"},
+     {"label": "next: φ ÷ φ²", "num": ["square φ side"], "den": ["strip width"], "equals": "Φ"}
     ],
     "draw": [
-     {"kind": "rect", "role": "sq", "from": [-1, -1], "to": [1, 1]},
-     {"kind": "rect", "role": "gold", "from": [-1, 1], "to": [1, 2.2360679775]},
-     {"kind": "arc", "role": "arc", "center": [1, 1], "r": 2, "a0": 180, "a1": 270},
-     {"kind": "arc", "role": "off", "center": [0.2360679775, 1], "r": 1.2360679775, "a0": 180, "a1": 90},
-     {"kind": "line", "role": "off", "from": [0.2360679775, 1], "to": [0.2360679775, 2.2360679775]},
-     {"kind": "dot", "at": [0.2360679775, 1], "big": true},
-     {"kind": "label", "text": "1", "at": [0.5, -0.5], "side": "c", "cls": "big opt"},
-     {"kind": "label", "text": "2", "at": [0.55, 1.62], "side": "c", "cls": "big opt"},
-     {"kind": "label", "text": "3: off grid", "at": [0.2360679775, 2.2360679775], "side": "ne", "cls": "opt"}
+     {"kind": "rect", "role": "sq", "from": [1, -1], "to": [3, 1]},
+     {"kind": "rect", "role": "gold", "from": [1, 1], "to": [2.2360679775, 2.2360679775]},
+     {"kind": "rect", "role": "gold", "from": [2.2360679775, 1], "to": [3, 2.2360679775], "faint": true},
+     {"kind": "line", "role": "cut", "from": [1, 1], "to": [3, 1]},
+     {"kind": "line", "role": "cut", "from": [2.2360679775, 1], "to": [2.2360679775, 2.2360679775]},
+     {"kind": "arc", "role": "arc", "center": [3, 1], "r": 2, "a0": 180, "a1": 270},
+     {"kind": "arc", "role": "arc", "center": [2.2360679775, 1], "r": 1.2360679775, "a0": 90, "a1": 180},
+     {"kind": "arc", "role": "off", "center": [2.2360679775, 1.472135955], "r": 0.7639320225, "a0": 0, "a1": 90},
+     {"kind": "arc", "role": "off", "center": [2.527864045, 1.472135955], "r": 0.472135955, "a0": -90, "a1": 0},
+     {"kind": "arc", "role": "off", "center": [2.527864045, 1.2917960675], "r": 0.2917960675, "a0": 180, "a1": 270},
+     {"kind": "arc", "role": "off", "center": [2.416407865, 1.2917960675], "r": 0.1803398875, "a0": 90, "a1": 180},
+     {"kind": "arc", "role": "off", "center": [2.416407865, 1.360679775], "r": 0.11145618, "a0": 0, "a1": 90},
+     {"kind": "dot", "at": [2.2360679775, 1]},
+     {"kind": "dot", "at": [3, 1]},
+     {"kind": "dot", "at": [2.4472135955, 1.3416407865], "big": true},
+     {"kind": "label", "text": "R", "at": [2.2360679775, 1], "side": "se", "cls": "opt"},
+     {"kind": "label", "text": "1", "at": [2, 0], "side": "c", "cls": "big opt"},
+     {"kind": "label", "text": "φ", "at": [1.9, 1.22], "side": "c", "cls": "big opt"}
     ]
    },
    {
@@ -1624,7 +1646,7 @@
   ],
   "alsoTrue": [
    "Right triangle B, P, H: legs 1 and Φ (2 and 2Φ on the grid scale), hypotenuse √(Φ + 2) ≈ 1.902. Acute angles arctan Φ ≈ 58.3° and 31.7°: a Φ-leg right triangle, not the 36°–72°–72° pentagon triangle.",
-   "Self-similar copy, right angle at C: the line y = 1 meets the hypotenuse at Q = (√5 − 2, 1). C, H, Q has legs φ² and φ: the same 1 : Φ shape at scale φ² (area φ⁴). Q is off the grid (spiral step 3's cut).",
+   "Self-similar copy, right angle at C: the line y = 1 meets the hypotenuse at Q = (√5 − 2, 1). C, H, Q has legs φ² and φ: the same 1 : Φ shape at scale φ² (area φ⁴). Q is off the grid.",
    "Mirror twin: L, Q, B has its right angle at L, legs BL = 1 and LQ = φ (same size as L, C, H, scale φ). So Q is a golden cut twice: LQ : CQ = φ : φ² along CL, and BQ : QH = Φ along the hypotenuse (1.176 : 0.727).",
    "Scale: AE ÷ DE = Φ⁴ ≈ 6.854, because AE = √2 Φ² and DE = √2 φ² grid squares. With DE = 1, AE = Φ⁴. With DE = φ, AE = Φ³ = 2 + √5 ≈ 4.236."
   ],
