@@ -54,7 +54,7 @@ export function sheetText(data, { url = '', steps = [] } = {}) {
   }
 
   const s3 = data.sheet3;
-  out.push('## Shapes (sheet 3)', '');
+  out.push('## Aspects (sheet 3)', '');
   for (const sh of s3.shapes) {
     out.push(`### ${sh.name}`, '', `${sh.statement}`, '');
     for (const [k, v] of sh.facts || []) out.push(`- ${k}: ${v}`);
