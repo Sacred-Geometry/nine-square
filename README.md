@@ -40,8 +40,8 @@ grid squares (coordinate length ÷ 2). The page can show lengths in either unit.
 - **Recipe**: the seven steps above, played on the figure (Back, Next, Play).
 - **Golden cuts**: the eleven cuts of sheet 1; each lights its segment and works out long ÷ short = Φ.
   A cut or aspect can be linked directly, for example `#cut-b-on-ac` or `#aspect-tall`.
-- **Aspects**: sheet 3, the golden rectangles and triangles, the self-similar point and the spiral
-  seed, laid over the figure.
+- **Aspects**: sheet 3, the golden rectangles and triangles, the self-similar point and the golden
+  spiral, laid over the figure.
 - **Formulas**: sheet 2, with the constants, why √5 starts it, the segment-length table and what is
   not golden.
 - **Points**: every point with its exact coordinates and where it sits on the figure.

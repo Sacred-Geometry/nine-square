@@ -130,7 +130,7 @@ On a small figure the page moves a rectangle label off the centre, or writes it 
 
 ## `sheet3` (the Aspects tab)
 
-Sheet 3 as aspects (rectangles, triangles, a line, the spiral seed) laid over the finished sheet, plus its two notes. The page calls them aspects because not every row is a shape; the data key stays `shapes`. Adding one needs no code change.
+Sheet 3 as aspects (rectangles, triangles, a line, the golden spiral) laid over the finished sheet, plus its two notes. The page calls them aspects because not every row is a shape; the data key stays `shapes`. Adding one needs no code change.
 
 | key | meaning |
 | --- | --- |
