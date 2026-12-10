@@ -7,6 +7,8 @@
   --part-a: #2f6db3;
   --coral: #c0475a; /* sheet 3: V */
   --violet: #6f55c4; /* sheet 3: H */
+  --logo-ring: #5236ad; /* hero circle: a darker violet */
+  --logo-belt: #2c1a6b; /* hero circle: the thin dark belt drawn over it last */
   --green: #2f8a5a; /* sheet 3: the mirror twin */
 }
 @media (prefers-color-scheme: dark) {
@@ -18,6 +20,8 @@
     --part-a: #86b6ec;
     --coral: #f09aa7;
     --violet: #b6a3f2;
+    --logo-ring: #8d72e3;
+    --logo-belt: #3d2689;
     --green: #7dd3a0;
   }
 }
