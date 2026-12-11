@@ -88,7 +88,7 @@ export function standaloneSvg(live, { background, title } = {}) {
       return v !== parent.getPropertyValue(p);
     }).map((p) => `${p}:${cs.getPropertyValue(p)}`).join(';');
     dst[i].setAttribute('style', style);
-    for (const a of ['class', 'tabindex', 'role', 'aria-label', 'data-id', 'data-rect', 'id']) dst[i].removeAttribute(a);
+    for (const a of ['class', 'tabindex', 'role', 'aria-label', 'data-id', 'data-rect', 'data-box', 'data-piece', 'id']) dst[i].removeAttribute(a);
   });
   clone.querySelectorAll('title').forEach((t) => t.remove());
   clone.querySelectorAll('[style*="display:none"]').forEach((n) => n.remove());

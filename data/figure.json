@@ -1277,7 +1277,7 @@
      "note": ""
     }
    ],
-   "outro": "So √5 cuts the interval [1, 3] in the golden ratio, and every coordinate in the figure is one of 0, ±1, ±√5, ±3."
+   "outro": "So √5 cuts the interval [1, 3] in the golden ratio, and every coordinate on the finished sheet is one of 0, ±1, ±√5, ±3."
   },
   "ruler": {
    "stepsLine": "φ², φ, 1, φ, φ²",
@@ -1289,7 +1289,7 @@
     "√5 − 1",
     "3 − √5"
    ],
-   "note": "The same levels run along both axes, so every point sits on the ruler."
+   "note": "The same levels run along both axes, so every point on the finished sheet sits on the ruler."
   },
   "table": [
    "AB",
@@ -1511,7 +1511,7 @@
      ["Corners", "C, H, Q; right angle at C"],
      ["Legs", "CQ = φ², CH = φ (grid squares)"],
      ["Scale", "φ² times B, P, H; area φ⁴ times"],
-     ["Off the grid", "Q lies on no grid line"]
+     ["Off the grid", "Q lies on the grid line y = 1 but at no grid crossing: x = √5 − 2 is not a ruler level"]
     ],
     "measures": {
      "CQ": {"exact": "φ²", "decimal": 0.381966, "unit": "grid squares"},
@@ -1654,7 +1654,7 @@
     "facts": [
      [
       "Golden rectangle",
-      "x ∈ [−√5, 3], y ∈ [−1, √5] (coordinates, side 2): Φ² × Φ grid squares, the largest golden rectangle that fits in the grid"
+      "x ∈ [−√5, 3], y ∈ [−1, √5] (coordinates, side 2): Φ² × Φ grid squares, the largest golden rectangle with its sides on the ruler's levels"
      ],
      ["Square Φ", "F, H, P and (−√5, −1); its turn runs from F to P, centred on H"],
      ["Square 1", "the middle-right grid square; its turn runs from P to T, centred on C"],
@@ -1753,7 +1753,7 @@
   ],
   "alsoTrue": [
    "Right triangle B, P, H: legs 1 and Φ (2 and 2Φ on the grid scale), hypotenuse √(Φ + 2) ≈ 1.902. Acute angles arctan Φ ≈ 58.3° and 31.7°: a Φ-leg right triangle, not the 36°–72°–72° pentagon triangle.",
-   "Self-similar copy, right angle at C: the line y = 1 meets the hypotenuse at Q = (√5 − 2, 1). C, H, Q has legs φ² and φ: the same 1 : Φ shape at scale φ² (area φ⁴). Q is off the grid.",
+   "Self-similar copy, right angle at C: the line y = 1 meets the hypotenuse at Q = (√5 − 2, 1). C, H, Q has legs φ² and φ: the same 1 : Φ shape at scale φ² (area φ⁴). Q is at no grid crossing.",
    "Mirror twin: L, Q, B has its right angle at L, legs BL = 1 and LQ = φ (same size as L, C, H, scale φ). So Q is a golden cut twice: LQ : CQ = φ : φ² along CL, and BQ : QH = Φ along the hypotenuse (1.176 : 0.727).",
    "Scale: AE ÷ DE = Φ⁴ ≈ 6.854, because AE = √2 Φ² and DE = √2 φ² grid squares. With DE = 1, AE = Φ⁴. With DE = φ, AE = Φ³ = 2 + √5 ≈ 4.236."
   ],
