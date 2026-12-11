@@ -1,8 +1,8 @@
 # A Golden Ruler: nine squares, one circle
 
 An interactive page about one figure: the circle **x² + y² = 10** drawn over a 3×3 grid of
-squares. The diagonal y = x meets the circle at (±√5, ±√5), and the chord y = √5 through those
-points cuts the grid lines so that every piece of the figure measures one of three steps, φ², φ
+squares. The diagonal y = x meets the circle at (√5, √5) and (−√5, −√5), and the chord y = √5
+through the first of them cuts the grid lines so that every piece of the figure measures one of three steps, φ², φ
 or 1 grid squares (times √2 on the diagonal). Laid end to end, the steps φ², φ, 1, φ, φ² make a
 golden ruler along both edges of the grid, and each of the eleven cuts marked on the sheet has
 long ÷ short = Φ.

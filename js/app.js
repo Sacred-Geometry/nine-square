@@ -212,7 +212,8 @@ async function main() {
     }
   }
   function rectInfo(q) {
-    const t = q.label ? `${q.label} ${q.sub}` : q.sub;
+    const sub = inCoords() && q.subCoordinates ? q.subCoordinates : q.sub; // the same unit as the label on the figure
+    const t = q.label ? `${q.label} ${sub}` : sub;
     return { title: t, html: q.info, speak: `${t}: ${q.info}` };
   }
 
@@ -597,8 +598,8 @@ async function main() {
     const done = i === N;
     fig.show(done ? N : i + 1, done, forward);
     if (hash) history.replaceState(null, '', location.pathname + location.search + hashFor(i));
-    const dots = recipe.map((_, k) => `<button type="button" class="dot${k < i ? ' past' : ''}${k === i ? ' now' : ''}" data-step="${k}" aria-label="Step ${k + 1}"></button>`).join('')
-      + `<button type="button" class="dot end${done ? ' now' : ''}" data-step="${N}" aria-label="Completed"></button>`;
+    const dots = recipe.map((_, k) => `<button type="button" class="dot${k < i ? ' past' : ''}${k === i ? ' now' : ''}" data-step="${k}" aria-label="Step ${k + 1}"${k === i ? ' aria-current="step"' : ''}></button>`).join('')
+      + `<button type="button" class="dot end${done ? ' now' : ''}" data-step="${N}" aria-label="Completed"${done ? ' aria-current="step"' : ''}></button>`;
     if (!done) {
       svg.setAttribute('aria-label', `Step ${i + 1} of ${N}: ${c.steps[i].caption}`);
       panel.innerHTML = `
@@ -645,10 +646,12 @@ async function main() {
 
   document.addEventListener('keydown', (e) => {
     if (step === null || tab !== 'recipe' || e.target.closest('input, textarea, select')) return;
+    if (e.altKey || e.ctrlKey || e.metaKey) return; // Alt+← is the browser's Back
+    // P also works with focus on Next, Play or a dot (goStep focuses Next), as the hint says.
     if (e.key === 'ArrowRight') { e.preventDefault(); goStep(step + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); goStep(step - 1); }
     if (e.key === 'Escape') showOverview();
-    if ((e.key === 'p' || e.key === 'P') && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest('button, a, label')) {
+    if ((e.key === 'p' || e.key === 'P') && !e.ctrlKey && !e.metaKey && !e.altKey) {
       e.preventDefault();
       if (step >= N) step = null;
       togglePlay();
@@ -713,7 +716,7 @@ async function main() {
         <dt>Exactly</dt><dd class="num">${esc(ct.work)}${inCoords() ? ' <span class="muted">(in grid squares; the ratio has no unit)</span>' : ''}</dd>
         <dt>Decimals</dt><dd class="num">${dec(L.decimal)} ÷ ${dec(S.decimal)} = ${dec(ratio)}, and Φ = (1 + √5) ÷ 2 = ${dec(PHI)}.</dd>
       </dl>
-      ${isArea ? '<p class="muted small">Areas: the rectangle above the chord y = √5 is 1 × φ grid squares, the sliver from the chord up to y = 3 is 1 × φ².</p>' : ''}`;
+      ${isArea ? '<p class="muted small">Areas: the rectangle below the chord y = √5 (from y = 1) is 1 × φ grid squares, the sliver from the chord up to y = 3 is 1 × φ².</p>' : ''}`;
   }
   function renderCuts() {
     const list = data.cuts.map((ct, k) => `<li><button type="button" class="cut-row" data-cut="${k}" aria-pressed="${k === cutNow}"><span class="cut-name">${esc(ct.id)}</span><span class="cut-eq num">${esc(ct.statement)}</span></button></li>`).join('');
