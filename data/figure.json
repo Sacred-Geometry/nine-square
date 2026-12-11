@@ -1594,6 +1594,7 @@
       "Pole",
       "HT (slope −φ) and PR (slope Φ) cross at right angles at (2 + 1/√5, 3/√5) ≈ (2.447, 1.342); the corners of the smaller squares fall on them in turn"
      ],
+     ["Square-off marks", "each corner, one step deeper each time, is where a straight line (HT or PR) crosses the last cut, so the spiral can be squared off as deep as you like"],
      [
       "Why here",
       "this is the centred seed moved one square to the right, so its φ square ends on the √5 line. Turns 1 and φ sit on the ruler's lines; the two diagonals set the rest."
@@ -1643,6 +1644,82 @@
      {"kind": "label", "text": "T", "at": [3, 1], "side": "e", "cls": "opt"},
      {"kind": "label", "text": "1", "at": [2, -0.3], "side": "c", "cls": "big opt"},
      {"kind": "label", "text": "φ", "at": [1.9, 1.22], "side": "c", "cls": "big opt"}
+    ]
+   },
+   {
+    "id": "spiral-big",
+    "name": "Golden spiral, one turn bigger",
+    "statement": "turns Φ, 1, φ, …: from F around H; the largest that fits",
+    "info": "The same golden spiral turning the other way, so it gains one bigger turn: Φ from F to P around H, then 1 from P to T around C, then φ, φ², … squared off where the two diagonals cross the cuts. Rectangle x ∈ [−√5, 3], y ∈ [−1, √5] (coordinates).",
+    "facts": [
+     [
+      "Golden rectangle",
+      "x ∈ [−√5, 3], y ∈ [−1, √5] (coordinates, side 2): Φ² × Φ grid squares, the largest golden rectangle that fits in the grid"
+     ],
+     ["Square Φ", "F, H, P and (−√5, −1); its turn runs from F to P, centred on H"],
+     ["Square 1", "the middle-right grid square; its turn runs from P to T, centred on C"],
+     [
+      "Square φ",
+      "x ∈ [4 − √5, 3], y ∈ [1, √5]; its turn runs from T to (4 − √5, √5), centred on (4 − √5, 1), where the diagonal from H to (3, −1) crosses CT"
+     ],
+     [
+      "Square-off marks",
+      "each corner, one step deeper each time, is where a straight line crosses the last cut: the diagonal from H to (3, −1), or the one from (−√5, −1) through C to (3, √5); they cross at right angles"
+     ],
+     [
+      "Pole",
+      "(2 − 1/√5, 3/√5) ≈ (1.553, 1.342) in coordinates, the mirror image across x = 2 of the other spiral's pole"
+     ],
+     [
+      "Both ways",
+      "the spiral above turns the other way inside the right-hand 1 × Φ rectangle; turning this way frees the left side for one bigger turn, but its φ square no longer sits on C, R, D, H"
+     ]
+    ],
+    "measures": {
+     "rectangle width": {"exact": "Φ² = Φ + 1", "decimal": 2.618034, "unit": "grid squares"},
+     "rectangle height": {"exact": "Φ", "decimal": 1.618034, "unit": "grid squares"},
+     "square Φ side": {"exact": "Φ", "decimal": 1.618034, "unit": "grid squares"},
+     "square 1 side": {"exact": "1", "decimal": 1, "unit": "grid squares"},
+     "square φ side": {"exact": "φ", "decimal": 0.618034, "unit": "grid squares"}
+    },
+    "ratios": [
+     {
+      "label": "rectangle: width ÷ height",
+      "num": ["rectangle width"],
+      "den": ["rectangle height"],
+      "equals": "Φ"
+     },
+     {"label": "turn radii: Φ ÷ 1", "num": ["square Φ side"], "den": ["square 1 side"], "equals": "Φ"},
+     {"label": "turn radii: 1 ÷ φ", "num": ["square 1 side"], "den": ["square φ side"], "equals": "Φ"}
+    ],
+    "draw": [
+     {"kind": "rect", "role": "gold", "from": [-2.2360679775, -1], "to": [1, 2.2360679775]},
+     {"kind": "rect", "role": "sq", "from": [1, -1], "to": [3, 1]},
+     {"kind": "rect", "role": "gold", "from": [1.7639320225, 1], "to": [3, 2.2360679775], "faint": true},
+     {"kind": "line", "role": "cut", "from": [1, -1], "to": [1, 2.2360679775]},
+     {"kind": "line", "role": "cut", "from": [1, 1], "to": [3, 1]},
+     {"kind": "line", "role": "cut", "from": [1.7639320225, 1], "to": [1.7639320225, 2.2360679775]},
+     {"kind": "line", "role": "off", "from": [1, 2.2360679775], "to": [3, -1]},
+     {"kind": "line", "role": "off", "from": [-2.2360679775, -1], "to": [3, 2.2360679775]},
+     {"kind": "arc", "role": "arc", "center": [1.0, 2.2360679775], "r": 3.2360679775, "a0": 180, "a1": 270},
+     {"kind": "arc", "role": "arc", "center": [1.0, 1.0], "r": 2.0, "a0": -90, "a1": 0},
+     {"kind": "arc", "role": "arc", "center": [1.7639320225, 1.0], "r": 1.2360679775, "a0": 0, "a1": 90},
+     {"kind": "arc", "role": "arc", "center": [1.7639320225, 1.472135955], "r": 0.7639320225, "a0": 90, "a1": 180},
+     {"kind": "arc", "role": "arc", "center": [1.472135955, 1.472135955], "r": 0.472135955, "a0": 180, "a1": 270},
+     {"kind": "arc", "role": "arc", "center": [1.472135955, 1.2917960675], "r": 0.2917960675, "a0": -90, "a1": 0},
+     {"kind": "arc", "role": "arc", "center": [1.583592135, 1.2917960675], "r": 0.1803398875, "a0": 0, "a1": 90},
+     {"kind": "arc", "role": "arc", "center": [1.583592135, 1.360679775], "r": 0.11145618, "a0": 90, "a1": 180},
+     {"kind": "arc", "role": "arc", "center": [1.5410196625, 1.360679775], "r": 0.0688837075, "a0": 180, "a1": 270},
+     {"kind": "dot", "at": [-2.2360679775, -1]},
+     {"kind": "dot", "at": [1, -1]},
+     {"kind": "dot", "at": [3, -1]},
+     {"kind": "dot", "at": [3, 1]},
+     {"kind": "dot", "at": [1.7639320225, 1]},
+     {"kind": "dot", "at": [1.5527864045, 1.3416407865], "big": true},
+     {"kind": "label", "text": "P", "at": [1, -1], "side": "sw", "cls": "opt"},
+     {"kind": "label", "text": "T", "at": [3, 1], "side": "e", "cls": "opt"},
+     {"kind": "label", "text": "Φ", "at": [-0.6, 0.6], "side": "c", "cls": "big opt"},
+     {"kind": "label", "text": "1", "at": [2, -0.4], "side": "c", "cls": "big opt"}
     ]
    },
    {
