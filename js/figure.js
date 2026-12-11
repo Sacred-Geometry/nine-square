@@ -30,7 +30,7 @@ function niceStep(min) {
 
 /**
  * Tick values in [lo, hi] with their labels, leaving out 0. Plain ticks are multiples of `step`;
- * `rows` gives the rows of a triangular grid instead, k · step · √3/2, labelled "k·step/2 √3".
+ * `rows` gives the rows of a triangular grid instead, k · step · √3/2, labeled "k·step/2 √3".
  */
 function ticks(lo, hi, step, rows = false) {
   const gap = rows ? (step * Math.sqrt(3)) / 2 : step;
@@ -333,9 +333,9 @@ export class Figure {
     const ax = this.layers.axes;
     // Triangular grid: three families of lines at 0°, 60° and 120°; nodes are `step` apart (math units).
     const tri = (step, cls) => {
-      // Centre of the screen in drawing coordinates (the math view swaps x and y).
+      // Center of the screen in drawing coordinates (the math view swaps x and y).
       const [cx, cy] = this.tp((tl.x + br.x) / 2, (tl.y + br.y) / 2);
-      const R = Math.hypot(w, h) / s / 2 + step; // covers the screen from its centre
+      const R = Math.hypot(w, h) / s / 2 + step; // covers the screen from its center
       const rowH = (step * Math.sqrt(3)) / 2;
       let d = '';
       for (const deg of [0, 60, 120]) {
@@ -373,7 +373,7 @@ export class Figure {
     el('text', { x: xEnd[0], y: xEnd[1], class: 'axis-name' }, ax).textContent = 'x';
     el('text', { x: yEnd[0], y: yEnd[1], class: 'axis-name' }, ax).textContent = 'y';
     // Ticks on the drawing's y axis follow the triangular rows (√3/2 of a step apart) and are
-    // labelled exactly, as multiples of √3; the math view puts that axis on the horizontal.
+    // labeled exactly, as multiples of √3; the math view puts that axis on the horizontal.
     const rowsOnH = this.tri && this.math;
     const rowsOnV = this.tri && !this.math;
     const ly = Math.min(Math.max(oy + 14, 14), h - 6);
@@ -476,7 +476,7 @@ export class Figure {
     }, g).textContent = label;
   }
 
-  /** A compass at the centre of the circle being drawn: needle at the centre, pencil leg swinging round with the pen. */
+  /** A compass at the center of the circle being drawn: needle at the center, pencil leg swinging round with the pen. */
   drawCompass(cx, cy, r, [ux, uy], sweepDeg, animate) {
     const g = el('g', { class: `compass${animate ? ' enter' : ''}` }, this.layers.points);
     el('circle', { cx, cy, r: 6, class: 'compass-needle' }, g);

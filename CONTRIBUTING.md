@@ -14,14 +14,14 @@ The page can show lengths in grid squares (the default, as on the sheets) or in 
 
 One entry per named point: the origin `O` and the letters `A`–`H`, `J`–`N`, `P`–`S`. Every id is one capital letter: no lowercase, no primes, and no second name for the same point.
 
-The rule: `O` is the origin (the centre of the circle and the grid, as on every Sacred Geometry page). The other letters follow the order the recipe draws the points: the diagonal first, then the chord, then x = −1, each left to right or bottom to top, then the points that only sheets 2 and 3 use. `I` is skipped so it is not read as 1, and `O` is kept for the origin. A segment is named by its two letters in alphabetical order (`AB`, `GH`).
+The rule: `O` is the origin (the center of the circle and the grid, as on every Sacred Geometry page). The other letters follow the order the recipe draws the points: the diagonal first, then the chord, then x = −1, each left to right or bottom to top, then the points that only sheets 2 and 3 use. `I` is skipped so it is not read as 1, and `O` is kept for the origin. A segment is named by its two letters in alphabetical order (`AB`, `GH`).
 
 | letter | coordinates (side 2) | where | sheet 1 letter |
 | --- | --- | --- | --- |
 | `O` | (0, 0) | origin | `O`, `C` |
 | `A` | (−√5, −√5) | diagonal meets the circle | `A` |
-| `B` | (−1, −1) | diagonal, centre square | `B` |
-| `C` | (1, 1) | diagonal, centre square | `D` |
+| `B` | (−1, −1) | diagonal, center square | `B` |
+| `C` | (1, 1) | diagonal, center square | `D` |
 | `D` | (√5, √5) | diagonal meets the circle | `E` |
 | `E` | (3, 3) | grid corner | `F` |
 | `F` | (−√5, √5) | chord meets the circle | `G` |
@@ -35,7 +35,7 @@ The rule: `O` is the origin (the centre of the circle and the grid, as on every 
 | `P` | (1, −1) | corner of the right triangle B, P, H | none |
 | `Q` | (√5 − 2, 1) | the self-similar copy's cut | `P` |
 | `R`, `S` | (√5, 1), (√5, 3) | corners of the wide rectangle | none |
-| `T` | (3, 1) | x = 3 meets the circle; centre of the golden spiral's first turn | none |
+| `T` | (3, 1) | x = 3 meets the circle; center of the golden spiral's first turn | none |
 
 `docs/Golden-Ruler-Sheets.pdf` (the owner's original sheets, no longer linked from the page) still uses the sheet 1 letters in the last column. The page shows this table under the figure ("Points", I21), built from `exact`, `at` and `where`. The `was` column and `legend.earlier` are no longer shown on the page or in the text export; they stay in the data for the docs.
 
@@ -49,7 +49,7 @@ The rule: `O` is the origin (the centre of the circle and the grid, as on every 
 | `note` | Optional sentence shown in the info bar. |
 | `shapeOnly` | `true` for points that are not on the finished sheet (`N`, `P`, `Q`, `R`, `S`): they are drawn only with the cut or shape that uses them and cannot be hovered on the sheet. |
 
-## `pieces` (the 11 coloured pieces, drawn and labelled)
+## `pieces` (the 11 colored pieces, drawn and labeled)
 
 | key | meaning |
 | --- | --- |
@@ -59,7 +59,7 @@ The rule: `O` is the origin (the centre of the circle and the grid, as on every 
 | `labelCoordinates` | The same length in coordinates (twice the label, e.g. `2√2 φ`), shown when the page is set to coordinates. |
 | `labelAt` | Side of the piece for the label: `n`, `ne`, `e`, `se`, `s`, `sw`, `w`, `nw`. |
 | `labelDx`, `labelDy` | Optional nudges in pixels. |
-| `step` | Ruler step the piece is coloured by: `phi2` (teal), `phi` (gold) or `one` (blue). |
+| `step` | Ruler step the piece is colored by: `phi2` (teal), `phi` (gold) or `one` (blue). |
 | `lengthSquares`, `lengthCoordinates` | `{exact, decimal}` in grid squares and in coordinates. |
 
 Every piece label takes keyboard focus on the figure and fills the info bar.
@@ -126,7 +126,7 @@ The two shaded areas of sheet 1, drawn under the pieces and switched with "Golde
 | `label`, `sub` | The two label lines in the rectangle, e.g. `golden rectangle` and `1 × φ`. Under 560 px the label shows only the `sub` line, smaller (I17). |
 | `subCoordinates` | The `sub` line in coordinates, e.g. `2 × 2φ`. |
 
-On a small figure the page moves a rectangle label off the centre, or writes it tighter (`1×φ²`), when the point letters or a length label would touch it, and leaves it out when nothing fits (I19); the info bar still gives it.
+On a small figure the page moves a rectangle label off the center, or writes it tighter (`1×φ²`), when the point letters or a length label would touch it, and leaves it out when nothing fits (I19); the info bar still gives it.
 | `info` | The sentence shown in the info bar. |
 
 ## `sheet3` (the Aspects tab)

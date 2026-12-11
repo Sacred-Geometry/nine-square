@@ -183,7 +183,7 @@ async function main() {
     }
   }
   // I19: on a small figure the point letters G, H and L and the length 1 on GH crowd the rectangle labels.
-  // After everything is drawn, keep each label where it is clear of the other text: the centre first, then a
+  // After everything is drawn, keep each label where it is clear of the other text: the center first, then a
   // tighter "1×φ²", then the lower and upper right of the rectangle; if nothing fits, the label is left out
   // (the info bar and the φ² beside the sliver still say it).
   function placeRectLabels() {
@@ -405,7 +405,7 @@ async function main() {
       if (d < bd) { bd = d; best = { kind: 'point', id: p.id }; }
     }
     if (best) return best;
-    if (!reached('lengths')) return layerOn('rects') ? hitRect(mx, my) : null; // the pieces are not coloured yet
+    if (!reached('lengths')) return layerOn('rects') ? hitRect(mx, my) : null; // the pieces are not colored yet
     bd = reach / 1.6;
     for (const q of data.pieces) {
       const [x0, y0] = fig.px(...P(q.from));
@@ -580,7 +580,7 @@ async function main() {
     if (hash) history.replaceState(null, '', location.pathname + location.search + '#recipe');
     panel.innerHTML = `
       <h3 id="recipe-title">Recipe</h3>
-      <p class="step-text">Rebuild the sheet in ${N} steps, then see it completed: grid, circle, diagonal, chord, the points on x = −1, the coloured pieces and the golden ruler.</p>
+      <p class="step-text">Rebuild the sheet in ${N} steps, then see it completed: grid, circle, diagonal, chord, the points on x = −1, the colored pieces and the golden ruler.</p>
       <div class="step-nav"><button type="button" class="primary" id="start-steps">See steps to construct <span aria-hidden="true">→</span></button></div>`;
     document.getElementById('start-steps').addEventListener('click', () => goStep(0));
     refreshInfo();
@@ -896,7 +896,7 @@ async function main() {
   }
   document.getElementById('zoom-fit').onclick = () => { clearLit(); fig.fit(true); };
 
-  // Layer switches, and the two presets over them (I25): all labels, or minimal = point letters and the coloured pieces only.
+  // Layer switches, and the two presets over them (I25): all labels, or minimal = point letters and the colored pieces only.
   const boxes = Object.fromEntries(Object.keys(show).map((name) => [name, document.getElementById(`show-${name}`)]));
   const PRESETS = { all: { labels: true, lengths: true, ruler: true, rects: true }, minimal: { labels: true, lengths: false, ruler: false, rects: false } };
   function syncPresets() {

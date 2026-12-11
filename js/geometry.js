@@ -345,7 +345,7 @@ export function buildConstruction(entry) {
     return { text: step.text, elements };
   });
 
-  // Arcs may be centred on a point defined later in the same step, so resolve them last.
+  // Arcs may be centered on a point defined later in the same step, so resolve them last.
   for (const obj of objects.values()) {
     if (obj.kind === 'circle' && obj.arc) {
       const ctx = `Construction "${entry.id}", circle "${obj.id}"`;
@@ -366,7 +366,7 @@ export function buildConstruction(entry) {
  *   false       none;
  *   { "complete": ["κ", …], "closingCircle": true }
  *               "complete" names the arcs to finish, in order ([] for none; left out = every arc), and
- *               "closingCircle" adds, last, a circle centred on the angle's vertex through its end point,
+ *               "closingCircle" adds, last, a circle centered on the angle's vertex through its end point,
  *               drawn clockwise from the first ray as the angle is measured, so it passes the end at G.
  * Takes a built construction. Returns [{ id, cx, cy, r, start, sweep, style, closing }] in drawing units:
  * `start` in radians (math convention), `sweep` signed (+ counterclockwise). Throws on bad data.
