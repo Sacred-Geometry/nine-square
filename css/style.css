@@ -12,6 +12,8 @@
   --line: #e2dacb;
   --grid-minor: #f0ebe0;
   --grid-major: #ddd3c0;
+  --grid-tri-minor: #ece5d7;
+  --grid-tri-major: #d6cbb5;
   --axis: #a99f8c;
   --gold: #a8741a;
   --gold-strong: #835809;
@@ -35,6 +37,9 @@
     --line: #36312a;
     --grid-minor: #201e1a;
     --grid-major: #312d26;
+    /* Slanted lines anti-alias thinner than square ones, so the triangular grid needs more contrast. */
+    --grid-tri-minor: #2c2924;
+    --grid-tri-major: #48423a;
     --axis: #6d6556;
     --gold: #e0b35a;
     --gold-strong: #e9c477;
@@ -124,7 +129,11 @@ main > section + section { border-top: 1px solid var(--line); }
 .hero-text p { max-width: 36rem; }
 .hero-text .primary { margin-top: 0.6rem; }
 .hero-figure { margin: 0; }
-#phyllotaxis { width: 100%; max-width: 520px; aspect-ratio: 1; display: block; margin: 0 auto; }
+.seeds-wrap { position: relative; max-width: 520px; margin: 0 auto; }
+#phyllotaxis { width: 100%; aspect-ratio: 1; display: block; }
+.figure-tools.seeds-tools { top: 0; right: 0; }
+.figure-tools.seeds-tools button { font-size: 0.85rem; }
+@media (prefers-reduced-motion: reduce) { .figure-tools.seeds-tools { display: none; } }
 #phyllotaxis circle { fill: var(--gold); }
 @media (prefers-reduced-motion: no-preference) {
   #phyllotaxis circle { animation: fade 0.6s ease both; animation-delay: calc(var(--i) * 2.2ms); }
@@ -204,8 +213,10 @@ main > section + section { border-top: 1px solid var(--line); }
 }
 .badge.large { min-width: 2.8rem; height: 2.8rem; font-size: 1.15rem; }
 
-.stage { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
-.figure { display: block; width: 100%; height: clamp(360px, 64vh, 680px); cursor: grab; user-select: none; }
+/* overflow: clip (not hidden) keeps the rounded corners without making the stage a scroll box, so the step buttons
+   of a panel placed inside it (narrow layout) can stick to the screen. */
+.stage { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; overflow: clip; }
+.figure { display: block; width: 100%; height: clamp(300px, 64vh, 680px); cursor: grab; user-select: none; }
 .figure.is-dragging { cursor: grabbing; }
 .figure-tools { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; }
 .figure-tools button {
@@ -246,6 +257,8 @@ main > section + section { border-top: 1px solid var(--line); }
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
   box-shadow: var(--shadow); padding: 1.3rem 1.3rem 1.1rem;
   position: sticky; top: 76px;
+  /* Never taller than the screen: long text scrolls inside the panel, and the step buttons stick to its bottom. */
+  max-height: calc(100vh - 88px); max-height: calc(100dvh - 88px); overflow-y: auto;
 }
 .panel-head { display: flex; gap: 0.9rem; align-items: flex-start; margin-bottom: 0.9rem; }
 .panel-head h3 { font-size: 1.45rem; }
@@ -276,6 +289,11 @@ main > section + section { border-top: 1px solid var(--line); }
 .dots .dot.end.now { background: var(--gold); border-color: var(--gold); transform: rotate(45deg) scale(1.2); }
 .step-nav { display: flex; gap: 0.5rem; margin-bottom: 0.6rem; }
 .step-nav > * { flex: 1; }
+/* Back / Next stay on screen however long the step text is: they stick to the bottom of the panel (wide layout,
+   where the panel scrolls inside itself) or of the screen (narrow layout, panel under the figure). The fade above
+   them shows that text runs on underneath. */
+#panel .step-nav { position: sticky; bottom: 0; z-index: 1; padding: 0.5rem 0 max(0.5rem, env(safe-area-inset-bottom)); background: var(--surface); }
+#panel .step-nav::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 0.9rem; background: linear-gradient(color-mix(in srgb, var(--surface) 0%, transparent), var(--surface)); pointer-events: none; }
 .hint { margin: 0.4rem 0 0; font: 0.78rem var(--sans); color: var(--muted); }
 .completed { font: 600 0.95rem var(--sans); color: var(--gold-strong); margin: 0; display: flex; align-items: center; gap: 0.5rem; }
 .check { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--gold); color: var(--on-gold); font-size: 0.9rem; }
@@ -288,6 +306,8 @@ main > section + section { border-top: 1px solid var(--line); }
 
 .grid-minor { stroke: var(--grid-minor); stroke-width: 1; fill: none; }
 .grid-major { stroke: var(--grid-major); stroke-width: 1; fill: none; }
+.grid-minor.tri { stroke: var(--grid-tri-minor); }
+.grid-major.tri { stroke: var(--grid-tri-major); }
 .axis { stroke: var(--axis); stroke-width: 1.2; fill: none; }
 .tick { font: 11px var(--sans); fill: var(--muted); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
 
@@ -316,6 +336,18 @@ main > section + section { border-top: 1px solid var(--line); }
   .result.enter .wedge, .result.enter .angle-label { animation: fade 0.6s 0.7s ease both; }
 }
 @keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* Finale on the Completed card (finaleCircles in geometry.js): the remaining circles, one after another.
+   Each takes --t to draw and starts after --d; its compass fades out when the circle is closed. */
+.shape.style-closing { stroke: var(--gold); stroke-width: 1.4; }
+.finale-compass { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  path.shape.finale.play:not(.style-compass):not(.style-grid) { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw var(--t) linear var(--d) both; }
+  path.shape.finale.play.style-compass, path.shape.finale.play.style-grid { animation: fade var(--t) linear var(--d) both; }
+  .compass.finale-compass.play { display: inline; animation: fade 0.2s ease var(--d) both, fade-out 0.4s ease calc(var(--d) + var(--t)) forwards; }
+  .compass.finale-compass.play .compass-leg { animation: swing var(--t) linear var(--d) both; }
+}
+@keyframes fade-out { to { opacity: 0; } }
 @keyframes fade { from { opacity: 0; } }
 @keyframes pop { from { opacity: 0; transform: scale(0.4); } }
 
@@ -404,10 +436,13 @@ th.num, td.num { text-align: right; }
   .phi-grid { grid-template-columns: 1fr; }
   .phi-defs { grid-row: auto; grid-column: auto; grid-template-columns: 1fr; }
   .exact-grid { grid-template-columns: 1fr; }
-  #phyllotaxis { max-width: 340px; }
+  .seeds-wrap { max-width: 340px; }
   .explorer-grid { grid-template-columns: minmax(0, 1fr); }
-  .panel { position: static; }
-  .figure { height: min(92vw, 520px); }
+  .panel { position: static; max-height: none; overflow: visible; }
+  /* The panel sits inside the stage, right under the figure (placePanel in js/app.js). */
+  .figure-wrap > .panel { border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+  /* Leave room under the figure for the panel's heading and the step buttons on a short screen (high zoom). */
+  .figure { height: min(92vw, 520px); height: min(92vw, 520px, max(180px, 100vh - 220px)); height: min(92vw, 520px, max(180px, 100svh - 220px)); }
   .site-header nav a:nth-child(n+3) { display: none; }
 }
 @media (max-width: 520px) {
@@ -430,10 +465,26 @@ th.num, td.num { text-align: right; }
 .switch { display: flex; align-items: flex-start; gap: 0.5rem; margin: 0.6rem 0 0; font: 0.88rem/1.35 var(--sans); cursor: pointer; }
 .switch input { width: 1.15rem; height: 1.15rem; margin: 0.1rem 0 0; accent-color: var(--gold); flex: none; }
 .panel .switch, #panel .switch { margin: 0 0 0.8rem; }
+/* Method switch: a construction that can be drawn more than one way (data field "alternatives"). */
+.method-switch { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
+.method-switch button { flex: 1 1 auto; padding: 0.55em 0.9em; font-size: 0.85rem; line-height: 1.25; text-align: center; }
+.method-switch button[aria-pressed="true"] { border-color: var(--gold); background: var(--gold-soft); box-shadow: inset 0 0 0 1px var(--gold); }
 .step-nav .play { flex: 1 1 100%; order: 3; }
 .step-nav { flex-wrap: wrap; }
+/* Short screens (high zoom): Play joins Back / Next in one row where it fits, so the sticky row stays small. */
+@media (max-height: 560px) {
+  #panel .step-nav .play { flex: 1 1 auto; order: 0; }
+}
 
 .conv-note { margin: 0.6rem 0 0; max-width: 60ch; line-height: 1.45; }
+/* Angle conventions fold (under the Export row): same side padding as the rows above (0.9rem), a rule and
+   air above, and a compact toggle button that matches the Export buttons. The row keeps 1rem below the button
+   in both states: collapsed it is the last thing in the card while the steps play, expanded it separates the
+   button from the note. */
+.conv-toggle { display: flex; align-items: center; gap: 0.7rem; margin: 1.1rem 0 0; padding: 0.8rem 0.9rem 1rem; border-top: 1px solid var(--line); font-family: var(--sans); }
+.conv-toggle .secondary { padding: 0.45em 0.9em; font-size: 0.85rem; }
+#conv-body { padding: 0 0.9rem 0.7rem; }
+#conv-body > .conv-note { margin-top: 0; max-width: 60ch; }
 /* Inside the stage box, line up with the lens below (0.9rem). */
 .stage .figure-wrap > .switch, .stage .figure-wrap > .export { padding-left: 0.9rem; padding-right: 0.9rem; }
 .stage > .conv-note { margin: 0.6rem 0.9rem 0.7rem; max-width: none; }
@@ -466,14 +517,14 @@ th.num, td.num { text-align: right; }
   .print-sheet .ps-foot { margin-top: 5mm; font-size: 9pt; color: #444; border-top: 0.3mm solid #bbb; padding-top: 2mm; }
 }
 
-/* Collapsible text blocks (packing section). */
+/* Collapsible text blocks (packing, trisecting in stages, repeated bisection). */
 .fold > summary { cursor: pointer; font: 600 0.88rem var(--sans); color: var(--gold-strong); }
 .fold > summary .fold-close, .fold[open] > summary .fold-open { display: none; }
 .fold[open] > summary .fold-close { display: inline; }
 .fold[open] > summary { margin-bottom: 0.6rem; }
 
 /* Angle-convention diagram */
-.conv-diagram { margin: 0.6rem 0.9rem 0.7rem; max-width: 420px; }
+.conv-diagram { margin: 0.6rem 0 0; max-width: 420px; }
 .conv-diagram svg { width: 100%; height: auto; display: block; font-family: var(--sans); }
 .conv-diagram .cd-axes line { stroke: var(--axis); stroke-width: 1.2; stroke-dasharray: 3 3; }
 .conv-diagram .cd-ray line { stroke: var(--gold); stroke-width: 2.4; stroke-linecap: round; }
