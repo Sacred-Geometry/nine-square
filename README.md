@@ -19,13 +19,13 @@ grid squares (coordinate length ÷ 2). The page can show lengths in either unit.
 
 ## Rebuild it in seven steps
 
-1. Draw a 3×3 grid of squares of side 2 centred at O = (0, 0): lines x and y = ±1, ±3.
+1. Draw a 3×3 grid of squares of side 2 centered at O = (0, 0): lines x and y = ±1, ±3.
 2. Draw the circle x² + y² = 10 (radius √10). It passes through (±1, ±3) and (±3, ±1).
 3. Draw the diagonal y = x. It meets the circle at A = (−√5, −√5) and D = (√5, √5); B = (−1, −1)
-   and C = (1, 1) are corners of the centre square, E = (3, 3) is the grid corner.
+   and C = (1, 1) are corners of the center square, E = (3, 3) is the grid corner.
 4. Draw the chord y = √5 from F = (−√5, √5) to D. It crosses x = −1 at G and x = 1 at H.
 5. On x = −1 mark J = (−1, −3), B, K = (−1, 0), L = (−1, 1), G = (−1, √5) and M = (−1, 3).
-6. Colour each piece by its ruler step (φ² teal, φ gold, 1 blue) and label it with its length in
+6. Color each piece by its ruler step (φ² teal, φ gold, 1 blue) and label it with its length in
    grid squares. Shade the 1 × φ golden rectangle L, C, H, G and the 1 × φ² sliver above the chord.
 7. Add the golden ruler along the left and bottom edges: φ², φ, 1, φ, φ², ending at −3, −√5, −1,
    1, √5 and 3 on each axis.

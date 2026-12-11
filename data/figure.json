@@ -2,7 +2,7 @@
  "version": 1,
  "unit": {
   "coordinates": "Coordinates use grid side 2: the 3×3 grid spans −3 to 3, so one grid square is 2 coordinate units.",
-  "lengths": "Sheet 1 labels are lengths in grid squares = coordinate length ÷ 2 (AE = √2 Φ² squares = 7.405 coordinate units = 3.702 squares). A 45° piece is √2 × the ruler step it is coloured by."
+  "lengths": "Sheet 1 labels are lengths in grid squares = coordinate length ÷ 2 (AE = √2 Φ² squares = 7.405 coordinate units = 3.702 squares). A 45° piece is √2 × the ruler step it is colored by."
  },
  "source": "Golden Ruler Sheets.pdf, sheet 1 (points, where the golden ratio cuts) and sheet 2 (recipe, segment lengths).",
  "legend": {
@@ -93,7 +93,7 @@
   },
   "steps": [
    {
-    "text": "Draw a 3×3 grid of squares of side 2 centred at O = (0, 0): lines x and y = ±1, ±3 (coordinate units).",
+    "text": "Draw a 3×3 grid of squares of side 2 centered at O = (0, 0): lines x and y = ±1, ±3 (coordinate units).",
     "draw": [
      {
       "segment": "x=-3",
@@ -207,7 +207,7 @@
     ]
    },
    {
-    "text": "Draw the diagonal y = x. It meets the circle at A = (−√5, −√5) and D = (√5, √5). B = (−1, −1) and C = (1, 1) are corners of the centre square; E = (3, 3) is the grid corner.",
+    "text": "Draw the diagonal y = x. It meets the circle at A = (−√5, −√5) and D = (√5, √5). B = (−1, −1) and C = (1, 1) are corners of the center square; E = (3, 3) is the grid corner.",
     "draw": [
      {
       "segment": "y=x",
@@ -390,7 +390,7 @@
     ]
    },
    {
-    "text": "Colour each piece by its ruler step (φ² teal, φ gold, 1 blue) and label it with its length. Lengths on the sheet are in grid squares; coordinate length = 2 × that. Shade the 1 × φ golden rectangle L, C, H, G and the 1 × φ² sliver above the chord.",
+    "text": "Color each piece by its ruler step (φ² teal, φ gold, 1 blue) and label it with its length. Lengths on the sheet are in grid squares; coordinate length = 2 × that. Shade the 1 × φ golden rectangle L, C, H, G and the 1 × φ² sliver above the chord.",
     "layers": ["lengths", "rects"],
     "draw": [
      {
@@ -471,7 +471,7 @@
  "points": [
   {
    "id": "O",
-   "where": "origin, the centre of the circle and the grid",
+   "where": "origin, the center of the circle and the grid",
    "was": "O, C",
    "exact": [
     "0",
@@ -481,7 +481,7 @@
     0,
     0
    ],
-   "note": "The origin: the centre of the circle and of the grid."
+   "note": "The origin: the center of the circle and of the grid."
   },
   {
    "id": "A",
@@ -498,7 +498,7 @@
   },
   {
    "id": "B",
-   "where": "diagonal, centre square",
+   "where": "diagonal, center square",
    "was": "B",
    "exact": [
     "−1",
@@ -511,7 +511,7 @@
   },
   {
    "id": "C",
-   "where": "diagonal, centre square",
+   "where": "diagonal, center square",
    "was": "D",
    "exact": [
     "1",
@@ -727,7 +727,7 @@
     1
    ],
    "shapeOnly": true,
-   "note": "Centre of the golden spiral's first turn; with H it gives the spiral's diagonal HT. Shown with that aspect."
+   "note": "Center of the golden spiral's first turn; with H it gives the spiral's diagonal HT. Shown with that aspect."
   }
  ],
  "pieces": [
@@ -1303,7 +1303,7 @@
    "BG",
    "GJ"
   ],
-  "tableNote": "Sheet 1 labels are lengths in grid squares = the coordinate length ÷ 2 (for example AE = 7.405 ÷ 2 = 3.702 squares = √2 Φ²). A 45° piece is √2 × the ruler step it is coloured by. AD is the circle's diameter.",
+  "tableNote": "Sheet 1 labels are lengths in grid squares = the coordinate length ÷ 2 (for example AE = 7.405 ÷ 2 = 3.702 squares = √2 Φ²). A 45° piece is √2 × the ruler step it is colored by. AD is the circle's diameter.",
   "whyGolden": {
    "intro": "Every golden cut on sheet 1 reduces to one of five short sums. Pick a cut to light it on the figure.",
    "groups": [
@@ -1349,7 +1349,7 @@
   "notGolden": [
    "Perimeter ÷ circumference = 24 ÷ 2π√10 ≈ 1.208. Circle area ÷ grid area = 10π ÷ 36 ≈ 0.873. GK ÷ GM = √5 ÷ (3 − √5) = (√5 ÷ 2) Φ² ≈ 2.927.",
    "Axis points (±√10, 0) and (0, ±√10): √10 = √2 · √5 adds a factor √2, which gives a regular octagon with the silver ratio 1 + √2, not Φ.",
-   "Sheet 2 reports that no 36°–72°–72° or 36°–36°–108° triangle appears among the labelled points; the triangles present are right triangles with legs in the ratio Φ.",
+   "Sheet 2 reports that no 36°–72°–72° or 36°–36°–108° triangle appears among the labeled points; the triangles present are right triangles with legs in the ratio Φ.",
    "The circle overshoots the grid edge by √10 − 3 = 1 ÷ (3 + √10), where 3 + √10 ≈ 6.162 is the sixth metallic mean (Φ is the first)."
   ]
  },
@@ -1579,9 +1579,9 @@
      ["Golden rectangle", "x ∈ [1, 3], y ∈ [−1, √5] (coordinates, side 2): 1 × Φ grid squares"],
      [
       "Square 1",
-      "the middle-right grid square, x ∈ [1, 3], y ∈ [−1, 1]; its turn runs from C to (3, −1), centred on T = (3, 1), where the circle meets the grid"
+      "the middle-right grid square, x ∈ [1, 3], y ∈ [−1, 1]; its turn runs from C to (3, −1), centered on T = (3, 1), where the circle meets the grid"
      ],
-     ["Square φ", "C, R, D, H, with R = (√5, 1); its turn runs from C to D, centred on R"],
+     ["Square φ", "C, R, D, H, with R = (√5, 1); its turn runs from C to D, centered on R"],
      [
       "Square φ²",
       "the diagonal HT crosses RD at (√5, 2√5 − 3) ≈ (2.236, 1.472), the corner that squares it off at the top of the strip x ∈ [√5, 3]"
@@ -1597,7 +1597,7 @@
      ["Square-off marks", "each corner, one step deeper each time, is where a straight line (HT or PR) crosses the last cut, so the spiral can be squared off as deep as you like"],
      [
       "Why here",
-      "this is the centred seed moved one square to the right, so its φ square ends on the √5 line. Turns 1 and φ sit on the ruler's lines; the two diagonals set the rest."
+      "this is the centered seed moved one square to the right, so its φ square ends on the √5 line. Turns 1 and φ sit on the ruler's lines; the two diagonals set the rest."
      ]
     ],
     "measures": {
@@ -1656,11 +1656,11 @@
       "Golden rectangle",
       "x ∈ [−√5, 3], y ∈ [−1, √5] (coordinates, side 2): Φ² × Φ grid squares, the largest golden rectangle with its sides on the ruler's levels"
      ],
-     ["Square Φ", "F, H, P and (−√5, −1); its turn runs from F to P, centred on H"],
-     ["Square 1", "the middle-right grid square; its turn runs from P to T, centred on C"],
+     ["Square Φ", "F, H, P and (−√5, −1); its turn runs from F to P, centered on H"],
+     ["Square 1", "the middle-right grid square; its turn runs from P to T, centered on C"],
      [
       "Square φ",
-      "x ∈ [4 − √5, 3], y ∈ [1, √5]; its turn runs from T to (4 − √5, √5), centred on (4 − √5, 1), where the diagonal from H to (3, −1) crosses CT"
+      "x ∈ [4 − √5, 3], y ∈ [1, √5]; its turn runs from T to (4 − √5, √5), centered on (4 − √5, 1), where the diagonal from H to (3, −1) crosses CT"
      ],
      [
       "Square-off marks",
