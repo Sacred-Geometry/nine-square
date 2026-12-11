@@ -60,7 +60,7 @@ async function main() {
   const info = document.getElementById('info');
 
   const pts = new Map(data.points.map((p) => [p.id, p]));
-  const hitPts = data.points.filter((p) => !p.shapeOnly); // shape-only points (N, P, Q, R, S) are drawn with a shape, not on the finished sheet
+  const hitPts = data.points.filter((p) => !p.shapeOnly); // shape-only points (N, P, Q, R, S, T) are drawn with a shape, not on the finished sheet
   const show = { labels: true, lengths: true, ruler: true, rects: true };
   let units = 'squares'; // I22: lengths in grid squares (the sheets' unit) or in coordinates (grid side 2); points are always coordinates
   const inCoords = () => units === 'coordinates';

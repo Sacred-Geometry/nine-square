@@ -35,6 +35,7 @@ The rule: `O` is the origin (the centre of the circle and the grid, as on every 
 | `P` | (1, −1) | corner of the right triangle B, P, H | none |
 | `Q` | (√5 − 2, 1) | the self-similar copy's cut | `P` |
 | `R`, `S` | (√5, 1), (√5, 3) | corners of the wide rectangle | none |
+| `T` | (3, 1) | x = 3 meets the circle; centre of the golden spiral's first turn | none |
 
 `docs/Golden-Ruler-Sheets.pdf` (the owner's original sheets, no longer linked from the page) still uses the sheet 1 letters in the last column. The page shows this table under the figure ("Points", I21), built from `exact`, `at` and `where`. The `was` column and `legend.earlier` are no longer shown on the page or in the text export; they stay in the data for the docs.
 
