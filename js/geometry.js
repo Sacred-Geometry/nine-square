@@ -362,7 +362,7 @@ export function buildConstruction(entry) {
 
 /**
  * The circles drawn after the last step, once the figure is complete, from the entry's optional "finale":
- *   left out    every arc of the drawing (not hidden) is drawn on round to a full circle, in drawing order;
+ *   left out    every arc of the drawing (not hidden) is drawn on, clockwise, round to a full circle, in drawing order;
  *   false       none;
  *   { "complete": ["κ", …], "closingCircle": true }
  *               "complete" names the arcs to finish, in order ([] for none; left out = every arc), and
@@ -395,9 +395,9 @@ export function finaleCircles(c) {
   }
   const out = ids.map((id) => {
     const o = c.objects.get(id);
-    // Carry on from the arc's end, counterclockwise as it was drawn, round to its start.
-    return { id, cx: o.cx, cy: o.cy, r: o.r, start: o.arcMid + o.arcSweep / 2, sweep: 2 * Math.PI - o.arcSweep, style: o.style, closing: false };
-  }).filter((f) => f.sweep > 1e-9);
+    // Carry on from the arc's end, clockwise as it was drawn, round to its start.
+    return { id, cx: o.cx, cy: o.cy, r: o.r, start: o.arcMid - o.arcSweep / 2, sweep: o.arcSweep - 2 * Math.PI, style: o.style, closing: false };
+  }).filter((f) => f.sweep < -1e-9);
   if (spec && spec.closingCircle) {
     const { vertex: V, from: F, to: T } = c.result;
     out.push({ id: 'closing', cx: V.x, cy: V.y, r: dist(V, T), start: Math.atan2(F.y - V.y, F.x - V.x), sweep: -2 * Math.PI, style: 'closing', closing: true });
