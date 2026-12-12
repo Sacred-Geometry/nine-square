@@ -422,23 +422,24 @@ export class Figure {
     if (o.kind === 'circle') {
       const [cx, cy] = this.px(o.cx, o.cy);
       const r = o.r * this.view.scale;
-      // On screen the pen starts at (cx + r, cy) and turns counterclockwise; reflected, it turns the other way.
-      const flag = this.math ? 1 : 0;
+      // House rule: circles and arcs are drawn clockwise. A full circle starts at the top, as bearings do;
+      // an arc runs clockwise from its a1 end to its a0 end. The math view is the figure's mirror image, so
+      // there the pen turns counterclockwise, as that convention measures.
+      const flag = this.math ? 0 : 1;
       const turn = flag ? 1 : -1;
       let sweepDeg = 360;
-      let start = [1, 0];
+      let start = [0, -1];
       if (o.arcMid !== undefined) {
         const a0 = o.arcMid - o.arcSweep / 2;
         const a1 = o.arcMid + o.arcSweep / 2;
         const large = o.arcSweep > Math.PI ? 1 : 0;
-        const [x0, y0] = this.px(o.cx + o.r * Math.cos(a0), o.cy + o.r * Math.sin(a0));
-        const [x1, y1] = this.px(o.cx + o.r * Math.cos(a1), o.cy + o.r * Math.sin(a1));
-        // A math arc runs counterclockwise (a0 to a1); the screen flag follows the reflection.
+        const [x0, y0] = this.px(o.cx + o.r * Math.cos(a1), o.cy + o.r * Math.sin(a1));
+        const [x1, y1] = this.px(o.cx + o.r * Math.cos(a0), o.cy + o.r * Math.sin(a0));
         d = `M${x0} ${y0}A${r} ${r} 0 ${large} ${flag} ${x1} ${y1}`;
         sweepDeg = (o.arcSweep * 180) / Math.PI;
         start = [(x0 - cx) / r, (y0 - cy) / r];
       } else {
-        d = `M${cx + r} ${cy}A${r} ${r} 0 1 ${flag} ${cx - r} ${cy}A${r} ${r} 0 1 ${flag} ${cx + r} ${cy}`;
+        d = `M${cx} ${cy - r}A${r} ${r} 0 1 ${flag} ${cx} ${cy + r}A${r} ${r} 0 1 ${flag} ${cx} ${cy - r}`;
       }
       if (cls.includes('is-new')) this.drawCompass(cx, cy, r, start, turn * sweepDeg, cls.includes('enter'));
     } else if (o.kind === 'line') {
