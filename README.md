@@ -8,8 +8,9 @@ golden ruler along both edges of the grid, and each of the eleven cuts marked on
 long ÷ short = Φ.
 
 By Giacomo Aureo. Live at https://sacred-geometry.github.io/nine-square/. Part of
-[Sacred Geometry](https://sacred-geometry.github.io/golden-section/), with the sister page
-[Golden Angle](https://sacred-geometry.github.io/golden-angle/).
+[Sacred Geometry](https://sacred-geometry.github.io/golden-section/), with the sister pages
+[Golden Angle](https://sacred-geometry.github.io/golden-angle/) and
+[Phi Checker](https://sacred-geometry.github.io/phi-checker/).
 
 **Notation.** Capital **Φ** = (1 + √5)/2 = 1.618… is the golden ratio; small **φ** = (√5 − 1)/2
 = 0.618… = 1/Φ is its reciprocal, and φ² + φ = 1. Used this way throughout the page and the code.
