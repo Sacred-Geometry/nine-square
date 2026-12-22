@@ -43,6 +43,7 @@ The session that builds the page adds its own notes below: files, the data forma
 
 ## Ground rules
 
+- **Logo and tab icon (22 Dec 2026).** `favicon.svg`, `favicon.png` and `apple-touch-icon.png` are one drawing: nine gold squares and the circle on navy. The page shows `favicon.svg` beside its name. All the Sacred Geometry logos are one family drawn by `tools/make-icons.py` in the golden-section repo (`python3 tools/make-icons.py nine-square ../nine-square`); change them there, not by hand.
 - No build step. Static HTML, CSS and JavaScript that GitHub Pages serves from the root of `main`. A library only from a CDN, pinned to an exact version.
 - Content lives in data files, not in page code, so adding an item never needs a code change. Document every data format in `CONTRIBUTING.md`.
 - Keep exact values (surds, fractions) in the data and compute decimals from them. Say which unit every number uses.

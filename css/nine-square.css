@@ -304,3 +304,6 @@
 .points-table .seg-row[aria-pressed="true"] { background: color-mix(in srgb, var(--gold) 14%, var(--surface)); }
 #points-earlier { max-width: 62rem; margin: 0.7rem 0 0; }
 @media (max-width: 560px) { .points-table { font-size: 0.82rem; } .points-table th, .points-table td { padding: 0.25rem 0.3rem; } }
+
+/* The logo beside the name takes 33 px; closer links keep the header on one line. */
+@media screen and (min-width: 960px) and (max-width: 1080px) { .site-header nav { gap: 0.85rem; } }
