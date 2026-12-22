@@ -37,13 +37,15 @@
 /* ---------- figure on the left, options on the right ---------- */
 .explorer { padding-block: clamp(1.4rem, 3vw, 2.2rem) clamp(1.6rem, 4vw, 3rem); }
 .explorer .section-head { max-width: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1.4rem; margin-bottom: 1rem; }
+/* Between the phone and the full layout, the links to the sibling pages stay in the footer only, so the header keeps to one line. */
+@media (min-width: 821px) and (max-width: 1240px) { .site-header nav a[target="_blank"] { display: none; } }
 .explorer .section-head h2 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.1rem); }
 .explorer .section-head p { flex: 1 1 24rem; font-size: 0.95rem; line-height: 1.45; }
 .explorer-layout { scroll-margin-top: 60px; display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 33vw, 420px); gap: 1.1rem; align-items: start; }
 .stage .figure { height: clamp(400px, calc(100vh - 235px), 760px); }
 .side { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); min-width: 0; }
-.layers { display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; padding: 0.65rem 0.9rem 0.3rem; }
-.layers .switch { margin: 0; align-items: center; }
+.layers { display: flex; flex-wrap: wrap; gap: 0 1.2rem; padding: 0.5rem 0.9rem 0.3rem; }
+.layers .switch { margin: 0; min-height: 28px; align-items: center; }
 .layers .switch input { margin: 0; }
 /* Units (I22) and label presets (I25): two small segmented controls under the switches */
 .presets { display: flex; flex-wrap: wrap; gap: 0.35rem 1.2rem; padding: 0.35rem 0.9rem 0.4rem; }
@@ -113,6 +115,12 @@
 .recipe { padding: 0.9rem; }
 .recipe h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
 .recipe .step-text { min-height: 5.5em; }
+/* Back / Next stay on screen however long the step text is: they stick to the bottom of the screen while the steps
+   scroll under the figure. The fade above them shows that text runs on underneath (as on Golden Section). */
+.recipe .step-nav { position: sticky; bottom: 0; z-index: 1; margin: 0 -0.9rem 0.6rem; padding: 0.5rem 0.9rem max(0.5rem, env(safe-area-inset-bottom)); background: var(--surface); }
+.recipe .step-nav::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 0.9rem; background: linear-gradient(color-mix(in srgb, var(--surface) 0%, transparent), var(--surface)); pointer-events: none; }
+/* Short screens (high zoom): Play joins Back / Next in one row so the sticky row stays small. */
+@media (max-height: 560px) { .recipe .step-nav .play { flex: 1 1 auto; order: 0; } }
 
 /* Golden cuts explorer */
 .cut-whole { fill: none; stroke: var(--gold); stroke-width: 15; stroke-linecap: round; opacity: 0.38; pointer-events: none; }

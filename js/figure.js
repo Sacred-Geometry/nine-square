@@ -236,15 +236,18 @@ export class Figure {
       this.svg.setPointerCapture(e.pointerId);
       this.svg.classList.add('is-dragging');
     });
-    this.svg.addEventListener('pointermove', (e) => {
+    const showReadout = (e) => {
+      if (!this.readout) return;
       const r = this.svg.getBoundingClientRect();
-      if (this.readout && e.pointerType !== 'touch') {
-        const q = this.fromScreen(e.clientX - r.left, e.clientY - r.top);
-        const [mx, my] = this.tp(q.x, q.y);
-        const p = { x: mx, y: my };
-        const d = Math.max(0, Math.min(4, Math.ceil(-Math.log10(1 / this.view.scale)) + 1));
-        this.readout.textContent = minus(`x ${p.x.toFixed(d)}   y ${p.y.toFixed(d)}`);
-      }
+      const q = this.fromScreen(e.clientX - r.left, e.clientY - r.top);
+      const [x, y] = this.tp(q.x, q.y);
+      const d = Math.max(0, Math.min(4, Math.ceil(-Math.log10(1 / this.view.scale)) + 1));
+      this.readout.textContent = minus(`x ${x.toFixed(d)}   y ${y.toFixed(d)}`);
+    };
+    // A tap gives the coordinates on a touch screen, where nothing hovers (a scroll never ends in a click).
+    this.svg.addEventListener('click', (e) => { if (e.pointerType === 'touch') showReadout(e); });
+    this.svg.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'touch') showReadout(e);
       if (!drag) return;
       this.view.cx = drag.cx - (e.clientX - drag.x) / this.view.scale;
       this.view.cy = drag.cy + (e.clientY - drag.y) / this.view.scale;
@@ -254,7 +257,7 @@ export class Figure {
     const end = () => { drag = null; this.svg.classList.remove('is-dragging'); };
     this.svg.addEventListener('pointerup', end);
     this.svg.addEventListener('pointercancel', end);
-    this.svg.addEventListener('pointerleave', () => { if (this.readout) this.readout.textContent = ''; });
+    this.svg.addEventListener('pointerleave', (e) => { if (this.readout && e.pointerType !== 'touch') this.readout.textContent = ''; });
     // Pinch on a trackpad (or Ctrl/⌘ + wheel) zooms; a plain wheel scrolls the page.
     this.svg.addEventListener('wheel', (e) => {
       if (!e.ctrlKey && !e.metaKey) return;

@@ -10,7 +10,7 @@ golden ruler along both edges of the grid, and each of the eleven cuts marked on
 long ÷ short = Φ.
 
 By Giacomo Aureo. Live at https://sacred-geometry.github.io/nine-square/. Part of
-[Sacred Geometry](https://sacred-geometry.github.io/golden-section/), with the sister pages
+[Sacred Geometry](https://sacred-geometry.github.io/golden-section/), with the sibling pages
 [Golden Angle](https://sacred-geometry.github.io/golden-angle/) and
 [Phi Checker](https://sacred-geometry.github.io/phi-checker/).
 
@@ -51,7 +51,9 @@ grid squares (coordinate length ÷ 2). The page can show lengths in either unit.
 - **Export**: print the three sheets, copy the figure as SVG, download every length and ratio as a
   Markdown file, or open the sheets PDF.
 
-Every decimal is computed from the exact values in `data/figure.json`.
+Every decimal is computed from the exact values in `data/figure.json`. `node tools/validate.mjs` recomputes
+the data to 1e-12 and `python3 tools/check-exact.py` (SymPy) checks lengths, cuts and ratios in exact
+arithmetic; both run on every pull request.
 
 ## Adding or changing content
 
@@ -70,5 +72,5 @@ then open http://localhost:8000/.
 
 `index.html` · `css/` (shared `style.css`, this page's `palette.css` and `nine-square.css`) ·
 `js/geometry.js`, `js/figure.js`, `js/calipers.js` (shared with Golden Angle) · `js/app.js` (the page)
-· `js/print.js` (print sheets, SVG copy) · `js/text.js` (Markdown export) · `data/figure.json` ·
-`docs/` (sheets PDF, build plan, handoff).
+· `js/exact.js` (decimals from exact text) · `js/print.js` (print sheets, SVG copy) · `js/text.js` (Markdown export) · `data/figure.json` ·
+`tools/` (the checks, share card) · `docs/` (sheets PDF, build plan, handoff).
