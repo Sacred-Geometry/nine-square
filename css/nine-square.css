@@ -37,6 +37,8 @@
 /* ---------- figure on the left, options on the right ---------- */
 .explorer { padding-block: clamp(1.4rem, 3vw, 2.2rem) clamp(1.6rem, 4vw, 3rem); }
 .explorer .section-head { max-width: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1.4rem; margin-bottom: 1rem; }
+/* Between the phone and the full layout, the links to the sibling pages stay in the footer only, so the header keeps to one line. */
+@media (min-width: 821px) and (max-width: 1240px) { .site-header nav a[target="_blank"] { display: none; } }
 .explorer .section-head h2 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.1rem); }
 .explorer .section-head p { flex: 1 1 24rem; font-size: 0.95rem; line-height: 1.45; }
 .explorer-layout { scroll-margin-top: 60px; display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 33vw, 420px); gap: 1.1rem; align-items: start; }
