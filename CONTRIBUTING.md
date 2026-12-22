@@ -1,6 +1,6 @@
 # Contributing · nine-square
 
-Content lives in `data/figure.json`. Adding an item to any list below needs no code change. Exact values (surds, fractions) are strings; decimals are numbers kept beside them. Lengths are in grid squares (coordinate length ÷ 2) unless a key says coordinates (grid side 2). Say the unit next to every number you add.
+Content lives in `data/figure.json`. Adding an item to any list below needs no code change. Exact values (surds, fractions) are strings; decimals are numbers kept beside them for reading. The page does not use the stored ones where there is exact text: `withExact(data)` in `js/exact.js` computes each decimal from it, and the checks fail when the two differ. Run `node tools/validate.mjs` and `python3 tools/check-exact.py` (needs `pip install sympy`); both run on every pull request. Lengths are in grid squares (coordinate length ÷ 2) unless a key says coordinates (grid side 2). Say the unit next to every number you add.
 
 Top level: `{version, unit, source, legend, constants, ruler, colors, construction, points, pieces, lengths, cuts, sheet2, rects, sheet3}`.
 
@@ -12,7 +12,7 @@ The page can show lengths in grid squares (the default, as on the sheets) or in 
 
 ## `points` and the letters
 
-One entry per named point: the origin `O` and the letters `A`–`H`, `J`–`N`, `P`–`S`. Every id is one capital letter: no lowercase, no primes, and no second name for the same point.
+One entry per named point: the origin `O` and the letters `A`–`H`, `J`–`N`, `P`–`T`. Every id is one capital letter: no lowercase, no primes, and no second name for the same point.
 
 The rule: `O` is the origin (the center of the circle and the grid, as on every Sacred Geometry page). The other letters follow the order the recipe draws the points: the diagonal first, then the chord, then x = −1, each left to right or bottom to top, then the points that only sheets 2 and 3 use. `I` is skipped so it is not read as 1, and `O` is kept for the origin. A segment is named by its two letters in alphabetical order (`AB`, `GH`).
 
@@ -47,7 +47,7 @@ The rule: `O` is the origin (the center of the circle and the grid, as on every 
 | `where` | Short description for the point legend, e.g. `chord meets x = −1`. |
 | `was` | The point's letter on the first sheet 1 (empty if it had none). |
 | `note` | Optional sentence shown in the info bar. |
-| `shapeOnly` | `true` for points that are not on the finished sheet (`N`, `P`, `Q`, `R`, `S`): they are drawn only with the cut or shape that uses them and cannot be hovered on the sheet. |
+| `shapeOnly` | `true` for points that are not on the finished sheet (`N`, `P`, `Q`, `R`, `S`, `T`): they are drawn only with the cut or shape that uses them and cannot be hovered on the sheet. |
 
 ## `pieces` (the 11 colored pieces, drawn and labeled)
 

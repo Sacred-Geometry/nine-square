@@ -1,6 +1,6 @@
 // Plain-text export (I26): every point, length, golden cut and shape ratio as Markdown, for checking offline.
-// Pure: built from data/figure.json alone, so it always matches the page. Decimals are given to 6 places and the
-// ratios are computed here from those decimals, the same way the page computes them.
+// Pure: built from data/figure.json alone (decimals filled in by withExact, js/exact.js), so it always matches the page.
+// Numbers are shown to 6 places; ratios are computed at full precision.
 
 const minus = (s) => s.replace(/-/g, '−');
 const d6 = (v) => minus(String(Number(v.toFixed(6))));
@@ -20,7 +20,7 @@ export function sheetText(data, { url = '', steps = [] } = {}) {
 
   out.push('# A Golden Ruler: nine squares, one circle', '');
   out.push(`Nine Square by Giacomo Aureo${url ? ` · ${url}` : ''}`, '');
-  out.push(`Capital Φ = (1 + √5) / 2 ≈ ${d6(PHI)} is the golden ratio; small φ = 1 / Φ ≈ ${d6(1 / PHI)}. Decimals are rounded to 6 places; ratios are computed from them.`, '');
+  out.push(`Capital Φ = (1 + √5) / 2 ≈ ${d6(PHI)} is the golden ratio; small φ = 1 / Φ ≈ ${d6(1 / PHI)}. Decimals are worked out from the exact values and shown to 6 places.`, '');
 
   out.push('## Units', '', data.unit.coordinates, '', data.unit.lengths, '');
 
@@ -41,7 +41,7 @@ export function sheetText(data, { url = '', steps = [] } = {}) {
     })), '');
   if (data.sheet2.tableNote) out.push(data.sheet2.tableNote, '');
 
-  out.push('## Where the golden ratio cuts', '', `Each ratio is long ÷ short, computed from the decimals; Φ ≈ ${d6(PHI)}.`, '');
+  out.push('## Where the golden ratio cuts', '', `Each ratio is long ÷ short, worked out from the exact values; Φ ≈ ${d6(PHI)}.`, '');
   for (const ct of data.cuts) {
     const part = (which) => { const q = seg.get(ct[which]); return q ? q.lengthSquares : ct[`${which}Value`]; };
     const L = part('long'); const S = part('short');

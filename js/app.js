@@ -6,6 +6,7 @@ import { Figure } from './figure.js';
 import { initCalipers } from './calipers.js';
 import { printSheetHtml, printableSvg, standaloneSvg, copyText } from './print.js';
 import { sheetText } from './text.js';
+import { withExact } from './exact.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const errorBox = document.getElementById('data-errors');
@@ -41,6 +42,7 @@ function amount(exact, decimal, unit) {
   const u = d === '1' ? unit.replace(/s(²?)$/, '$1') : unit;
   return exact === d ? `${d} ${u}` : `${exact} ≈ ${d} ${u}`;
 }
+const scrollMotion = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
 const uniq = (xs) => xs.filter((x, i) => x && xs.indexOf(x) === i);
 // #cut-b-on-ac, #aspect-tall: a cut's or aspect's id as it appears in a link.
 const slug = (id) => id.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -52,7 +54,7 @@ const GAP = 3.85; // coordinate units from the axes to the ruler bars (just outs
 async function main() {
   const res = await fetch('data/figure.json');
   if (!res.ok) throw new Error(`Could not load data/figure.json (${res.status}).`);
-  const data = await res.json();
+  const data = withExact(await res.json()); // every decimal is worked out from the exact text beside it
   const c = buildConstruction(data.construction);
   c.objects.get('O').spec = { labelAt: 'sw' }; // the engine's origin: its label sits off the diagonal and clear of K
   const svg = document.getElementById('figure');
@@ -532,13 +534,21 @@ async function main() {
     }
     if (focus) tabEls[name].focus();
   }
+  // Picking a tab: the player stops (its next step would switch back), and the link in the address bar follows.
+  function pickTab(n, opts) {
+    if (n !== 'recipe') stopPlay();
+    showTab(n, opts);
+    setHash(n === 'cuts' && cutNow !== null ? `#cut-${slug(data.cuts[cutNow].id)}`
+      : n === 'shapes' && shapeNow !== null ? `#aspect-${slug(data.sheet3.shapes[shapeNow].id)}`
+        : n === 'recipe' ? hashFor(step) : tabHash(n));
+  }
   for (const n of TABS) {
-    tabEls[n].addEventListener('click', () => showTab(n));
+    tabEls[n].addEventListener('click', () => pickTab(n));
     tabEls[n].addEventListener('keydown', (e) => {
       if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
       e.preventDefault(); e.stopPropagation(); // the step player also listens for the arrow keys
       const i = e.key === 'Home' ? 0 : e.key === 'End' ? TABS.length - 1 : (TABS.indexOf(n) + (e.key === 'ArrowRight' ? 1 : -1) + TABS.length) % TABS.length;
-      showTab(TABS[i], { focus: true });
+      pickTab(TABS[i], { focus: true });
     });
   }
 
@@ -561,7 +571,13 @@ async function main() {
   }
   function schedule() {
     clearTimeout(playing.timer);
-    playing.timer = setTimeout(() => { if (playing.on) goStep(step + 1, { auto: true }); }, PLAY_MS);
+    playing.timer = setTimeout(() => {
+      if (!playing.on) return;
+      const a = document.activeElement;
+      goStep(step + 1, { auto: true, focus: false });
+      // focus stays where the reader put it (a switch, a zoom button); if the step rebuilt it, it goes to the player
+      if (!a || a === document.body || !a.isConnected) document.getElementById(playing.on ? 'play' : 'done')?.focus({ preventScroll: true });
+    }, PLAY_MS);
   }
   function startPlay() {
     playing.on = true;
@@ -586,6 +602,15 @@ async function main() {
     refreshInfo();
   }
 
+  // After a step change, keep the steps and the Back / Next buttons on screen with the least scrolling. On a narrow
+  // screen the figure is sticky on top, so the steps go just under it.
+  function keepStepInView() {
+    const r = panel.getBoundingClientRect();
+    const narrow = matchMedia('(max-width: 820px)').matches;
+    const under = narrow ? document.querySelector('.stage').getBoundingClientRect().bottom + 4 : 60;
+    if (r.top < under) window.scrollBy({ top: r.top - under, behavior: 'instant' });
+    else if (r.bottom > innerHeight) window.scrollBy({ top: Math.min(r.bottom - innerHeight + 8, r.top - under), behavior: 'instant' });
+  }
   function goStep(i, { auto = false, focus = true, hash = true } = {}) {
     if (!auto) stopPlay();
     i = Math.max(0, Math.min(i, N));
@@ -642,6 +667,7 @@ async function main() {
     }
     panel.querySelectorAll('.dots .dot').forEach((b) => b.addEventListener('click', () => goStep(Number(b.dataset.step))));
     refreshInfo();
+    if (focus && !auto) keepStepInView();
   }
 
   document.addEventListener('keydown', (e) => {
@@ -722,7 +748,7 @@ async function main() {
     const list = data.cuts.map((ct, k) => `<li><button type="button" class="cut-row" data-cut="${k}" aria-pressed="${k === cutNow}"><span class="cut-name">${esc(ct.id)}</span><span class="cut-eq num">${esc(ct.statement)}</span></button></li>`).join('');
     cutsBox.innerHTML = `
       <div id="cut-detail" class="cut-detail" aria-live="polite">${cutNow === null
-        ? '<p class="muted">Pick a row. Its segment and cut point light up on the figure above, with long ÷ short worked out here.</p>'
+        ? '<p class="muted">Pick a row. Its segment and cut point light up on the figure, with long ÷ short worked out here.</p>'
         : cutDetail(data.cuts[cutNow])}</div>
       <ul class="cut-list">${list}</ul>
       ${cutNow === null ? '' : '<button type="button" class="link" id="cut-clear">Clear the highlight</button>'}`;
@@ -731,7 +757,7 @@ async function main() {
   }
   function showLit() { // keep the figure in view after a row is picked
     const r = svg.getBoundingClientRect();
-    if (r.top < 0 || r.bottom > innerHeight) svg.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (r.top < 0 || r.bottom > innerHeight) svg.scrollIntoView({ block: 'nearest', behavior: scrollMotion() });
   }
   // stay: true lights the cut but keeps the current tab (the formulas list links here).
   function selectCut(k, { stay = false, hash = true } = {}) {
@@ -848,7 +874,7 @@ async function main() {
       <dl class="cut-facts">${facts}</dl>
       <h4 class="shape-sub">Measures</h4>
       <dl class="cut-facts">${meas}</dl>
-      <h4 class="shape-sub">Worked out from the decimals</h4>
+      <h4 class="shape-sub">Worked out from the exact values</h4>
       <ul class="f-lines">${ratios}</ul>`;
   }
   function renderShapes() {
