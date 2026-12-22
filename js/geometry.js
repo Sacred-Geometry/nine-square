@@ -455,6 +455,18 @@ export function fmtSci(v, sig = 2) {
   return minus(`${v >= 0 ? '+' : ''}${mant} × 10${sup}`);
 }
 
+/** Signed arcseconds to two significant figures, never in e-notation (toPrecision(2) writes 210 as 2.1e+2): −0.00093″, +210″, +1,800″. */
+export function fmtArcsec(v) {
+  const [m, e] = Math.abs(v).toExponential(1).split('e'); // round first, then choose the decimals
+  const text = (Number(m) * 10 ** Number(e)).toLocaleString('en-US', { minimumFractionDigits: Math.max(0, 1 - Number(e)), maximumFractionDigits: Math.max(0, 1 - Number(e)) });
+  return `${v < 0 ? '−' : '+'}${text}″`;
+}
+
+/** An unsigned size in degrees to four significant figures (22.5, 0.7031, 4.191 × 10⁻⁸). */
+export function fmtSize(v) {
+  return v >= 0.01 ? String(Number(v.toPrecision(4))) : fmtSci(v, 4).replace('+', '');
+}
+
 /**
  * How close an angle is to G, as a percentage: 100 × (1 − |error| / G).
  * Shows two significant figures of the shortfall, e.g. 99.9868% or 99.9999998%.
