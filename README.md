@@ -1,5 +1,3 @@
-<img src="favicon.svg" width="72" height="72" alt="">
-
 # A Golden Ruler: nine squares, one circle
 
 An interactive page about one figure: the circle **x² + y² = 10** drawn over a 3×3 grid of
