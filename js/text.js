@@ -19,7 +19,7 @@ export function sheetText(data, { url = '', steps = [] } = {}) {
   const stepLabel = new Map(data.ruler.steps.map((s) => [s.step, s.label]));
 
   out.push('# A Golden Ruler: nine squares, one circle', '');
-  out.push(`Nine Square by Giacomo Aureo${url ? ` · ${url}` : ''}`, '');
+  out.push(`Nine Square by Giacomo Aureo · Made with AI${url ? ` · ${url}` : ''}`, '');
   out.push(`Capital Φ = (1 + √5) / 2 ≈ ${d6(PHI)} is the golden ratio; small φ = 1 / Φ ≈ ${d6(1 / PHI)}. Decimals are worked out from the exact values and shown to 6 places.`, '');
 
   out.push('## Units', '', data.unit.coordinates, '', data.unit.lengths, '');
