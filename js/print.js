@@ -30,7 +30,7 @@ export function printSheetHtml(data, { figureSvg, steps, url }) {
       <h1>Sheet 1 · The golden ruler</h1>
       <p class="ps-sub">The circle x² + y² = 10 over a 3×3 grid of squares. Labels are lengths in grid squares (side 2 in coordinates); the golden ruler runs along the left and bottom edges.</p>
       <div class="ps-figure">${figureSvg}</div>
-      <p class="ps-foot">Nine Square by Giacomo Aureo · ${esc(url)}</p>
+      <p class="ps-foot">Nine Square by Giacomo Aureo · Made with AI · ${esc(url)}</p>
     </section>
     <section class="ps-page ps-two">
       <h1>Sheet 2 · Formulas and rebuild recipe</h1>
@@ -55,7 +55,7 @@ export function printSheetHtml(data, { figureSvg, steps, url }) {
           <h2>Not golden</h2>${para(s2.notGolden)}
         </div>
       </div>
-      <p class="ps-foot">Decimals are computed from the exact values. Nine Square by Giacomo Aureo · ${esc(url)}</p>
+      <p class="ps-foot">Decimals are computed from the exact values. Nine Square by Giacomo Aureo · Made with AI · ${esc(url)}</p>
     </section>
     <section class="ps-page ps-two">
       <h1>Sheet 3 · ${esc(s3.title)}</h1>
@@ -64,7 +64,7 @@ export function printSheetHtml(data, { figureSvg, steps, url }) {
         <div><h2>Aspects</h2><ul class="ps-list">${shapes}</ul></div>
         <div><h2>Also true</h2>${para(s3.alsoTrue)}<h2>Checked, not golden</h2>${para(s3.notGolden)}</div>
       </div>
-      <p class="ps-foot">Nine Square by Giacomo Aureo · ${esc(url)}</p>
+      <p class="ps-foot">Nine Square by Giacomo Aureo · Made with AI · ${esc(url)}</p>
     </section>`;
 }
 
